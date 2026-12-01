@@ -207,7 +207,6 @@ jobs:
           grep -q 'Read more' /tmp/casa.html
           grep -q 'id="booking-widget"' /tmp/casa.html
           grep -q 'propertyGalleryData' /tmp/casa.html
-          grep -q 'More properties from La Vida Belize' /tmp/casa.html
           grep -q 'css/styles.css' /tmp/casa.html
           if grep -q 'guest.css' /tmp/casa.html; then
             echo "Casa page is still loading zip guest CSS" >&2

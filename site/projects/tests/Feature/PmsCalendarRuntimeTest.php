@@ -11,12 +11,16 @@ class PmsCalendarRuntimeTest extends TestCase
         $blade = file_get_contents(resource_path('views/front/static/property-detail.blade.php'));
         preg_match('/<script>\s*\(function \(\) \{\s*const ci = document.getElementById\(\'widget-check-in\'\);[\s\S]*?<\/script>/', $blade, $matches);
         $source = preg_replace('/^<script>|<\/script>$/', '', $matches[0]);
+        $main = file_get_contents(base_path('../js/main.js'));
+        $main = substr($main, strpos($main, 'const cal = $("#datePopover");'));
+        $main = substr($main, 0, strpos($main, 'document.documentElement.classList.add("motion-enhanced")'));
         $harness = <<<'JS'
 const vm=require('vm'), fs=require('fs'), assert=require('assert');
 const input=JSON.parse(fs.readFileSync(0,'utf8'));
 class Element {
  constructor(){this.children=[];this.dataset={};this.attrs={};this.listeners={};this.value='';this.classList={add(){},toggle(){}};this.style={};}
  set textContent(v){this.text=v;this.children=[];} get textContent(){return this.text;}
+ getBoundingClientRect(){return {left:0,right:200,top:10,bottom:40};}
  appendChild(e){this.children.push(e);} getAttribute(k){return this.attrs[k]||null;}
  setAttribute(k,v){this.attrs[k]=v;} addEventListener(k,f){(this.listeners[k]||=[]).push(f);}
  dispatchEvent(e){(this.listeners[e.type]||[]).forEach(f=>f(e));}
@@ -28,7 +32,7 @@ const document={readyState:'complete',getElementById:id=>elements[id]||null,crea
 class FakeDate extends Date{constructor(...args){super(...(args.length?args:['2026-12-01T12:00:00']));}}
 const received=[],window={PMS_WIDGET:{roomId:2,availUrl:'/pms-availability'},VRDatepicker:{applyAvailability:(el,data)=>received.push(data)},addEventListener(){}};
 const refreshed={...initial,blocked:['2026-12-02','2026-12-04'],occupied_nights:[...initial.occupied_nights,'2026-12-04'],rates:{'2026-12-03':333}};
-const context={window,document,Date:FakeDate,HTMLButtonElement:function(){},HTMLDialogElement:function(){},innerWidth:1200,Event:class{constructor(type){this.type=type;}},CustomEvent:class{constructor(type,opts){this.type=type;this.detail=opts.detail;}},setTimeout:f=>f(),fetch:async()=>({json:async()=>refreshed}),console};
+const context={window,document,Date:FakeDate,HTMLButtonElement:function(){},HTMLDialogElement:function(){},innerWidth:1200,innerHeight:900,Event:class{constructor(type){this.type=type;}},CustomEvent:class{constructor(type,opts){this.type=type;this.detail=opts.detail;}},setTimeout:f=>f(),fetch:async()=>({json:async()=>refreshed}),console};
 function cell(date){const all=[];const walk=e=>{if(e.dataset.date)all.push(e);e.children.forEach(walk);};walk(elements.stayCalMonths);return all.find(e=>e.dataset.date===date);}
 function click(date){cell(date).dispatchEvent({type:'click'});}
 (async()=>{
@@ -70,13 +74,41 @@ function click(date){cell(date).dispatchEvent({type:'click'});}
  assert.deepEqual(classes,[],'actual bundled LockPlugin permits spanning interior arrival/departure restrictions');
  const nativeInput=new Element();nativeInput.dataset.vrDatepicker='range-blocked';nativeInput.classList.contains=()=>false;
  popupWindow.VRDatepicker.attach(nativeInput);assert.equal(popup.opts.LockPlugin.inseparable,true,'native picker preserves inseparable behavior');
+ // Run the actual main.js custom popover block bound to #widget-check-in.
+ for(const id of ['datePopover','calendarMonths','calendarPrev','calendarNext','calendarPrompt','clearDates'])elements[id]=new Element();
+ document.querySelector=selector=>elements[selector.slice(1)]||null;
+ document.addEventListener=()=>{};
+ ci.value='';co.value='';ci.attrs['data-availability']=JSON.stringify(initial);
+ context.requestAnimationFrame=()=>{};
+ vm.runInNewContext('const capacity={},bookingUi={},mobileBook=null;function setMobileBook(){};const $=s=>document.querySelector(s),$$=s=>[];'+input.main,context);
+ const popupCell=date=>{const found=[];const walk=e=>{if(e.dataset.date===date)found.push(e);e.children.forEach(walk);};walk(elements.calendarMonths);return found[0];};
+ const popupClick=date=>popupCell(date).dispatchEvent({type:'click'});
+ assert.equal(popupCell('2026-12-01').disabled,true,'actual main.js popover rejects reserved arrival');
+ assert.equal(popupCell('2026-12-09').disabled,true,'actual popover rejects no-checkin');
+ assert.equal(popupCell('2026-12-03').children[0].textContent,'$217','actual popover shows canonical nightly rate');
+ popupClick('2026-12-04');assert.equal(popupCell('2026-12-05').disabled,true,'actual popover enforces per-arrival minimum');
+ popupClick('2026-12-06');assert.equal(co.value,'2026-12-06');
+ elements.clearDates.dispatchEvent({type:'click'});popupClick('2026-12-03');
+ assert.notEqual(popupCell('2026-12-09').disabled,true,'actual popover permits checkout before reserved night');
+ assert.equal(popupCell('2026-12-11').disabled,true,'actual popover cannot cross occupied night');
+ ci.dispatchEvent({type:'pms:availability',detail:refreshed});
+ assert.equal(popupCell('2026-12-04').disabled,true,'actual popover receives refreshed blocked nights');
+ assert.equal(popupCell('2026-12-03').children[0].textContent,'$333','actual popover receives refreshed rates');
+ const mainSpanning={...initial,blocked:[],occupied_nights:[],no_checkin:['2026-12-05'],no_checkout:['2026-12-05'],min_stay:2,max_stay_by_date:{'2026-12-03':3}};
+ ci.dispatchEvent({type:'pms:availability',detail:mainSpanning});
+ assert.equal(popupCell('2026-12-04').disabled,true,'actual popover enforces global minimum floor');
+ assert.notEqual(popupCell('2026-12-06').disabled,true,'actual popover permits spanning interior CTA/CTD');
+ assert.equal(popupCell('2026-12-07').disabled,true,'actual popover enforces arrival-specific maximum');
+ elements.calendarNext.dispatchEvent({type:'click'});assert.equal(popupCell('2027-01-02').disabled,true,'actual popover honors booking horizon');
  process.stdout.write('calendar runtime passed');
 })().catch(error=>{console.error(error);process.exit(1);});
 JS;
-        $process = new Process(['node', '-e', $harness]);
-        $process->setInput(json_encode(['source' => $source, 'widget' => file_get_contents(base_path('../js/pms-widget.js')), 'popup' => file_get_contents(base_path('../front/js/vr-datepicker.js')), 'bundlePath' => base_path('../easepick/easepick.umd.min.js')]));
+        $script = tempnam(sys_get_temp_dir(), 'pms-calendar-runtime-');
+        file_put_contents($script, $harness);
+        $process = new Process(['node', $script]);
+        $process->setInput(json_encode(['source' => $source, 'main' => $main, 'widget' => file_get_contents(base_path('../js/pms-widget.js')), 'popup' => file_get_contents(base_path('../front/js/vr-datepicker.js')), 'bundlePath' => base_path('../easepick/easepick.umd.min.js')]));
         $process->setTimeout(10);
-        $process->run();
+        try { $process->run(); } finally { @unlink($script); }
         $this->assertTrue($process->isSuccessful(), $process->getErrorOutput());
         $this->assertSame('calendar runtime passed', $process->getOutput());
     }

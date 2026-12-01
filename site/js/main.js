@@ -257,10 +257,39 @@ if (cal && ci && co && cl && out) {
   let hovered = null;
   const people = { adults: 1, children: 0 };
   const startOfMonth = (d) => new Date(d.getFullYear(), d.getMonth(), 1, 12);
+  let availability = null;
+  try { availability = JSON.parse(ci.getAttribute("data-availability") || "null"); } catch (_) {}
   const blockedDates = new Set();
   try {
     JSON.parse(ci.getAttribute("data-blocked") || "[]").forEach((d) => blockedDates.add(String(d).slice(0, 10)));
   } catch (_) {}
+
+  function dateAllowed(s) {
+    if (s < todayIso || blockedDates.has(s)) return false;
+    // Home search and native calendars retain their existing rules.
+    if (!availability) return true;
+    if (s < availability.start_date || s > availability.end_date || (availability.max_date && s > availability.max_date)) return false;
+    const checkout = mode === "checkout" && ci.value && s > ci.value;
+    const restricted = checkout ? availability.no_checkout : availability.no_checkin;
+    if ((restricted || []).includes(s)) return false;
+    if (checkout) {
+      const nights = Math.round((new Date(s + "T12:00:00") - new Date(ci.value + "T12:00:00")) / 86400000);
+      const min = Math.max(availability.min_stay || 1, (availability.min_stay_by_date || {})[ci.value] || 1);
+      const max = (availability.max_stay_by_date || {})[ci.value] || availability.max_stay;
+      if (nights < min || (max && nights > max)) return false;
+      if ((availability.occupied_nights || []).some((night) => night >= ci.value && night < s)) return false;
+    }
+    return true;
+  }
+  ci.addEventListener("pms:availability", (event) => {
+    if (!event.detail || event.detail.ok !== true) return;
+    availability = event.detail;
+    blockedDates.clear();
+    (availability.blocked || []).forEach((d) => blockedDates.add(d));
+    renderCalendar();
+  });
+  ci.addEventListener("change", renderCalendar);
+  co.addEventListener("change", renderCalendar);
 
   function setExpanded() {
     cl.setAttribute("aria-expanded", String(active === cal && mode === "checkin"));
@@ -346,7 +375,15 @@ if (cal && ci && co && cl && out) {
         b.className = "calendar-day";
         b.textContent = String(day);
         b.dataset.date = s;
-        if (s < todayIso || blockedDates.has(s)) b.disabled = true;
+        if (!dateAllowed(s)) b.disabled = true;
+        const rate = availability && (availability.rates || {})[s];
+        if (rate) {
+          const price = document.createElement("small");
+          price.style.display = "block";
+          price.style.fontSize = "10px";
+          price.textContent = new Intl.NumberFormat("en-US", { style: "currency", currency: availability.currency || "USD", maximumFractionDigits: 0 }).format(rate);
+          b.appendChild(price);
+        }
         if (blockedDates.has(s)) b.classList.add("is-blocked");
         if (s === todayIso) b.classList.add("today");
         if (s === ci.value || s === co.value) b.classList.add("selected");
@@ -375,6 +412,7 @@ if (cal && ci && co && cl && out) {
     });
   }
   function pickDate(s) {
+    if (!dateAllowed(s)) return;
     hovered = null;
     if (mode === "checkin" || !ci.value) {
       ci.value = s;
