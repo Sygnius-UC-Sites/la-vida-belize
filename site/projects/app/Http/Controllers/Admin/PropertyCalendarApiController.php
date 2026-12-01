@@ -9,6 +9,8 @@ use App\Models\PropertyRateGroup;
 use App\Models\IcalEvent;
 use App\Models\IcalImportList;
 use App\Models\BookingRequest;
+use App\Models\Pms\PmsCalendar;
+use App\Services\PmsCalendarLink;
 use App\Helper\Upload;
 use App\Imports\RateSheetImport;
 use Carbon\Carbon;
@@ -38,6 +40,11 @@ class PropertyCalendarApiController extends Controller
         $to   = Carbon::parse($request->input('to'))->startOfDay();
         if ($from->diffInDays($to) > 366) {
             return response()->json(['error' => 'Range too large (max 366 days)'], 422);
+        }
+
+        // A PMS-linked listing must never fall back to editable native rates.
+        if (app(PmsCalendarLink::class)->isLinked($property)) {
+            return $this->pmsDays($property, $from, $to);
         }
 
         // Pre-fetch everything in the window once (avoid N queries per day)
@@ -158,6 +165,46 @@ class PropertyCalendarApiController extends Controller
             $cursor->addDay();
         }
 
+        return response()->json(['days' => $out]);
+    }
+
+    private function pmsDays(Property $property, Carbon $from, Carbon $to)
+    {
+        $room = app(PmsCalendarLink::class)->resolve($property);
+        $source = (string) ($room->pms_source ?? $property->pms_source ?: $property->api_pms);
+        $label = $source === 'hostaway' ? 'Hostaway' : ($source ? ucfirst($source) : 'PMS');
+        $calendar = $room
+            ? PmsCalendar::forRoom($source, (string) $room->pms_room_id)
+                ->inRange($from->toDateString(), $to->toDateString())->get()
+                ->keyBy(fn ($row) => $row->date->toDateString())
+            : collect();
+        $out = [];
+        for ($cursor = $from->copy(); $cursor->lte($to); $cursor->addDay()) {
+            $date = $cursor->toDateString();
+            $day = $calendar->get($date);
+            $state = $day ? $day->state : PmsCalendar::STATE_UNKNOWN;
+            $available = $state === PmsCalendar::STATE_AVAILABLE
+                && !$day->stop_sell && ($day->inventory === null || $day->inventory > 0);
+            $out[] = [
+                'date' => $date,
+                'price' => $day && $day->nightly_rate !== null ? (float) $day->nightly_rate : null,
+                'currency' => $day->currency ?? $room->currency ?? null,
+                'min_stay' => $day->min_stay ?? null,
+                'max_stay' => $day->max_stay ?? null,
+                'closed_to_arrival' => (bool) ($day->closed_to_arrival ?? false),
+                'closed_to_departure' => (bool) ($day->closed_to_departure ?? false),
+                'stop_sell' => (bool) ($day->stop_sell ?? false),
+                'inventory' => $day->inventory ?? null,
+                'state' => $state,
+                'is_available' => $available,
+                'status' => $available ? 'available' : 'blocked',
+                'source' => 'pms',
+                'source_label' => $label . ($state === PmsCalendar::STATE_UNKNOWN ? ' · not synced' : ''),
+                'source_color' => '#6c757d',
+                'notes' => $state === PmsCalendar::STATE_UNKNOWN ? 'PMS availability is unknown.' : null,
+                'read_only' => true,
+            ];
+        }
         return response()->json(['days' => $out]);
     }
 

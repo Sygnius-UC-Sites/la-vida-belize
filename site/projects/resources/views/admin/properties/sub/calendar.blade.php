@@ -511,7 +511,13 @@
     }
 
     function fmtDate(d) { return d.toISOString().slice(0,10); }
-    function priceFmt(v) { return v == null ? '—' : '$' + Number(v).toLocaleString(undefined, {minimumFractionDigits:0, maximumFractionDigits:2}); }
+    function priceFmt(v, currency) {
+        if (v == null) return '—';
+        if (currency && /^[A-Z]{3}$/.test(currency)) {
+            return Number(v).toLocaleString(undefined, {style:'currency', currency:currency, minimumFractionDigits:0, maximumFractionDigits:2});
+        }
+        return '$' + Number(v).toLocaleString(undefined, {minimumFractionDigits:0, maximumFractionDigits:2});
+    }
 
     // ====== Calendar grid =================================================
     var fcCal = null;
@@ -528,11 +534,11 @@
 
     function renderSlotHtml(p) {
         if (!p) return '';
-        var html = '<div class="price">' + priceFmt(p.price) + '</div>';
+        var html = '<div class="price">' + escapeHtml(priceFmt(p.price, p.currency)) + '</div>';
         if (p.min_stay) html += '<div class="min-stay">min ' + p.min_stay + 'n</div>';
         if (p.status === 'booked') html += '<span class="badge-status">Booked</span>';
         else if (p.status === 'blocked') html += '<span class="badge-status">Blocked</span>';
-        if (p.source_label && p.source !== 'default' && p.status === 'available') {
+        if (p.source_label && p.source !== 'default' && (p.status === 'available' || p.source === 'pms')) {
             html += '<div class="src-label">' + escapeHtml(p.source_label) + '</div>';
         }
         return html;
@@ -727,14 +733,18 @@
         var first = dayPayloadCache[from];
         var meta = '';
         if (first) {
-            meta = 'Currently: <strong>' + priceFmt(first.price) + '</strong> · min ' + (first.min_stay || '—') + ' nights · ' + first.status;
+            meta = 'Currently: <strong>' + escapeHtml(priceFmt(first.price, first.currency)) + '</strong> · min ' + (first.min_stay || '—') + ' nights · ' + first.status;
             if (first.source_label) meta += ' · <span class="text-muted">' + escapeHtml(first.source_label) + '</span>';
         }
         document.getElementById('cal-drawer-meta').innerHTML = meta;
 
-        // Booked? Block all form inputs.
+        // PMS values are maintained at the provider; native bookings also lock edits.
         var anyBooked = dates.some(function (d) { var p = dayPayloadCache[d]; return p && p.status === 'booked'; });
-        if (anyBooked) {
+        var anyPms = dates.some(function (d) { var p = dayPayloadCache[d]; return p && p.read_only; });
+        if (anyBooked || anyPms) {
+            document.getElementById('cal-drawer-readonly').textContent = anyPms
+                ? 'Rates and availability are synced from your PMS. Make changes in the PMS and sync the calendar.'
+                : 'This day has an active booking. Use the Reservations card or the booking record to make changes.';
             document.getElementById('cal-drawer-readonly').style.display = '';
             ['price','min_stay','notes'].forEach(function (n) {
                 var f = drawerForm.querySelector('[name="' + n + '"]'); if (f) f.disabled = true;

@@ -102,6 +102,21 @@ class AvailabilityController extends Controller
         }
     }
 
+    /** Shared initial snapshot: missing calendar coverage stays closed. */
+    public function snapshot(?PmsRoom $room): array
+    {
+        $from = now()->toDateString();
+        $to = now()->addMonths(18)->toDateString();
+        $data = $room ? $this->fromSyncedCalendar($room, $from, $to) : null;
+        if ($data === null) {
+            $dates = collect(CarbonPeriod::create($from, $to))->map(fn ($d) => $d->format('Y-m-d'))->all();
+            $data = ['ok' => true, 'blocked' => $dates, 'hard_blocked' => $dates,
+                'no_checkin' => [], 'no_checkout' => [], 'rates' => (object) [],
+                'min_stay_by_date' => (object) [], 'min_stay' => 1, 'max_stay' => null];
+        }
+        return ($room ? $this->reconcileWithLocal($data, $room) : $data) + ['start_date' => $from, 'end_date' => $to];
+    }
+
     private function fromSyncedCalendar(PmsRoom $room, string $from, string $to): ?array
     {
         $rows = PmsCalendar::forRoom($room->pms_source, (string) $room->pms_room_id)
@@ -115,9 +130,11 @@ class AvailabilityController extends Controller
 
         $byDate = $rows->keyBy(fn ($row) => $row->date->format('Y-m-d'));
         $blocked = [];
+        $hardBlocked = [];
         $noCheckin = [];
         $noCheckout = [];
         $minStayByDate = [];
+        $maxStayByDate = [];
         $rates = [];
         $globalMin = 1;
         $globalMax = null;
@@ -132,6 +149,7 @@ class AvailabilityController extends Controller
 
             if (!$available) {
                 $blocked[] = $ymd;
+                if (!$row || $row->state === PmsCalendar::STATE_UNKNOWN) $hardBlocked[] = $ymd;
                 continue;
             }
 
@@ -143,12 +161,10 @@ class AvailabilityController extends Controller
             }
             if ((int) $row->min_stay > 1) {
                 $minStayByDate[$ymd] = (int) $row->min_stay;
-                $globalMin = max($globalMin, (int) $row->min_stay);
+                // Arrival-specific minimum stays must not raise the minimum for every date.
             }
             if ((int) $row->max_stay > 0) {
-                $globalMax = $globalMax
-                    ? min($globalMax, (int) $row->max_stay)
-                    : (int) $row->max_stay;
+$maxStayByDate[$ymd] = (int) $row->max_stay;
             }
             if ((float) $row->nightly_rate > 0) {
                 $rates[$ymd] = (float) $row->nightly_rate;
@@ -163,10 +179,14 @@ class AvailabilityController extends Controller
                 ?? $room->currency
                 ?? 'USD',
             'blocked' => $blocked,
+            'hard_blocked' => $hardBlocked,
+            'start_date' => $from,
+            'end_date' => $to,
             'no_checkin' => $noCheckin,
             'no_checkout' => $noCheckout,
             'min_stay' => $globalMin,
             'min_stay_by_date' => (object) $minStayByDate,
+            'max_stay_by_date' => (object) $maxStayByDate,
             'max_stay' => $globalMax,
             'rates' => (object) $rates,
         ];
@@ -193,8 +213,8 @@ class AvailabilityController extends Controller
             return $availability;
         }
 
-        $core = \App\Models\Property::where('pms_room_id', $room->id)->first()
-             ?? \App\Models\Property::where('pms_room_id', $room->pms_room_id)->first();
+        $core = \App\Models\Property::where('pms_source', $room->pms_source)
+            ->where('pms_room_id', $room->id)->first();
 
         // Occupied NIGHTS = PMS blocked nights ∪ LiveCart occupied nights.
         // (A "blocked" date is an unavailable night; the checkout day is NOT a night.)
@@ -236,19 +256,12 @@ class AvailabilityController extends Controller
         $noCheckin  = array_values(array_diff($noCheckin, $blocked));
         $noCheckout = array_values(array_diff($noCheckout, $blocked));
 
-        // A day that is BOTH no-checkin and no-checkout can host no stay → block it.
-        $both = array_intersect($noCheckin, $noCheckout);
-        if (!empty($both)) {
-            $blocked    = array_merge($blocked, $both);
-            $noCheckin  = array_values(array_diff($noCheckin, $both));
-            $noCheckout = array_values(array_diff($noCheckout, $both));
-        }
-
         sort($noCheckin); sort($noCheckout);
         $blocked = array_values(array_unique($blocked));
         sort($blocked);
 
-        $availability['blocked']     = $blocked;
+        $availability['occupied_nights'] = array_values(array_unique(array_merge($occupied, $availability['hard_blocked'] ?? [])));
+        $availability['blocked']     = array_values(array_unique(array_merge($blocked, $availability['hard_blocked'] ?? [])));
         $availability['no_checkin']  = $noCheckin;
         $availability['no_checkout'] = $noCheckout;
 
@@ -310,8 +323,8 @@ class AvailabilityController extends Controller
 
             // Admin-editable Property::min_stay acts as a floor (immediate lever when
             // the PMS rate sync hasn't populated this room yet).
-            $core = \App\Models\Property::where('pms_room_id', $room->id)->first()
-                 ?? \App\Models\Property::where('pms_room_id', $room->pms_room_id)->first();
+            $core = \App\Models\Property::where('pms_source', $room->pms_source)
+                ->where('pms_room_id', $room->id)->first();
             if ($core && (int) $core->min_stay > 1) {
                 $globalMin = max($globalMin, (int) $core->min_stay);
             }
@@ -348,7 +361,7 @@ class AvailabilityController extends Controller
     {
         return match ($pms) {
             'hostfully' => $this->fromHostfully($raw),
-            'hostaway'  => $this->fromHostaway($raw),
+            'hostaway'  => $this->fromHostaway($raw, $from, $to),
             'guesty'    => $this->fromGuesty($raw),
             'lodgify'   => $this->fromLodgify($raw),
             default     => ['ok' => false, 'error' => "Unsupported PMS: {$pms}"],
@@ -417,19 +430,31 @@ class AvailabilityController extends Controller
     // ── Hostaway ───────────────────────────────────────────────────────────────
     // Response: data.result[] — each item: { date, isAvailable, minimumStay,
     //   maximumStay, closedOnArrival, closedOnDeparture, price }
-    private function fromHostaway(array $raw): array
+    private function fromHostaway(array $raw, string $from, string $to): array
     {
         $status = $raw['status'] ?? 0;
         if ($status !== 200) {
             return ['ok' => false, 'error' => 'Hostaway availability unavailable'];
         }
 
-        $days = $raw['data']['result'] ?? $raw['result'] ?? [];
+        $returned = $raw['data']['result'] ?? $raw['result'] ?? [];
+        $byDate = collect($returned)->keyBy('date');
+        $days = [];
+        $unknown = [];
+        foreach (CarbonPeriod::create($from, $to) as $date) {
+            $ymd = $date->format('Y-m-d');
+            $day = $byDate->get($ymd);
+            if (!$day || (!array_key_exists('isAvailable', $day) && !isset($day['status']))) {
+                $unknown[] = $ymd;
+                $day = ['date' => $ymd, 'isAvailable' => false];
+            }
+            $days[] = $day;
+        }
 
-        return $this->buildFromDays($days, function ($day) {
+        $result = $this->buildFromDays($days, function ($day) {
             return [
                 'date'        => $day['date']                  ?? null,
-                'available'   => (bool)($day['isAvailable']    ?? true),
+                'available'   => (bool)($day['isAvailable'] ?? (($day['status'] ?? '') === 'available')),
                 'no_checkin'  => (bool)($day['closedOnArrival']   ?? false),
                 'no_checkout' => (bool)($day['closedOnDeparture'] ?? false),
                 'min_stay'    => (int)($day['minimumStay']     ?? 1),
@@ -437,6 +462,7 @@ class AvailabilityController extends Controller
                 'price'       => isset($day['price']) && $day['price'] > 0 ? (float)$day['price'] : null,
             ];
         });
+        return $result + ['hard_blocked' => $unknown, 'start_date' => $from, 'end_date' => $to];
     }
 
     // ── Guesty ─────────────────────────────────────────────────────────────────
@@ -555,6 +581,7 @@ class AvailabilityController extends Controller
         $noCheckin     = [];
         $noCheckout    = [];
         $minStayByDate = [];
+        $maxStayByDate = [];
         $rates         = [];   // date → nightly price
         $globalMin     = 1;
         $globalMax     = null;
@@ -574,11 +601,11 @@ class AvailabilityController extends Controller
             $ms = (int)($mapped['min_stay'] ?? 1);
             if ($ms > 1) {
                 $minStayByDate[$date] = $ms;
-                if ($ms > $globalMin) $globalMin = $ms;
+// Date-specific restrictions are not global floors.
             }
 
             if ($mapped['max_stay'] && (!$globalMax || $mapped['max_stay'] < $globalMax)) {
-                $globalMax = $mapped['max_stay'];
+$maxStayByDate[$date] = $mapped['max_stay'];
             }
 
             // Collect nightly rate for available days only
@@ -594,6 +621,7 @@ class AvailabilityController extends Controller
             'no_checkout'      => array_values(array_unique($noCheckout)),
             'min_stay'         => $globalMin,
             'min_stay_by_date' => (object)$minStayByDate,
+            'max_stay_by_date' => (object)$maxStayByDate,
             'max_stay'         => $globalMax,
             'rates'            => (object)$rates,  // {"YYYY-MM-DD": price}
         ];

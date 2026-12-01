@@ -44,42 +44,36 @@ class InjectPmsWidget
             return $response;
         }
 
-        $room = Cache::remember('pms_widget_room_' . md5($slug), 60, function () use ($slug) {
-            try {
-                return \App\Models\Pms\PmsRoom::where('status', 'true')
-                    ->where(function ($q) use ($slug) {
-                        // slug URLs (/{seo}) AND legacy id URLs (/properties/{_id})
-                        $q->where('seo_url', $slug)->orWhere('pms_room_id', $slug);
-                    })
-                    ->first() ?: false;
-            } catch (\Throwable $e) {
-                return false; // tables not migrated yet — do nothing
-            }
-        });
-        if (!$room) {
-            return $response;
-        }
-
-        $linkedProperty = Cache::remember('pms_widget_link_' . $room->id, 60, function () use ($room) {
-            try {
-                return \App\Models\Property::where('status', 'true')
-                    ->where('seo_url', $room->seo_url)
-                    ->where('pms_source', $room->pms_source)
-                    ->where('pms_room_id', $room->id)
-                    ->first() ?: false;
-            } catch (\Throwable $e) {
-                return false;
-            }
-        });
+        // Resolve from the actual public property, including legacy provider links.
+        $linkedProperty = \App\Models\Property::where('status', 'true')->where('seo_url', $slug)->first();
+        $links = app(\App\Services\PmsCalendarLink::class);
+        $room = $linkedProperty ? $links->resolve($linkedProperty) : null;
         if (!$linkedProperty) {
+            // Preserve old external-ID URLs only when they identify one published link.
+            $aliases = \App\Models\Pms\PmsRoom::where('status', 'true')
+                ->where(fn ($q) => $q->where('seo_url', $slug)->orWhere('pms_room_id', $slug))->limit(2)->get();
+            if ($aliases->count() === 1) {
+                $alias = $aliases->first();
+                $candidates = \App\Models\Property::where('status', 'true')->where(function ($q) use ($alias) {
+                    $q->where('pms_room_id', $alias->id)->orWhere(function ($q) use ($alias) {
+                        $q->where('api_pms', $alias->pms_source)->where('api_id', $alias->pms_room_id);
+                    });
+                })->get()->filter(fn ($property) => $links->resolve($property)?->id === $alias->id);
+                if ($candidates->count() === 1) {
+                    $linkedProperty = $candidates->first();
+                    $room = $alias;
+                }
+            }
+        }
+        if (!$room || $room->status !== 'true') {
             return $response;
         }
 
         // CANONICAL URL: legacy id-style links (/properties/{_id}) redirect to
         // the property's real slug URL — one URL everywhere, sitewide.
-        if (!empty($room->seo_url) && $slug !== $room->seo_url) {
+        if (!empty($linkedProperty->seo_url) && $slug !== $linkedProperty->seo_url) {
             $qs = $request->getQueryString();
-            return redirect()->to('/' . $room->seo_url . ($qs ? '?' . $qs : ''), 301);
+            return redirect()->to(\App\Support\PropertyUrl::path($linkedProperty) . ($qs ? '?' . $qs : ''), 301);
         }
 
         // A 404 must never create, reactivate, or rename a public listing.

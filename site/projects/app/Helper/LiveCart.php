@@ -96,10 +96,12 @@ class LiveCart{
         // Mapping: properties.pms_room_id = pms_rooms.id (our PK), while
         // pms_calendar.pms_room_id is the PROVIDER's room id — resolve via pms_rooms.
         if ($pmsRoomId && \Illuminate\Support\Facades\Schema::hasTable('pms_calendar')) {
-            $externalRoomId = DB::table('pms_rooms')->where('id', $pmsRoomId)->value('pms_room_id');
+            $calendarRoom = DB::table('pms_rooms')->where('id', $pmsRoomId)->first();
+            $externalRoomId = $calendarRoom->pms_room_id ?? null;
             if ($externalRoomId) {
                 $closedDays = DB::table('pms_calendar')
                     ->where('pms_room_id', $externalRoomId)
+                    ->where('pms_source', $calendarRoom->pms_source)
                     ->where('state', 0)            // 0 = unavailable (1 available, -1 unknown)
                     ->where('date', '>=', date('Y-m-d'))
                     ->orderBy('date')

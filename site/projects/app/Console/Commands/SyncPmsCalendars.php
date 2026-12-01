@@ -119,7 +119,7 @@ class SyncPmsCalendars extends Command
         }
 
         $this->info("Done. Synced: {$totalSynced} rooms, Failed: {$totalFailed} rooms.");
-        return self::SUCCESS;
+        return $totalFailed > 0 ? self::FAILURE : self::SUCCESS;
     }
 
     // ── Chunk fetcher ─────────────────────────────────────────────────────────

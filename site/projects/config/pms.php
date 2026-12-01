@@ -30,7 +30,7 @@ return [
     'page_mode' => env('PMS_PAGE_MODE', 'widget'),
 
     // bump to force browsers to re-fetch the module's JS assets
-    'widget_version' => env('PMS_WIDGET_VERSION', '7'),
+    'widget_version' => env('PMS_WIDGET_VERSION', '8'),
 
     // Module registry (telemetry + version tracking + remote feature state).
     // Defaults are also hardcoded in PmsServiceProvider so the module stays in

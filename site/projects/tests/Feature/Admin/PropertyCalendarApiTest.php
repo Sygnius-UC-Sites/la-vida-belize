@@ -3,6 +3,9 @@
 namespace Tests\Feature\Admin;
 
 use App\Models\User;
+use App\Models\Pms\PmsRoom;
+use App\Models\Property;
+use App\Services\PmsCalendarLink;
 use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
@@ -48,6 +51,102 @@ class PropertyCalendarApiTest extends TestCase
     }
 
     private function actor(): User { return User::findOrFail($this->userId); }
+
+    private function hostawayRoom(): PmsRoom
+    {
+        return PmsRoom::create([
+            'pms_source' => 'hostaway', 'pms_room_id' => '212730',
+            'pms_property_id' => '212730', 'name' => 'Calendar PMS fixture',
+            'currency' => 'EUR',
+        ]);
+    }
+
+    public function test_pms_calendar_is_authoritative_and_missing_days_stay_unknown(): void
+    {
+        $room = $this->hostawayRoom();
+        DB::table('properties')->where('id', $this->propertyId)->update([
+            'pms_source' => 'hostaway', 'pms_room_id' => $room->id,
+            'weekend_rate' => 999, 'weekend_days' => '0,1,2,3,4,5,6',
+        ]);
+        foreach ([['2026-12-01', 0, 231, false], ['2026-12-02', 1, 223, true], ['2026-12-03', 1, 217, false], ['2026-12-04', -1, null, false]] as [$date, $state, $price, $stopSell]) {
+            DB::table('pms_calendar')->insert([
+                'pms_source' => 'hostaway', 'pms_room_id' => '212730', 'pms_property_id' => '212730',
+                'date' => $date, 'state' => $state, 'nightly_rate' => $price,
+                'currency' => 'EUR', 'min_stay' => 2, 'max_stay' => 14,
+                'closed_to_arrival' => true, 'closed_to_departure' => true, 'stop_sell' => $stopSell,
+            ]);
+        }
+        // Same external ID at another provider must not affect Hostaway dates.
+        DB::table('pms_calendar')->insert([
+            'pms_source' => 'lodgify', 'pms_room_id' => '212730', 'pms_property_id' => '212730',
+            'date' => '2026-12-01', 'state' => 1, 'nightly_rate' => 999,
+        ]);
+        DB::table('property_rates')->insert([
+            'property_id' => $this->propertyId, 'single_date' => '2026-12-01',
+            'single_date_timestamp' => strtotime('2026-12-01'), 'price' => 888,
+            'is_available' => 1, 'platform_type' => 'airbnb', 'currency' => 'USD',
+        ]);
+        $response = $this->actingAs($this->actor())->getJson('/admin/properties/' . $this->propertyId . '/calendar/days?from=2026-12-01&to=2026-12-05')->assertOk();
+        $days = collect($response->json('days'))->keyBy('date');
+        $this->assertEquals(231, $days['2026-12-01']['price']);
+        $this->assertFalse($days['2026-12-01']['is_available']);
+        $this->assertSame('Hostaway', $days['2026-12-01']['source_label']);
+        $this->assertSame('EUR', $days['2026-12-01']['currency']);
+        $this->assertSame(2, $days['2026-12-01']['min_stay']);
+        $this->assertSame(14, $days['2026-12-01']['max_stay']);
+        $this->assertTrue($days['2026-12-01']['closed_to_arrival']);
+        $this->assertTrue($days['2026-12-01']['closed_to_departure']);
+        $this->assertFalse($days['2026-12-02']['is_available']);
+        $this->assertTrue($days['2026-12-02']['stop_sell']);
+        $this->assertTrue($days['2026-12-03']['is_available']);
+        $this->assertEquals(217, $days['2026-12-03']['price']);
+        foreach (['2026-12-04', '2026-12-05'] as $unknown) {
+            $this->assertSame(-1, $days[$unknown]['state']);
+            $this->assertSame('blocked', $days[$unknown]['status']);
+            $this->assertFalse($days[$unknown]['is_available']);
+            $this->assertNull($days[$unknown]['price']);
+        }
+    }
+
+    public function test_legacy_pms_mapping_is_provider_scoped_and_never_uses_numeric_local_id(): void
+    {
+        $room = $this->hostawayRoom();
+        DB::table('properties')->where('id', $this->propertyId)->update([
+            'api_pms' => 'hostaway', 'api_id' => '212730',
+        ]);
+        DB::table('pms_calendar')->insert([
+            'pms_source' => 'hostaway', 'pms_room_id' => '212730', 'pms_property_id' => '212730',
+            'date' => '2026-12-01', 'state' => 1, 'nightly_rate' => 231,
+        ]);
+        $this->actingAs($this->actor())->getJson('/admin/properties/' . $this->propertyId . '/calendar/days?from=2026-12-01&to=2026-12-01')
+            ->assertOk()->assertJsonPath('days.0.price', 231)->assertJsonPath('days.0.is_available', true);
+        foreach ([['api_pms' => 'lodgify', 'api_id' => '212730'], ['api_pms' => 'hostaway', 'api_id' => (string) $room->id], ['api_pms' => 'hostaway', 'api_id' => '212730', 'pms_room_id' => 999999]] as $mapping) {
+            DB::table('properties')->where('id', $this->propertyId)->update($mapping);
+            $this->actingAs($this->actor())->getJson('/admin/properties/' . $this->propertyId . '/calendar/days?from=2026-12-01&to=2026-12-01')
+                ->assertOk()->assertJsonPath('days.0.price', null)->assertJsonPath('days.0.is_available', false)
+                ->assertJsonPath('days.0.source', 'pms');
+        }
+    }
+
+    public function test_shared_calendar_link_rejects_conflicting_explicit_provider_and_local_room(): void
+    {
+        $room = $this->hostawayRoom();
+        $resolver = app(PmsCalendarLink::class);
+        $property = Property::findOrFail($this->propertyId);
+        $this->assertFalse($resolver->isLinked($property));
+        $property->pms_room_id = $room->id;
+        $property->pms_source = 'hostaway';
+        $this->assertTrue($resolver->isLinked($property));
+        $this->assertSame($room->id, $resolver->resolve($property)->id);
+        $property->pms_source = 'lodgify';
+        $this->assertNull($resolver->resolve($property));
+        $property->pms_source = 'hostaway';
+        $property->api_pms = 'lodgify';
+        $this->assertNull($resolver->resolve($property));
+        $property->api_pms = 'hostaway';
+        $property->api_id = 'unrelated-room';
+        $this->assertNull($resolver->resolve($property));
+    }
 
     public function test_days_returns_default_price_when_no_rules(): void
     {

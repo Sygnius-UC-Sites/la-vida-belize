@@ -87,6 +87,9 @@
     function arm() {
         var pickerInput = $id('widget-check-in');
         if (pickerInput && cfg.availUrl) {
+            var initial = JSON.parse(pickerInput.getAttribute('data-availability') || 'null');
+            var initialDp = window.VRDatepicker || window.JCDatepicker;
+            if (initial && initialDp && initialDp.applyAvailability) initialDp.applyAvailability(pickerInput, initial);
             var from = new Date();
             var to = new Date();
             to.setMonth(to.getMonth() + 18);
@@ -106,6 +109,10 @@
                 // no-checkout), min-stay AND nightly rates render on the calendar.
                 // (Older builds exposed JCDatepicker — keep it as a fallback so a
                 // stale picker bundle still receives the data.)
+                if (!availability || availability.ok !== true) return;
+                availability.start_date = ymd(from);
+                availability.end_date = ymd(to);
+                pickerInput.dispatchEvent(new CustomEvent('pms:availability', { detail: availability }));
                 var dp = window.VRDatepicker || window.JCDatepicker;
                 if (dp && dp.applyAvailability) {
                     dp.applyAvailability(pickerInput, availability);

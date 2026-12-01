@@ -339,14 +339,20 @@
 <aside class="stay-detail-aside">
 @php
     $context = \App\Helpers\BookingContext::fromRequest(request());
-    $pmsLimits = $data->pmsRoom
-        ? \App\Helper\BookingPartyValidator::limits($data->pmsRoom)
+    $calendarLink = app(\App\Services\PmsCalendarLink::class);
+    $calendarRoom = $calendarLink->resolve($data);
+    $calendarIsLinked = $calendarLink->isLinked($data);
+    $pmsLimits = $calendarRoom
+        ? \App\Helper\BookingPartyValidator::limits($calendarRoom)
         : null;
     $maxGuests = $pmsLimits && $pmsLimits['max_guests'] > 0
         ? $pmsLimits['max_guests']
         : max((int) $data->sleeps, (int) $data->no_of_guest, 1);
-    $widgetBlocked = $data->pmsRoom
-        ? ['blocked' => [], 'checkin' => [], 'checkout' => []]
+    $widgetAvailability = $calendarIsLinked
+        ? app(\App\Http\Controllers\AvailabilityController::class)->snapshot($calendarRoom)
+        : null;
+    $widgetBlocked = $widgetAvailability
+        ? ['blocked' => $widgetAvailability['blocked'], 'checkin' => $widgetAvailability['no_checkin'], 'checkout' => $widgetAvailability['no_checkout']]
         : (new \App\Helper\LiveCart())->iCalDataCheckInCheckOutCheckinCheckout($data->id);
     $petsAllowed = $pmsLimits
         ? $pmsLimits['pets_allowed'] === true
@@ -373,6 +379,7 @@
 <input type="text" id="widget-check-in" name="check_in" readonly
        placeholder="Add date"
        data-vr-datepicker="range-blocked"
+       data-availability='@json($widgetAvailability)'
        data-end-input="#widget-check-out"
        data-blocked='@json($widgetBlocked["blocked"] ?? [])'
        data-no-checkin='@json($widgetBlocked["checkin"] ?? [])'
@@ -961,12 +968,37 @@
         const todayIso = iso(dateToday.getFullYear(), dateToday.getMonth(), dateToday.getDate());
         let month = new Date(dateToday.getFullYear(), dateToday.getMonth(), 1, 12);
         let mode = 'checkin';
+        let availability = JSON.parse(ci.getAttribute('data-availability') || 'null');
         const blocked = new Set();
         try {
             JSON.parse(ci.getAttribute('data-blocked') || '[]').forEach(function (d) {
                 blocked.add(String(d).slice(0, 10));
             });
         } catch (_) {}
+        function allowed(s) {
+            if (s < todayIso || (availability && (s < availability.start_date || s > availability.end_date || (availability.max_date && s > availability.max_date)))) return false;
+            if (blocked.has(s)) return false;
+            const checkout = mode === 'checkout' && ci.value && s > ci.value;
+            const no = availability ? (checkout ? availability.no_checkout : availability.no_checkin) : [];
+            if ((no || []).includes(s)) return false;
+            if (checkout) {
+                const nights = Math.round((new Date(s + 'T12:00:00') - new Date(ci.value + 'T12:00:00')) / 86400000);
+                const min = availability ? Math.max((availability.min_stay_by_date || {})[ci.value] || 1, availability.min_stay || 1) : Number(ci.dataset.minNights || 1);
+                const max = availability ? ((availability.max_stay_by_date || {})[ci.value] || availability.max_stay) : Number(ci.dataset.maxNights || 0);
+                if (nights < min || (max && nights > max)) return false;
+                for (let d = new Date(ci.value + 'T12:00:00'); iso(d.getFullYear(), d.getMonth(), d.getDate()) < s; d.setDate(d.getDate() + 1)) {
+                    const night = iso(d.getFullYear(), d.getMonth(), d.getDate());
+                    if (availability ? (availability.occupied_nights || []).includes(night) : blocked.has(night)) return false;
+                }
+            }
+            return true;
+        }
+        ci.addEventListener('pms:availability', function (event) {
+            availability = event.detail;
+            blocked.clear();
+            (availability.blocked || []).forEach(function (d) { blocked.add(d); });
+            render();
+        });
         function emit() {
             ci.dispatchEvent(new Event('change', { bubbles: true }));
             co.dispatchEvent(new Event('change', { bubbles: true }));
@@ -1012,7 +1044,15 @@
                     b.className = 'calendar-day';
                     b.textContent = String(day);
                     b.dataset.date = s;
-                    if (s < todayIso || blocked.has(s)) b.disabled = true;
+                    if (!allowed(s)) b.disabled = true;
+                    const rate = availability && (availability.rates || {})[s];
+                    if (rate) {
+                        const price = document.createElement('small');
+                        price.style.display = 'block';
+                        price.style.fontSize = '10px';
+                        price.textContent = new Intl.NumberFormat('en-US', { style: 'currency', currency: availability.currency || 'USD', maximumFractionDigits: 0 }).format(rate);
+                        b.appendChild(price);
+                    }
                     if (blocked.has(s)) b.classList.add('is-blocked');
                     if (s === todayIso) b.classList.add('today');
                     if (s === ci.value || s === co.value) b.classList.add('selected');
@@ -1029,6 +1069,7 @@
             if (prompt) prompt.textContent = mode === 'checkin' ? 'Choose your check-in date' : 'Choose your check-out date';
         }
         function pick(s) {
+            if (!allowed(s)) return;
             if (mode === 'checkin' || !ci.value || s <= ci.value) {
                 ci.value = s;
                 co.value = '';

@@ -51,7 +51,9 @@
         var cfg = configFor(input);
         var endInputSel = input.dataset.endInput;
         var endInput = endInputSel ? document.querySelector(endInputSel) : null;
+        var initialAvailability = JSON.parse(input.getAttribute('data-availability') || 'null');
         var blocked = parseJsonAttr(input, 'data-blocked');
+        if (initialAvailability && !availByInput.has(input)) availByInput.set(input, initialAvailability);
         var noCheckin = parseJsonAttr(input, 'data-no-checkin');
         var noCheckout = parseJsonAttr(input, 'data-no-checkout');
         var minNights = parseInt(input.dataset.minNights || '0', 10);
@@ -100,6 +102,13 @@
             minDate: new Date(),
             filter: function (date, picked) {
                 var ymd = date.format('YYYY-MM-DD');
+                var live = availByInput.get(input) || {};
+                if (live.start_date && (ymd < live.start_date || ymd > live.end_date)) return true;
+                if (live.max_date && ymd > live.max_date) return true;
+                if (picked.length === 1) {
+                    var rangeStart = picked[0].format('YYYY-MM-DD');
+                    if ((live.occupied_nights || []).some(function (night) { return night >= rangeStart && night < ymd; })) return true;
+                }
                 // Hard blocks (interior nights of existing bookings) are always locked.
                 if (blocked.indexOf(ymd) !== -1) return true;
 
@@ -121,7 +130,10 @@
             }
         };
         if (mode === 'range' || mode === 'range-blocked') {
-            opts.LockPlugin.inseparable = true;
+            // PMS occupancy is checked against occupied_nights above. The bundled
+            // inseparable scan treats arrival/departure restrictions on interior
+            // days as occupied nights, incorrectly rejecting valid stays through them.
+            opts.LockPlugin.inseparable = !Array.isArray((availByInput.get(input) || {}).occupied_nights);
         }
         if (minNights > 0 && (mode === 'range' || mode === 'range-blocked')) {
             opts.LockPlugin.minDays = minNights + 1; // Easepick counts days; min_stay is in nights
@@ -223,6 +235,19 @@
         // Dispatch the events ourselves on every selection so consumers can
         // treat the picker like a normal text input.
         picker.on('select', function () {
+            var selection = availByInput.get(input) || {};
+            var selectedStart = picker.getStartDate();
+            var selectedEnd = picker.getEndDate ? picker.getEndDate() : null;
+            if (selectedStart && selectedEnd) {
+                var selectedYmd = selectedStart.format('YYYY-MM-DD');
+                var nights = Math.round((new Date(selectedEnd.format('YYYY-MM-DD') + 'T12:00:00') - new Date(selectedYmd + 'T12:00:00')) / 86400000);
+                var maximum = (selection.max_stay_by_date || {})[selectedYmd] || selection.max_stay;
+                if (nights < Math.max((selection.min_stay_by_date || {})[selectedYmd] || 1, selection.min_stay || 1) || (maximum && nights > maximum)) {
+                    picker.clear();
+                    input.value = '';
+                    if (endInput) endInput.value = '';
+                }
+            }
             input.dispatchEvent(new Event('input',  { bubbles: true }));
             input.dispatchEvent(new Event('change', { bubbles: true }));
             if (endInput) {
@@ -356,10 +381,10 @@
         // because the map can hold 700+ dates). Preserve any previously stored
         // rates when this refresh doesn't include them (e.g. admin blocked-dates).
         if (data.rates || data.currency) {
-            availByInput.set(input, {
+            availByInput.set(input, Object.assign({}, availByInput.get(input) || {}, {
                 rates: data.rates || (availByInput.get(input) || {}).rates || {},
                 currency: data.currency || (availByInput.get(input) || {}).currency || ''
-            });
+            }));
         }
         destroyIfExists(input);
         instantiate(input);
@@ -447,6 +472,8 @@
         refreshBlockedDates: refreshBlockedDates,
         applyAvailability: function (input, data) {
             if (!input || !data || data.ok === false) return;
+            availByInput.set(input, data);
+            input.setAttribute('data-availability', JSON.stringify(data));
             applyBlocked(input, {
                 blocked: data.blocked || [],
                 checkin: data.no_checkin || data.checkin || [],

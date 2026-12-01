@@ -163,8 +163,15 @@ class SyncAllPmsData extends Command
 
         // [PMS-MODULE] keep the site's legacy listing table fresh so homepage/
         // listing sections (whatever their per-site design) show PMS data.
-        try { $this->call('pms:sync-calendars'); } catch (\Throwable $e) { $this->warn('Calendar sync skipped: '.$e->getMessage()); }
-        try { $this->call('pms:backfill-legacy'); } catch (\Throwable $e) { $this->warn('Legacy backfill skipped: '.$e->getMessage()); }
+        foreach (['pms:sync-calendars', 'pms:backfill-legacy'] as $command) {
+            try {
+                $options = $requestedProvider && $command === 'pms:sync-calendars' ? ['--provider' => $requestedProvider] : [];
+                if ($this->call($command, $options) !== self::SUCCESS) $failures++;
+            } catch (\Throwable $e) {
+                $failures++;
+                $this->warn($command . ' failed: ' . $e->getMessage());
+            }
+        }
 
         if ($failures > 0) {
             $this->error("PMS sync completed with {$failures} failure(s). Review the errors above before retrying.");
