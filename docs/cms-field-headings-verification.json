@@ -1,0 +1,35 @@
+{
+  "verified_on": "2026-12-01",
+  "environment": "local only",
+  "review_link": "http://127.0.0.1:8000/admin/cms/9/edit?media_field=content-content_084",
+  "schema_audit": {
+    "page_definitions": 25,
+    "field_definitions": 633,
+    "headings_changed": 566,
+    "remaining_copied_text_excerpt_headings": 0,
+    "duplicate_labels_within_group": 0,
+    "shared_copy_definitions_checked": 32,
+    "shared_copy_changes_required": false,
+    "preserved": ["field keys", "defaults", "saved content", "types", "groups", "aliases", "field ordering"]
+  },
+  "examples": [
+    {"old": "Text — Not quite a resort. So much more than a rental.", "new": "Experience section introduction"},
+    {"old": "Heading — A place where", "new": "Heading opening line"},
+    {"old": "Text — Swim before breakfast. Wander down to the pier...", "new": "Experience description"},
+    {"old": "Link label — Experience La Vida", "new": "Experience button label"},
+    {"old": "Text — 01", "new": "Amenity 1 number"}
+  ],
+  "verification": [
+    "Every guest schema field maps to a frontend template reader",
+    "System and shared-copy save/refresh/read/render coverage passed",
+    "New DOM test verifies all 15 Home Experience fields save and target their intended frontend elements",
+    "Admin label-for associations stay stable when saved field values change",
+    "Browser: heading, description, button label and amenity title saved, survived reopening and appeared in the correct public elements",
+    "Browser: Checkout displays 129 descriptive headings with no copied-text excerpt labels",
+    "Original Home CMS content restored after browser verification",
+    "PHP test syntax and git diff --check passed"
+  ],
+  "regression_suite": {"tests": 547, "assertions": 4902, "errors": 0, "failures": 0},
+  "reviews": {"specification": "approved", "quality": "approved"},
+  "release_boundary": "No commit, push or staging deployment. Local review and explicit instruction remain required before pushing."
+}

@@ -1,0 +1,22 @@
+{
+  "label_001": {
+    "label": "Expired-link heading",
+    "type": "text",
+    "default": "Link Expired"
+  },
+  "label_002": {
+    "label": "Expired-link support explanation",
+    "type": "text",
+    "default": "Please contact us and we'll send you a fresh payment link right away."
+  },
+  "label_003": {
+    "label": "Contact action label",
+    "type": "text",
+    "default": "Contact Us"
+  },
+  "navigation_contact_url": {
+    "label": "Contact link destination",
+    "type": "url",
+    "default": "/contact-us"
+  }
+}

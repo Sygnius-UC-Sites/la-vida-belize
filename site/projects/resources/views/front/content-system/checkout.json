@@ -1,0 +1,648 @@
+{
+  "label_001": {
+    "label": "Back-to-property accessible label",
+    "type": "text",
+    "default": "Back to property"
+  },
+  "label_002": {
+    "label": "Header back-link text prefix",
+    "type": "text",
+    "default": "Back to"
+  },
+  "label_003": {
+    "label": "Checkout introduction",
+    "type": "text",
+    "default": "Review your trip and complete your booking."
+  },
+  "label_004": {
+    "label": "Unavailable quote error prefix",
+    "type": "text",
+    "default": "We can't price this stay:"
+  },
+  "label_005": {
+    "label": "Quote error back-link text prefix",
+    "type": "text",
+    "default": "Back to"
+  },
+  "label_006": {
+    "label": "Trip details section heading",
+    "type": "text",
+    "default": "Trip information"
+  },
+  "label_007": {
+    "label": "Trip date-summary label",
+    "type": "text",
+    "default": "Dates"
+  },
+  "label_008": {
+    "label": "Trip guest-summary label",
+    "type": "text",
+    "default": "Guests"
+  },
+  "label_009": {
+    "label": "Trip editing instruction",
+    "type": "text",
+    "default": "Edit dates or guests in the summary on the right."
+  },
+  "label_010": {
+    "label": "Card payment option name",
+    "type": "text",
+    "default": "Credit or debit card"
+  },
+  "label_011": {
+    "label": "Card details field label",
+    "type": "text",
+    "default": "Card details *"
+  },
+  "label_012": {
+    "label": "Hosted card payment explanation",
+    "type": "text",
+    "default": "You'll be taken to our secure card form when you confirm."
+  },
+  "label_013": {
+    "label": "PayPal payment option name",
+    "type": "text",
+    "default": "PayPal"
+  },
+  "label_014": {
+    "label": "PayPal redirect explanation",
+    "type": "text",
+    "default": "You'll be redirected to PayPal to complete your payment securely. After approval you'll come back here."
+  },
+  "label_015": {
+    "label": "Unavailable-payment section heading",
+    "type": "text",
+    "default": "Payment"
+  },
+  "label_016": {
+    "label": "Unavailable-payment explanation",
+    "type": "text",
+    "default": "No payment gateway is currently enabled for this property. Please contact the host directly."
+  },
+  "label_017": {
+    "label": "Request-booking section heading",
+    "type": "text",
+    "default": "How booking works here"
+  },
+  "label_018": {
+    "label": "Request-only property explanation",
+    "type": "text",
+    "default": "This property doesn't accept instant payments."
+  },
+  "label_019": {
+    "label": "Booking request and approval explanation",
+    "type": "text",
+    "default": "When you submit, the host receives your request and will reply within 24 hours. If they approve, they'll send you a secure payment link to complete the booking — no charge happens now."
+  },
+  "label_020": {
+    "label": "Contact details section heading",
+    "type": "text",
+    "default": "Contact information"
+  },
+  "label_021": {
+    "label": "First-name field label",
+    "type": "text",
+    "default": "First name *"
+  },
+  "label_022": {
+    "label": "First-name placeholder",
+    "type": "text",
+    "default": "First name"
+  },
+  "label_023": {
+    "label": "Last-name field label",
+    "type": "text",
+    "default": "Last name *"
+  },
+  "label_024": {
+    "label": "Last-name placeholder",
+    "type": "text",
+    "default": "Last name"
+  },
+  "label_025": {
+    "label": "Phone-number field label",
+    "type": "text",
+    "default": "Phone number *"
+  },
+  "label_026": {
+    "label": "United States dial-code option",
+    "type": "text",
+    "default": "US (+1)"
+  },
+  "label_027": {
+    "label": "Costa Rica dial-code option",
+    "type": "text",
+    "default": "CR (+506)"
+  },
+  "label_028": {
+    "label": "United Kingdom dial-code option",
+    "type": "text",
+    "default": "UK (+44)"
+  },
+  "label_029": {
+    "label": "India dial-code option",
+    "type": "text",
+    "default": "IN (+91)"
+  },
+  "label_030": {
+    "label": "Australia dial-code option",
+    "type": "text",
+    "default": "AU (+61)"
+  },
+  "label_031": {
+    "label": "France dial-code option",
+    "type": "text",
+    "default": "FR (+33)"
+  },
+  "label_032": {
+    "label": "Germany dial-code option",
+    "type": "text",
+    "default": "DE (+49)"
+  },
+  "label_033": {
+    "label": "Email-address field label",
+    "type": "text",
+    "default": "Email address *"
+  },
+  "label_034": {
+    "label": "Email-address placeholder",
+    "type": "text",
+    "default": "you@example.com"
+  },
+  "label_035": {
+    "label": "Referral-source field label",
+    "type": "text",
+    "default": "How did you hear about us?"
+  },
+  "label_036": {
+    "label": "Host-message field label",
+    "type": "text",
+    "default": "Message (optional)"
+  },
+  "label_037": {
+    "label": "Host-message placeholder",
+    "type": "text",
+    "default": "Anything we should know about your stay?"
+  },
+  "label_038": {
+    "label": "Confirmation email explanation",
+    "type": "text",
+    "default": "The booking confirmation will be sent to this email."
+  },
+  "label_039": {
+    "label": "Agreement consent introduction",
+    "type": "text",
+    "default": "By completing this booking you agree to sign the"
+  },
+  "label_040": {
+    "label": "Rental-agreement link label",
+    "type": "text",
+    "default": "Rental Agreement"
+  },
+  "label_041": {
+    "label": "Agreement consent ending",
+    "type": "text",
+    "default": ", the Privacy Policy and the House Rules."
+  },
+  "label_042": {
+    "label": "Agreement email-signing explanation",
+    "type": "text",
+    "default": "After payment we'll email you a secure link to sign the agreement before your check-in."
+  },
+  "label_043": {
+    "label": "Agreement signing reminder",
+    "type": "text",
+    "default": "You'll be asked to sign the rental agreement before your check-in."
+  },
+  "label_044": {
+    "label": "Terms consent introduction",
+    "type": "text",
+    "default": "By completing this booking you agree to the"
+  },
+  "label_045": {
+    "label": "Terms link label",
+    "type": "text",
+    "default": "Terms and Conditions"
+  },
+  "label_046": {
+    "label": "Privacy link label",
+    "type": "text",
+    "default": "Privacy Policy"
+  },
+  "label_047": {
+    "label": "Policy list connector",
+    "type": "text",
+    "default": "and"
+  },
+  "label_048": {
+    "label": "House-rules link label",
+    "type": "text",
+    "default": "House Rules"
+  },
+  "label_049": {
+    "label": "Card payment submit button label",
+    "type": "text",
+    "default": "Confirm and Pay"
+  },
+  "label_050": {
+    "label": "Booking-request submit button label",
+    "type": "text",
+    "default": "Send Booking Request"
+  },
+  "label_051": {
+    "label": "Summary check-in label",
+    "type": "text",
+    "default": "CHECK-IN"
+  },
+  "label_052": {
+    "label": "Summary check-in placeholder",
+    "type": "text",
+    "default": "Add date"
+  },
+  "label_053": {
+    "label": "Summary check-out label",
+    "type": "text",
+    "default": "CHECKOUT"
+  },
+  "label_054": {
+    "label": "Summary check-out placeholder",
+    "type": "text",
+    "default": "Add date"
+  },
+  "label_055": {
+    "label": "Summary guest-picker label",
+    "type": "text",
+    "default": "GUESTS"
+  },
+  "label_056": {
+    "label": "Guest summary singular unit",
+    "type": "text",
+    "default": "guest"
+  },
+  "label_057": {
+    "label": "Adult guest-type label",
+    "type": "text",
+    "default": "Adults"
+  },
+  "label_058": {
+    "label": "Adult age-range note",
+    "type": "text",
+    "default": "Ages 13+"
+  },
+  "label_059": {
+    "label": "Remove adult accessible label",
+    "type": "text",
+    "default": "Decrease adults"
+  },
+  "label_060": {
+    "label": "Add adult accessible label",
+    "type": "text",
+    "default": "Increase adults"
+  },
+  "label_061": {
+    "label": "Child guest-type label",
+    "type": "text",
+    "default": "Children"
+  },
+  "label_062": {
+    "label": "Child age-range note",
+    "type": "text",
+    "default": "Ages 2–12"
+  },
+  "label_063": {
+    "label": "Remove child accessible label",
+    "type": "text",
+    "default": "Decrease children"
+  },
+  "label_064": {
+    "label": "Add child accessible label",
+    "type": "text",
+    "default": "Increase children"
+  },
+  "label_065": {
+    "label": "Pet guest-type label",
+    "type": "text",
+    "default": "Pets"
+  },
+  "label_066": {
+    "label": "Pet limit prefix",
+    "type": "text",
+    "default": "Up to"
+  },
+  "label_067": {
+    "label": "Remove pet accessible label",
+    "type": "text",
+    "default": "Decrease pets"
+  },
+  "label_068": {
+    "label": "Add pet accessible label",
+    "type": "text",
+    "default": "Increase pets"
+  },
+  "label_069": {
+    "label": "Guest-picker close button label",
+    "type": "text",
+    "default": "Close"
+  },
+  "label_070": {
+    "label": "Optional extras section heading",
+    "type": "text",
+    "default": "Add-ons"
+  },
+  "label_071": {
+    "label": "Coupon prompt",
+    "type": "text",
+    "default": "Have a coupon code?"
+  },
+  "label_072": {
+    "label": "Coupon-code placeholder",
+    "type": "text",
+    "default": "ENTER CODE"
+  },
+  "label_073": {
+    "label": "Apply coupon button label",
+    "type": "text",
+    "default": "Apply"
+  },
+  "label_074": {
+    "label": "Applied coupon status text",
+    "type": "text",
+    "default": "applied"
+  },
+  "label_075": {
+    "label": "Remove coupon button label",
+    "type": "text",
+    "default": "Remove"
+  },
+  "label_076": {
+    "label": "Coupon receipt-row prefix",
+    "type": "text",
+    "default": "Coupon ("
+  },
+  "label_077": {
+    "label": "Tax receipt-row label",
+    "type": "text",
+    "default": "Tax"
+  },
+  "label_078": {
+    "label": "Deposit receipt-row label",
+    "type": "text",
+    "default": "Refundable deposit"
+  },
+  "label_079": {
+    "label": "Total receipt-row currency prefix",
+    "type": "text",
+    "default": "Total ("
+  },
+  "label_080": {
+    "label": "Payment-plan section heading",
+    "type": "text",
+    "default": "Payment schedule"
+  },
+  "payment_choice_heading": {
+    "label": "Multiple payment options heading",
+    "type": "text",
+    "default": "Choose how to pay"
+  },
+  "payment_heading": {
+    "label": "Single payment option heading",
+    "type": "text",
+    "default": "Payment"
+  },
+  "cancellation_default": {
+    "label": "Fallback cancellation explanation",
+    "type": "text",
+    "default": "Standard cancellation policy applies."
+  },
+  "rate_night_suffix": {
+    "label": "Add-on nightly-rate suffix",
+    "type": "text",
+    "default": " / night"
+  },
+  "source_select": {
+    "label": "Referral dropdown empty option",
+    "type": "text",
+    "default": "— Select —"
+  },
+  "source_google": {
+    "label": "Search-engine referral option",
+    "type": "text",
+    "default": "Google"
+  },
+  "source_social": {
+    "label": "Social-media referral option",
+    "type": "text",
+    "default": "Social Media"
+  },
+  "source_friend": {
+    "label": "Friend-referral option",
+    "type": "text",
+    "default": "Friend referral"
+  },
+  "source_returning_guest": {
+    "label": "Returning-guest referral option",
+    "type": "text",
+    "default": "Returning guest"
+  },
+  "source_other": {
+    "label": "Other referral option",
+    "type": "text",
+    "default": "Other"
+  },
+  "terms_url": {
+    "label": "Terms and conditions destination",
+    "type": "url",
+    "default": "/terms-of-service"
+  },
+  "privacy_url": {
+    "label": "Privacy policy destination",
+    "type": "url",
+    "default": "/privacy-policy"
+  },
+  "policies_url": {
+    "label": "House rules destination (blank uses the property policies section)",
+    "type": "url",
+    "default": "",
+    "inherit": true
+  },
+  "script_msg_002": {
+    "label": "PayPal submit button label",
+    "type": "text",
+    "default": "Continue to PayPal"
+  },
+  "script_msg_003": {
+    "label": "Trip date-summary empty state",
+    "type": "text",
+    "default": "Add dates"
+  },
+  "script_msg_004": {
+    "label": "Payment-plan installment prefix",
+    "type": "text",
+    "default": "Installment "
+  },
+  "script_msg_005": {
+    "label": "Unnamed charge fallback label",
+    "type": "text",
+    "default": "Charge"
+  },
+  "script_msg_007": {
+    "label": "Unavailable quote error message",
+    "type": "text",
+    "default": "Unable to compute quote"
+  },
+  "script_msg_008": {
+    "label": "Coupon rejection fallback message",
+    "type": "text",
+    "default": "Coupon could not be applied."
+  },
+  "script_msg_009": {
+    "label": "Coupon success message",
+    "type": "text",
+    "default": "Coupon applied."
+  },
+  "script_msg_010": {
+    "label": "Coupon discount amount prefix",
+    "type": "text",
+    "default": "Coupon applied — −$"
+  },
+  "script_msg_011": {
+    "label": "Coupon stay-ineligibility message",
+    "type": "text",
+    "default": "Coupon could not be applied to this stay."
+  },
+  "script_msg_012": {
+    "label": "Quote refresh error message",
+    "type": "text",
+    "default": "Could not refresh quote. Please try again."
+  },
+  "script_msg_013": {
+    "label": "Coupon network error message",
+    "type": "text",
+    "default": "Network error — please try again."
+  },
+  "script_msg_014": {
+    "label": "Missing coupon-code message",
+    "type": "text",
+    "default": "Enter a code first."
+  },
+  "script_msg_015": {
+    "label": "Missing coupon dates message",
+    "type": "text",
+    "default": "Pick your dates first — coupons depend on the stay."
+  },
+  "script_msg_017": {
+    "label": "Missing Stripe configuration message",
+    "type": "text",
+    "default": "Stripe is not configured. Please refresh or contact support."
+  },
+  "script_msg_018": {
+    "label": "Payment preparation button label",
+    "type": "text",
+    "default": "Confirming..."
+  },
+  "script_msg_019": {
+    "label": "Payment preparation error message",
+    "type": "text",
+    "default": "Could not prepare payment."
+  },
+  "script_msg_020": {
+    "label": "Payment setup button label",
+    "type": "text",
+    "default": "Securing payment..."
+  },
+  "script_msg_021": {
+    "label": "Price-change warning message",
+    "type": "text",
+    "default": "The price changed while preparing payment. Please review the updated price."
+  },
+  "script_msg_022": {
+    "label": "Payment initialization error message",
+    "type": "text",
+    "default": "Could not initialize payment."
+  },
+  "script_msg_023": {
+    "label": "Card processing button label",
+    "type": "text",
+    "default": "Processing..."
+  },
+  "script_msg_024": {
+    "label": "Card-decline fallback message",
+    "type": "text",
+    "default": "Payment failed. Please check your card details and try again."
+  },
+  "script_msg_025": {
+    "label": "Payment confirmation error message",
+    "type": "text",
+    "default": "Payment could not be confirmed. Please try again or contact support."
+  },
+  "script_msg_026": {
+    "label": "Payment completion error message",
+    "type": "text",
+    "default": "Sorry, we could not complete your payment. Please try again."
+  },
+  "script_msg_027": {
+    "label": "Card validation error message",
+    "type": "text",
+    "default": "Card validation failed."
+  },
+  "script_msg_028": {
+    "label": "Card payment network error message",
+    "type": "text",
+    "default": "Network error. Please try again."
+  },
+  "script_msg_029": {
+    "label": "Stripe connection error message",
+    "type": "text",
+    "default": "Could not contact Stripe. Please try again."
+  },
+  "script_msg_030": {
+    "label": "PayPal redirect button label",
+    "type": "text",
+    "default": "Redirecting to PayPal…"
+  },
+  "script_msg_031": {
+    "label": "Request submission button label",
+    "type": "text",
+    "default": "Submitting..."
+  },
+  "script_msg_032": {
+    "label": "Request submission error message",
+    "type": "text",
+    "default": "Sorry, we could not complete your request. Please try again."
+  },
+  "summary_guest_plural": {
+    "label": "Multiple guests summary unit",
+    "type": "text",
+    "default": "guests"
+  },
+  "summary_child_singular": {
+    "label": "One child summary unit",
+    "type": "text",
+    "default": "child"
+  },
+  "summary_child_plural": {
+    "label": "Multiple children summary unit",
+    "type": "text",
+    "default": "children"
+  },
+  "summary_pet_singular": {
+    "label": "One pet summary unit",
+    "type": "text",
+    "default": "pet"
+  },
+  "summary_pet_plural": {
+    "label": "Multiple pets summary unit",
+    "type": "text",
+    "default": "pets"
+  },
+  "coupon_applying_label": {
+    "label": "Applying coupon button",
+    "type": "text",
+    "default": "Applying…"
+  },
+  "coupon_discount_suffix": {
+    "label": "Applied-coupon discount suffix",
+    "type": "text",
+    "default": " off."
+  }
+}

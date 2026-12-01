@@ -62,6 +62,24 @@ class SettingsWhitelistTest extends TestCase
         return User::findOrFail($this->userId);
     }
 
+    public function test_booking_links_accept_safe_destinations_and_reject_unsafe_schemes(): void
+    {
+        $this->actingAs($this->actor());
+        foreach (['/properties#availability', '#booking', 'https://example.com/book'] as $url) {
+            $this->post('/admin/setting', ['header_cta_url' => $url, 'mobile_booking_url' => $url])
+                ->assertSessionHasNoErrors()->assertRedirect();
+            $this->assertDatabaseHas('basic_settings', ['name' => 'header_cta_url', 'value' => $url]);
+            $this->assertDatabaseHas('basic_settings', ['name' => 'mobile_booking_url', 'value' => $url]);
+        }
+        foreach (['javascript:alert(1)', '//example.com/book', "https://example.com/\nbook", 'data:text/html,test', 'https:\\example.com'] as $url) {
+            $this->postJson('/admin/setting', ['header_cta_url' => $url])->assertUnprocessable();
+        }
+        $this->postJson('/admin/setting', ["header_'cta_url" => 'javascript:alert(1)'])->assertUnprocessable();
+        $this->post('/admin/setting', ['header_cta_url' => '', 'mobile_booking_url' => ''])
+            ->assertSessionHasNoErrors()->assertRedirect();
+        $this->assertDatabaseHas('basic_settings', ['name' => 'header_cta_url', 'value' => null]);
+    }
+
     public function test_setting_post_saves_managed_key(): void
     {
         // copyright is in MANAGED_KEYS — should save successfully

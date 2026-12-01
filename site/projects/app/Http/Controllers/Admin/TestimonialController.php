@@ -51,6 +51,7 @@ class TestimonialController extends Controller
 
     public function store(Request $request)
     {
+        $request->validate(['score'=>'sometimes|nullable|numeric|between:0,5','rating'=>'sometimes|nullable|numeric|between:0,5']);
         $data = $request->all();
         if ($request->hasFile("image")) {
             $data['image'] = Upload::fileUpload($request->file("image"), "testimonials");
@@ -82,6 +83,7 @@ class TestimonialController extends Controller
 
     public function update(Request $request, $id)
     {
+        $request->validate(['score'=>'sometimes|nullable|numeric|between:0,5','rating'=>'sometimes|nullable|numeric|between:0,5']);
         $exist = $this->model::find($id);
         if ($exist) {
             $data = $request->all();

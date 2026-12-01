@@ -1,0 +1,47 @@
+{
+  "label_001": {
+    "label": "Summary check-in label",
+    "type": "text",
+    "default": "Check-in"
+  },
+  "label_002": {
+    "label": "Summary check-out label",
+    "type": "text",
+    "default": "Check-out"
+  },
+  "label_003": {
+    "label": "Remaining-balance label",
+    "type": "text",
+    "default": "Balance due"
+  },
+  "label_004": {
+    "label": "Reservation-number prefix",
+    "type": "text",
+    "default": "Booking #"
+  },
+  "label_005": {
+    "label": "Welcome email explanation",
+    "type": "text",
+    "default": "A welcome email with property details, directions and check-in instructions will arrive a few days before your stay."
+  },
+  "label_006": {
+    "label": "Home action label",
+    "type": "text",
+    "default": "Back to home"
+  },
+  "paid_today_label": {
+    "label": "Current payment amount label",
+    "type": "text",
+    "default": "Paid today"
+  },
+  "total_paid_label": {
+    "label": "Total received-payment label",
+    "type": "text",
+    "default": "Total paid"
+  },
+  "navigation_home_url": {
+    "label": "Home button destination",
+    "type": "url",
+    "default": "/"
+  }
+}

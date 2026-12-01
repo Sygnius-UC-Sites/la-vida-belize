@@ -1,0 +1,70 @@
+{
+  "page_heading": {
+    "label": "Page heading",
+    "group": "Page header",
+    "type": "html",
+    "default": "A home in Placencia.",
+    "alias": "fw_banner_title"
+  },
+  "content_001": {
+    "label": "Hero image",
+    "group": "Page Hero",
+    "type": "image",
+    "default": "assets/image-14-2c6c09ac4a38.webp",
+    "alias": "inner_banner_image"
+  },
+  "content_002": {
+    "label": "Hero section introduction",
+    "group": "Page Hero",
+    "type": "text",
+    "default": "About us"
+  },
+  "content_003": {
+    "label": "Retreat introduction paragraph",
+    "group": "Page Copy",
+    "type": "textarea",
+    "default": "La Vida Belize is a small beachfront retreat in Placencia, created for travelers who want a private coastal stay rather than a large resort. The Caribbean is steps from the accommodations, with sandy beach, ocean views, and a setting meant for easy indoor-outdoor living."
+  },
+  "content_004": {
+    "label": "Home design paragraph",
+    "group": "Page Copy",
+    "type": "textarea",
+    "default": "The homes are crafted from Belizean hardwoods sourced in the nearby Maya Mountains. Thoughtful design, fully equipped kitchens, air conditioning and French doors toward the sea make each stay feel like a house you can settle into."
+  },
+  "content_005": {
+    "label": "Activities and surroundings paragraph",
+    "group": "Page Copy",
+    "type": "textarea",
+    "default": "Guests share kayaks, bicycles, snorkeling on nearby coral heads, and a short drive to Maya Beach and Placencia Village. Tour operators often provide courtesy pick-up from the property."
+  },
+  "content_006": {
+    "label": "Guest invitation paragraph",
+    "group": "Page Copy",
+    "type": "textarea",
+    "default": "Whether you are planning a couple’s getaway, a family week, or a gathering of friends, Casa, Casita and Studio let you choose the space that fits — or take more than one home and still keep the island feeling."
+  },
+  "content_007": {
+    "label": "Contact button destination",
+    "group": "Page Copy",
+    "type": "url",
+    "default": "/contact"
+  },
+  "content_008": {
+    "label": "Contact button label",
+    "group": "Page Copy",
+    "type": "text",
+    "default": "Say hello"
+  },
+  "content_009": {
+    "label": "Retreat detail image description",
+    "group": "Page Copy",
+    "type": "text",
+    "default": "Casita among palms"
+  },
+  "content_010": {
+    "label": "Retreat detail image",
+    "group": "Page Copy",
+    "type": "image",
+    "default": "assets/image-14-2c6c09ac4a38.webp"
+  }
+}

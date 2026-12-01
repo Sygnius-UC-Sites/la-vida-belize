@@ -16,9 +16,9 @@ abstract class TestCase extends BaseTestCase
         parent::setUp();
 
         $database = (string) DB::connection()->getDatabaseName();
-        if (DB::connection()->getDriverName() !== 'sqlite'
-            || !str_starts_with($database, sys_get_temp_dir() . '/base-crm-phpunit-')) {
-            throw new \RuntimeException('Tests may only run against an isolated temporary SQLite database.');
+        if (!$this->app->environment('testing') || DB::connection()->getDriverName() !== 'sqlite'
+            || ($database !== ':memory:' && !str_starts_with($database, sys_get_temp_dir() . '/base-crm-phpunit-'))) {
+            throw new \RuntimeException('Tests may only run against an isolated test SQLite database.');
         }
 
         $this->seedCanonicalTestFixtures();
@@ -29,7 +29,17 @@ abstract class TestCase extends BaseTestCase
         if (!DB::table('properties')->where('id', 1)->exists()) {
             $property = (array) DB::table('properties')->orderBy('id')->first();
             if (!$property) {
-                throw new \RuntimeException('The base demo migration did not create a property fixture.');
+                // The clean-clone migrations intentionally remove demo rows.
+                // Build an isolated fixture instead of depending on deleted
+                // seed data (this connection is guarded above).
+                $property = [];
+                foreach (\Schema::getColumns('properties') as $column) {
+                    if ($column['name'] === 'id' || !empty($column['nullable']) || $column['default'] !== null) {
+                        continue;
+                    }
+                    $type = strtolower($column['type_name'] ?? $column['type'] ?? '');
+                    $property[$column['name']] = preg_match('/int|decimal|float|double|numeric/', $type) ? 0 : '';
+                }
             }
 
             $property['id'] = 1;

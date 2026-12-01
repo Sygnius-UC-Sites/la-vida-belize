@@ -101,7 +101,7 @@
                     $isImg = $val !== '' && (\Illuminate\Support\Str::startsWith($val, ['http','/','front/','uploads/']) || \Illuminate\Support\Str::contains(strtolower($val), ['.png','.jpg','.jpeg','.svg','.webp','.gif']));
                     $prev  = $isImg ? (\Illuminate\Support\Str::startsWith($val,'http') ? $val : asset(ltrim($val,'/'))) : '';
                     $html .= '<div class="je-img">';
-                    $html .= '<input type="text" data-je-key="0" class="je-img-path" value="' . e($val) . '" placeholder="' . e($f['placeholder'] ?? 'image path/URL') . '">';
+                    $html .= '<input type="text" data-media-path data-je-key="0" class="je-img-path" value="' . e($val) . '" placeholder="' . e($f['placeholder'] ?? 'image path/URL') . '">';
                     $html .= '<div class="je-img-ctl">';
                     $html .= '<img class="je-img-prev" src="' . e($prev) . '"' . ($prev ? '' : ' style="display:none"') . ' alt="">';
                     $html .= '<label class="je-img-up">Upload image<input type="file" accept="image/*" class="je-img-file" hidden></label>';
@@ -135,7 +135,7 @@
                         $isImg = $val !== '' && (\Illuminate\Support\Str::startsWith($val, ['http','/','front/','uploads/']) || \Illuminate\Support\Str::contains(strtolower($val), ['.png','.jpg','.jpeg','.svg','.webp','.gif']));
                         $prev  = $isImg ? (\Illuminate\Support\Str::startsWith($val,'http') ? $val : asset(ltrim($val,'/'))) : '';
                         $html .= '<div class="je-img">';
-                        $html .= '<input type="text" data-je-key="' . e($f['key']) . '" class="je-img-path" value="' . e($val) . '" placeholder="' . e($f['placeholder'] ?? 'image path/URL, or an icon class') . '">';
+                        $html .= '<input type="text" data-media-path data-je-key="' . e($f['key']) . '" class="je-img-path" value="' . e($val) . '" placeholder="' . e($f['placeholder'] ?? 'image path/URL, or an icon class') . '">';
                         $html .= '<div class="je-img-ctl">';
                         $html .= '<img class="je-img-prev" src="' . e($prev) . '"' . ($prev ? '' : ' style="display:none"') . ' alt="">';
                         $html .= '<label class="je-img-up">⬆ Upload image<input type="file" accept="image/*" class="je-img-file" hidden></label>';

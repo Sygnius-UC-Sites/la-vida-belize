@@ -115,7 +115,7 @@
     <div class="col-md-12">
         <div class="form-group">
             {!! Form::label("banner_image") !!}
-            {!! Form::file("banner_image",["class"=>"form-control"]) !!}
+            {!! Form::file("banner_image",['data-media-image'=>true, "class"=>"form-control"]) !!}
             <span class="text-danger">{{ $errors->first("banner_image")}}</span>
              @isset($data)
                 @if($data->banner_image!="")

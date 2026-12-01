@@ -1,0 +1,112 @@
+{
+  "page_heading": {
+    "label": "Page heading",
+    "group": "Page header",
+    "type": "html",
+    "default": "Casa, Casita<br>and Studio.",
+    "alias": "fw_banner_title"
+  },
+  "content_001": {
+    "label": "Hero image",
+    "group": "Booking",
+    "type": "image",
+    "default": "assets/image-06-d8a97bf200a4.webp",
+    "alias": "inner_banner_image"
+  },
+  "content_002": {
+    "label": "Hero section introduction",
+    "group": "Booking",
+    "type": "text",
+    "default": "Properties"
+  },
+  "content_003": {
+    "label": "Check-in field label",
+    "group": "Booking",
+    "type": "text",
+    "default": "Check-in"
+  },
+  "content_004": {
+    "label": "Check-in date button label",
+    "group": "Booking",
+    "type": "text",
+    "default": "Add date"
+  },
+  "content_005": {
+    "label": "Check-out field label",
+    "group": "Booking",
+    "type": "text",
+    "default": "Check-out"
+  },
+  "content_006": {
+    "label": "Check-out date button label",
+    "group": "Booking",
+    "type": "text",
+    "default": "Add date"
+  },
+  "content_007": {
+    "label": "Guest count field label",
+    "group": "Booking",
+    "type": "text",
+    "default": "Guests"
+  },
+  "content_008": {
+    "label": "Guest count button label",
+    "group": "Booking",
+    "type": "text",
+    "default": "1 guest"
+  },
+  "content_009": {
+    "label": "Accommodation field label",
+    "group": "Booking",
+    "type": "text",
+    "default": "Accommodation"
+  },
+  "content_010": {
+    "label": "Accommodation selector accessible label",
+    "group": "Booking",
+    "type": "text",
+    "default": "Choose accommodation"
+  },
+  "content_011": {
+    "label": "All accommodations option label",
+    "group": "Booking",
+    "type": "text",
+    "default": "All accommodations"
+  },
+  "content_015": {
+    "label": "Whole property enquiry option label",
+    "group": "Booking",
+    "type": "text",
+    "default": "Whole property enquiry"
+  },
+  "content_016": {
+    "label": "Availability search button label",
+    "group": "Booking",
+    "type": "text",
+    "default": "Check availability"
+  },
+  "content_017": {
+    "label": "Accommodation collection description",
+    "group": "Stays",
+    "type": "textarea",
+    "default": "Choose the home that fits your trip. All three share La Vida’s beach, pier and tropical grounds. Check dates on each stay for live rates, then continue to checkout here."
+  },
+  "content_048": {
+    "label": "Group enquiry introduction",
+    "group": "Stays",
+    "type": "text",
+    "default": "Need more than one home?"
+  },
+  "content_049": {
+    "label": "Group enquiry link destination",
+    "group": "Stays",
+    "type": "url",
+    "default": "/groups"
+  },
+  "content_050": {
+    "label": "Group enquiry link label",
+    "group": "Stays",
+    "type": "text",
+    "default": "Ask about a group stay"
+  }
+}

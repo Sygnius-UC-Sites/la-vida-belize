@@ -1,0 +1,23 @@
+{
+  "label_001": {
+    "label": "Retry action label",
+    "type": "text",
+    "default": "Try again"
+  },
+  "label_002": {
+    "label": "Contact action label",
+    "type": "text",
+    "default": "Contact us"
+  },
+  "navigation_contact_url": {
+    "label": "Contact link destination",
+    "type": "url",
+    "default": "/contact-us"
+  },
+  "navigation_back_url": {
+    "label": "Try-again navigation destination (blank uses previous page)",
+    "type": "url",
+    "default": "",
+    "inherit": true
+  }
+}

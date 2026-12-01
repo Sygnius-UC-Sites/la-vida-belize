@@ -1,0 +1,148 @@
+{
+  "page_heading": {
+    "label": "Page heading",
+    "group": "Page header",
+    "type": "html",
+    "default": "Bring the whole crew.",
+    "alias": "fw_banner_title"
+  },
+  "content_001": {
+    "label": "Hero image",
+    "group": "Page Hero",
+    "type": "image",
+    "default": "assets/image-13-1a4592828319.webp",
+    "alias": "inner_banner_image"
+  },
+  "content_002": {
+    "label": "Hero section introduction",
+    "group": "Page Hero",
+    "type": "text",
+    "default": "Group stays"
+  },
+  "content_003": {
+    "label": "Group stay introduction paragraph",
+    "group": "Page Copy",
+    "type": "textarea",
+    "default": "Casa, Casita and Studio together sleep 11 guests, with three front doors and one shared beachfront. It is a natural fit for family reunions, celebrations and friends who want to travel together without giving up a little privacy."
+  },
+  "content_004": {
+    "label": "Group booking guidance paragraph",
+    "group": "Page Copy",
+    "type": "textarea",
+    "default": "Tell us your dates and how many homes you need. We will help you hold the combination that works, or the full property when it is available."
+  },
+  "content_005": {
+    "label": "Group enquiry button destination",
+    "group": "Page Copy",
+    "type": "url",
+    "default": "mailto:info@lavidabelize.com?subject=La%20Vida%20Belize%20group%20stay"
+  },
+  "content_006": {
+    "label": "Group enquiry button label",
+    "group": "Page Copy",
+    "type": "text",
+    "default": "Ask about a group stay"
+  },
+  "content_007": {
+    "label": "Group stay image description",
+    "group": "Page Copy",
+    "type": "text",
+    "default": "Palm-lined beach"
+  },
+  "content_008": {
+    "label": "Group stay image",
+    "group": "Page Copy",
+    "type": "image",
+    "default": "assets/image-13-1a4592828319.webp"
+  },
+  "content_010": {
+    "label": "Retreat count caption",
+    "group": "Page Copy",
+    "type": "text",
+    "default": "Distinct retreats"
+  },
+  "content_012": {
+    "label": "Guest capacity caption",
+    "group": "Page Copy",
+    "type": "text",
+    "default": "Combined guest capacity"
+  },
+  "content_013": {
+    "label": "Beachfront setting count",
+    "group": "Page Copy",
+    "type": "text",
+    "default": "1"
+  },
+  "content_014": {
+    "label": "Beachfront setting caption",
+    "group": "Page Copy",
+    "type": "text",
+    "default": "Beachfront setting"
+  },
+  "content_015": {
+    "label": "Check-in field label",
+    "group": "Inline Book",
+    "type": "text",
+    "default": "Check-in"
+  },
+  "content_016": {
+    "label": "Check-in date button label",
+    "group": "Inline Book",
+    "type": "text",
+    "default": "Add date"
+  },
+  "content_017": {
+    "label": "Check-out field label",
+    "group": "Inline Book",
+    "type": "text",
+    "default": "Check-out"
+  },
+  "content_018": {
+    "label": "Check-out date button label",
+    "group": "Inline Book",
+    "type": "text",
+    "default": "Add date"
+  },
+  "content_019": {
+    "label": "Guest count field label",
+    "group": "Inline Book",
+    "type": "text",
+    "default": "Guests"
+  },
+  "content_020": {
+    "label": "Guest count button label",
+    "group": "Inline Book",
+    "type": "text",
+    "default": "1 guest"
+  },
+  "content_021": {
+    "label": "Accommodation field label",
+    "group": "Inline Book",
+    "type": "text",
+    "default": "Accommodation"
+  },
+  "content_022": {
+    "label": "Accommodation selector accessible label",
+    "group": "Inline Book",
+    "type": "text",
+    "default": "Choose accommodation"
+  },
+  "content_023": {
+    "label": "All accommodations option label",
+    "group": "Inline Book",
+    "type": "text",
+    "default": "All accommodations"
+  },
+  "content_027": {
+    "label": "Whole property enquiry option label",
+    "group": "Inline Book",
+    "type": "text",
+    "default": "Whole property enquiry"
+  },
+  "content_028": {
+    "label": "Availability search button label",
+    "group": "Inline Book",
+    "type": "text",
+    "default": "Check availability"
+  }
+}

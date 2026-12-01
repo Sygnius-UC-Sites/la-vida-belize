@@ -1,6 +1,7 @@
 @extends('front.layouts.brad')
 
 @php
+    $reviewWebsiteData = app(\App\Services\WebsiteData::class);
     $gallery = \App\Models\PropertyGallery::where('property_id', $data->id)
         ->where('status', 'true')
         ->orderBy('sorting')
@@ -43,17 +44,22 @@
         'desc' => strip_tags((string) ($data->short_description ?: '')),
         'photos' => $gallery->map(fn ($g) => $photoUrl($g->image))->values()->all(),
     ];
-    if ($galleryPayload['photos'] === [] && $data->feature_image) {
-        $galleryPayload['photos'][] = $photoUrl($data->feature_image);
-    }
+    // The selected cover is always the first public photo, including when a gallery exists.
+    // One ordered list drives the mosaic and lightbox so their indices stay aligned.
+    $galleryPayload['photos'] = array_values(array_unique(array_filter(array_merge(
+        $data->feature_image ? [$photoUrl($data->feature_image)] : [],
+        $galleryPayload['photos']
+    ))));
     $mosaicPhotos = array_slice($galleryPayload['photos'], 0, 3);
     if ($mosaicPhotos === [] && $heroSrc) {
         $mosaicPhotos = [$heroSrc];
     }
 
-    $displayName = $data->heading ?: $data->name;
+    $displayName = $data->detail_category_heading ?: ($data->heading ?: $data->name);
     $locationLabel = $data->detail_meta_location ?: ($data->address ?: 'Placencia');
-    $ratingValue = $data->detail_meta_rating ?: $data->rating;
+    $reviewScores = isset($reviews) ? $reviews->map(fn ($review) => $reviewWebsiteData->reviewScore($review))->filter(fn ($score) => $score !== null) : collect();
+    $ratingFromReviews = !$data->detail_meta_rating && $reviewScores->isNotEmpty();
+    $ratingValue = $data->detail_meta_rating ?: ($ratingFromReviews ? $reviewScores->avg() : $data->rating);
     $ratingValue = is_numeric($ratingValue) ? (float) $ratingValue : null;
     $reviewCount = isset($reviews) ? $reviews->count() : 0;
 
@@ -275,11 +281,11 @@
 <div>
 <h1>{{ $displayName }}</h1>
 <p class="stay-location">{{ $locationLabel }}</p>
-@if($ratingValue)
-<p class="stay-rating"><span aria-hidden="true">★</span> {{ number_format($ratingValue, $ratingValue == floor($ratingValue) ? 0 : 2) }}@if($reviewCount) <span class="stay-rating-count">· {{ $reviewCount }} review{{ $reviewCount === 1 ? '' : 's' }}</span>@endif</p>
+@if($ratingValue !== null)
+<p class="stay-rating"><span aria-hidden="true">★</span> {{ number_format($ratingValue, $ratingValue == floor($ratingValue) ? 0 : 2) }}{{ $ratingFromReviews ? ' / 5' : '' }}@if($reviewCount) <span class="stay-rating-count">· {{ $reviewCount }} review{{ $reviewCount === 1 ? '' : 's' }}</span>@endif</p>
 @endif
 </div>
-<button type="button" class="stay-share" id="stayShare" data-share-title="{{ $displayName }}">Share</button>
+<button type="button" class="stay-share" id="stayShare" data-share-title="{{ $displayName }}" data-share-label="{{ $data->detail_share_label ?: 'Share' }}">{{ $data->detail_share_label ?: 'Share' }}</button>
 </div>
 
 @if($mosaicPhotos !== [])
@@ -306,6 +312,9 @@
 
 <div class="stay-detail-layout">
 <div class="stay-detail-main">
+@if($data->detail_host_heading || $data->detail_host_meta)
+<div class="stay-host">@if($data->detail_host_heading)<h2>{{ $data->detail_host_heading }}</h2>@endif @if($data->detail_host_meta)<p>{{ $data->detail_host_meta }}</p>@endif</div>
+@endif
 @if($about)
 <div class="stay-about prose">
 <h2>{{ ($data->detail_about_heading && $data->detail_about_heading !== 'About this stay') ? $data->detail_about_heading : 'About this home' }}</h2>
@@ -852,8 +861,9 @@
 <div class="stay-review-grid" id="stayReviewGrid">
 @foreach($reviews->take($reviewPreviewCount) as $review)
 <article class="stay-review-card">
-@if(!empty($review->rating))
-<div class="stars" aria-label="{{ (int) $review->rating }} stars">{{ str_repeat('★', max(1, min(5, (int) $review->rating))) }}</div>
+@if(!empty($review->image ?? $review->photo))<img class="review-portrait" src="{{ $photoUrl($review->image ?? $review->photo) }}" alt="{{ $review->name }}" width="48" height="48">@endif
+@if($reviewWebsiteData->reviewScore($review)!==null)
+<div class="stars" aria-label="{{ $reviewWebsiteData->reviewScoreLabel($review) }}">{{ $reviewWebsiteData->reviewStars($review) }}</div>
 @endif
 <blockquote>{{ $review->message }}</blockquote>
 <div class="stay-review-meta">
@@ -1106,7 +1116,7 @@
             try {
                 await navigator.clipboard.writeText(payload.url);
                 share.textContent = 'Copied';
-                setTimeout(function () { share.textContent = 'Share'; }, 1600);
+                setTimeout(function () { share.textContent = share.dataset.shareLabel || 'Share'; }, 1600);
             } catch (_) {}
         });
     }
@@ -1152,8 +1162,8 @@
 @foreach($reviews as $review)
 <article class="stay-drawer-review">
 <div class="stay-drawer-review-top">
-@if(!empty($review->photo))
-<img class="stay-drawer-avatar" alt="" src="{{ $photoUrl($review->photo) }}" width="44" height="44">
+@if(!empty($review->image ?? $review->photo))
+<img class="stay-drawer-avatar" alt="" src="{{ $photoUrl($review->image ?? $review->photo) }}" width="44" height="44">
 @else
 <span class="stay-drawer-avatar" aria-hidden="true">{{ mb_strtoupper(mb_substr($review->name ?: 'G', 0, 1)) }}</span>
 @endif
@@ -1164,8 +1174,8 @@
 @endif
 </div>
 </div>
-@if(!empty($review->rating))
-<div class="stars" aria-label="{{ (int) $review->rating }} stars">{{ str_repeat('★', max(1, min(5, (int) $review->rating))) }}</div>
+@if($reviewWebsiteData->reviewScore($review)!==null)
+<div class="stars" aria-label="{{ $reviewWebsiteData->reviewScoreLabel($review) }}">{{ $reviewWebsiteData->reviewStars($review) }}</div>
 @endif
 <p>{{ $review->message }}</p>
 </article>

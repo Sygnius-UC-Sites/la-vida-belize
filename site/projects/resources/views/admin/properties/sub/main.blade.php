@@ -1,3 +1,4 @@
+@include('admin.properties.sub.card-content')
 {{-- ========== SECTION 1: Identification ========== --}}
 <div class="card card-info">
 	<div class="card-header">
@@ -257,7 +258,7 @@
 			<div class="col-md-6">
 				<div class="form-group">
 					{!! Form::label("feature_image", "Feature image (primary photo)") !!}
-					{!! Form::file("feature_image",["class"=>"form-control"]) !!}
+					{!! Form::file("feature_image",['data-media-image'=>true, "class"=>"form-control"]) !!}
 					<small class="text-muted">Primary image used everywhere — listing cards, detail page hero, booking previews, payment pages.</small>
 					<span class="text-danger">{{ $errors->first("feature_image")}}</span>
 					@isset($data)
@@ -270,7 +271,7 @@
 			<div class="col-md-6">
 				<div class="form-group">
 					{!! Form::label("banner_image", "Banner image (top of detail page)") !!}
-					{!! Form::file("banner_image",["class"=>"form-control"]) !!}
+					{!! Form::file("banner_image",['data-media-image'=>true, "class"=>"form-control"]) !!}
 					<small class="text-muted">Wide banner image shown at the top of the property detail page.</small>
 					<span class="text-danger">{{ $errors->first("banner_image")}}</span>
 					@isset($data)
@@ -369,7 +370,10 @@
 	    var submitBtn = container.querySelector('[data-quickcreate-submit]');
 
     function resetContainer() {
-        container.querySelectorAll('input[data-field]').forEach(function (el) { el.value = ''; });
+        container.querySelectorAll('input[data-field]').forEach(function (el) {
+            el.value = '';
+            if (el.type === 'file') el.dispatchEvent(new Event('change', { bubbles: true }));
+        });
         container.querySelectorAll('[data-field-error]').forEach(function (el) { el.textContent = ''; });
     }
 
@@ -423,6 +427,7 @@
             var fieldName = el.dataset.field;
             if (el.type === 'file') {
                 if (el.files && el.files[0]) fd.append(fieldName, el.files[0]);
+                    else if (el.dataset.mediaId) { var mediaSelection = {}; mediaSelection[fieldName] = Number(el.dataset.mediaId); fd.append('_media_selections', JSON.stringify(mediaSelection)); }
             } else {
                 fd.append(fieldName, el.value);
             }

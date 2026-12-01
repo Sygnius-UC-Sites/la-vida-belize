@@ -1,0 +1,247 @@
+{
+  "label_001": {
+    "label": "Top home-link label",
+    "type": "text",
+    "default": "Back to home"
+  },
+  "label_002": {
+    "label": "Personalized request heading prefix",
+    "type": "text",
+    "default": "Request sent,"
+  },
+  "label_003": {
+    "label": "Request introduction before property name",
+    "type": "text",
+    "default": "Your booking request for"
+  },
+  "label_004": {
+    "label": "Host reply text before email",
+    "type": "text",
+    "default": "is with the host.\n                We'll reply within 24 hours at"
+  },
+  "label_005": {
+    "label": "Approval instructions after email",
+    "type": "text",
+    "default": "with approval and a secure payment link —"
+  },
+  "label_006": {
+    "label": "No-payment emphasis",
+    "type": "text",
+    "default": "no charge yet"
+  },
+  "label_007": {
+    "label": "Request number label",
+    "type": "text",
+    "default": "Request #"
+  },
+  "label_008": {
+    "label": "Trip summary heading",
+    "type": "text",
+    "default": "Your trip"
+  },
+  "label_009": {
+    "label": "Trip check-in label",
+    "type": "text",
+    "default": "Check-in"
+  },
+  "label_010": {
+    "label": "Trip check-out label",
+    "type": "text",
+    "default": "Check-out"
+  },
+  "label_011": {
+    "label": "Trip night-count label",
+    "type": "text",
+    "default": "Nights"
+  },
+  "label_012": {
+    "label": "Trip guest-count label",
+    "type": "text",
+    "default": "Guests"
+  },
+  "label_013": {
+    "label": "Guest details heading",
+    "type": "text",
+    "default": "Guest information"
+  },
+  "label_014": {
+    "label": "Guest name label",
+    "type": "text",
+    "default": "Name"
+  },
+  "label_015": {
+    "label": "Guest email label",
+    "type": "text",
+    "default": "Email"
+  },
+  "label_016": {
+    "label": "Guest phone label",
+    "type": "text",
+    "default": "Phone"
+  },
+  "label_017": {
+    "label": "Referral source label",
+    "type": "text",
+    "default": "Heard about us via"
+  },
+  "label_018": {
+    "label": "Host message label",
+    "type": "text",
+    "default": "Note to host"
+  },
+  "label_019": {
+    "label": "Next-steps heading",
+    "type": "text",
+    "default": "What happens next"
+  },
+  "label_020": {
+    "label": "Host review timing label",
+    "type": "text",
+    "default": "Within 24 hours"
+  },
+  "label_021": {
+    "label": "Host review explanation",
+    "type": "text",
+    "default": "The host reviews your request and replies."
+  },
+  "label_022": {
+    "label": "Approval timeline step title",
+    "type": "text",
+    "default": "If approved"
+  },
+  "label_023": {
+    "label": "Approval email text before address",
+    "type": "text",
+    "default": ", you'll receive an email at"
+  },
+  "label_024": {
+    "label": "Approval email text after address",
+    "type": "text",
+    "default": "with a secure payment link to confirm."
+  },
+  "label_025": {
+    "label": "Payment timeline step title",
+    "type": "text",
+    "default": "Once you pay"
+  },
+  "label_026": {
+    "label": "Payment confirmation explanation",
+    "type": "text",
+    "default": "Your reservation is confirmed and locked in. We send a receipt and the welcome email schedule kicks off."
+  },
+  "label_027": {
+    "label": "Welcome email timing label",
+    "type": "text",
+    "default": "3 days before check-in"
+  },
+  "label_028": {
+    "label": "Welcome email explanation",
+    "type": "text",
+    "default": "We send directions, gate codes, Wi-Fi credentials, and tips for your stay."
+  },
+  "label_029": {
+    "label": "Cancellation section heading",
+    "type": "text",
+    "default": "Cancellation policy"
+  },
+  "label_030": {
+    "label": "Support section heading",
+    "type": "text",
+    "default": "Need help while you wait?"
+  },
+  "label_031": {
+    "label": "Support email action label",
+    "type": "text",
+    "default": "Email us"
+  },
+  "label_032": {
+    "label": "Support phone action label",
+    "type": "text",
+    "default": "Call us"
+  },
+  "label_033": {
+    "label": "FAQ link label",
+    "type": "text",
+    "default": "FAQs"
+  },
+  "label_034": {
+    "label": "FAQ link description",
+    "type": "text",
+    "default": "Browse common questions →"
+  },
+  "label_035": {
+    "label": "Estimated charges heading",
+    "type": "text",
+    "default": "Estimated total"
+  },
+  "label_036": {
+    "label": "Estimated charges explanation",
+    "type": "text",
+    "default": "No charge yet — this is your projected total when the host approves."
+  },
+  "label_037": {
+    "label": "Extra-guest charge label",
+    "type": "text",
+    "default": "Extra guest fee"
+  },
+  "label_038": {
+    "label": "Pet charge label",
+    "type": "text",
+    "default": "Pet fee"
+  },
+  "label_039": {
+    "label": "Cleaning charge label",
+    "type": "text",
+    "default": "Cleaning fee"
+  },
+  "label_040": {
+    "label": "Tax charge label",
+    "type": "text",
+    "default": "Tax"
+  },
+  "label_041": {
+    "label": "Estimated-total row label",
+    "type": "text",
+    "default": "Estimated total"
+  },
+  "label_042": {
+    "label": "Charge timing note",
+    "type": "text",
+    "default": "You'll be charged once the host approves."
+  },
+  "label_043": {
+    "label": "Print request accessible label",
+    "type": "text",
+    "default": "Print or save this request"
+  },
+  "label_044": {
+    "label": "Print request action label",
+    "type": "text",
+    "default": "Print or save as PDF"
+  },
+  "label_045": {
+    "label": "Bottom home-link label",
+    "type": "text",
+    "default": "Back to home"
+  },
+  "coupon_prefix": {
+    "label": "Coupon receipt-row prefix",
+    "type": "text",
+    "default": "Coupon ("
+  },
+  "discount_label": {
+    "label": "Discount receipt-row label",
+    "type": "text",
+    "default": "Discount"
+  },
+  "navigation_home_url": {
+    "label": "Home button destination",
+    "type": "url",
+    "default": "/"
+  },
+  "navigation_faq_url": {
+    "label": "FAQ link destination",
+    "type": "url",
+    "default": "/faqs"
+  }
+}

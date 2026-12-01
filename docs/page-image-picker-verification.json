@@ -1,0 +1,63 @@
+{
+  "verified_on": "2026-12-01",
+  "environment": "local only",
+  "review_links": {
+    "pages": "http://127.0.0.1:8000/admin/cms",
+    "home_images": "http://127.0.0.1:8000/admin/cms/9/edit?media_field=content-content_002",
+    "property_photos": "http://127.0.0.1:8000/admin/properties/14/edit?media_field=photos",
+    "branding": "http://127.0.0.1:8000/admin/setting?tab=branding"
+  },
+  "implemented": [
+    "Removed standalone Media Centre navigation; old media-center and ckeditor URLs redirect to Pages",
+    "Consistent Choose from Media Library action beside image fields and gallery controls",
+    "Explicit image-field declarations cover native uploads and legacy CMS/repeater gaps",
+    "Exact page or property images appear first, with All Images and upload in the same dialog",
+    "Current-image markers and previews plus pending replacement previews",
+    "Individual gallery-photo replacement preserves row identity, caption, category, status and order",
+    "PMS property and room banner editors support exact context and validated shared-media saves"
+  ],
+  "browser_field_audit": {
+    "editor_visits": 77,
+    "distinct_editors": 74,
+    "image_control_instances": 178,
+    "missing_picker_bindings": 0,
+    "scope": "All listed CMS editors, three property editors, Branding, 27 attractions, five attraction categories, six testimonials and seven new-record forms. Alias redirects account for three duplicate visits.",
+    "gallery_photos_using_replacement_control": 82,
+    "pms_coverage": "Local PMS tables are empty; real endpoint save, refresh, context separation and private-asset rejection verified using isolated test fixtures."
+  },
+  "browser_checks_passed": [
+    "Home picker starts on This page with 12 effective CMS images and current-image marker",
+    "A different CMS page starts with its own single image, not all Other pages",
+    "An empty location form shows Upload and All Images guidance; Cancel leaves the field unchanged",
+    "Upload from Home picker, confirm selection, save page, reopen editor and verify public video poster",
+    "Reuse the same upload from Casa gallery picker, save replacement, reload and verify public mosaic",
+    "Nested quick-create picker selection works and Cancel resets the pending media ID",
+    "Branding picker remains within Settings; normal image scope excludes logos",
+    "Both retired standalone URLs redirect to Pages",
+    "Mobile 390px picker layout and all 12 Home thumbnails load without failure"
+  ],
+  "regression_suite": {
+    "tests": 546,
+    "assertions": 4833,
+    "errors": 0,
+    "failures": 0,
+    "result": "passed"
+  },
+  "other_checks": [
+    "JavaScript syntax passed",
+    "Changed PHP implementation and PMS routes syntax passed",
+    "Blade template compilation passed",
+    "git diff --check passed"
+  ],
+  "reviews": {
+    "specification": "approved",
+    "code_quality": "approved after PMS context and save middleware fix"
+  },
+  "cleanup": {
+    "cms_restored": true,
+    "gallery_restored": true,
+    "property_images_restored": true,
+    "temporary_uploads_remaining": 0
+  },
+  "release_boundary": "No commits, pushes or staging deployment. Await local review and explicit user instruction to push."
+}

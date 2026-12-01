@@ -40,6 +40,7 @@ class Kernel extends HttpKernel
            //  \App\Http\Middleware\HeadrData::class,
             
             \Illuminate\Routing\Middleware\SubstituteBindings::class,
+            \App\Http\Middleware\RespectCmsPublication::class,
         ],
 
         'api' => [
@@ -72,5 +73,6 @@ class Kernel extends HttpKernel
         // Per-customer feature flags — blocks admin features switched off in
         // the hidden developer panel (/admin/dev/features).
         'feature.gate' => \App\Http\Middleware\FeatureGate::class,
+        'media.bindings' => \App\Http\Middleware\ResolveMediaSelections::class,
     ];
 }

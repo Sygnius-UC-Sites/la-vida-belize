@@ -29,7 +29,7 @@ class LaVidaAttractionsSeeder extends Seeder
             ]), $categoryColumns);
             $existing = DB::table('attraction_categories')->where('seo_url', $row['seo_url'])->first();
             if ($existing) {
-                DB::table('attraction_categories')->where('id', $existing->id)->update($payload);
+                continue;
             } else {
                 $payload['created_at'] = $now;
                 DB::table('attraction_categories')->insert($payload);
@@ -50,7 +50,7 @@ class LaVidaAttractionsSeeder extends Seeder
             ]), $attractionColumns);
             $existing = DB::table('attractions')->where('seo_url', $row['seo_url'])->first();
             if ($existing) {
-                DB::table('attractions')->where('id', $existing->id)->update($payload);
+                continue;
             } else {
                 $payload['created_at'] = $now;
                 DB::table('attractions')->insert($payload);

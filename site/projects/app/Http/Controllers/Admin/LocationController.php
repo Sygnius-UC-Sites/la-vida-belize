@@ -156,7 +156,8 @@ class LocationController extends Controller
         $validated = $request->validate([
             'name'    => 'required|string|max:255',
             'seo_url' => 'required|string|max:255|regex:/^[a-zA-Z0-9-_]+$/|unique:locations,seo_url',
-            'image'   => 'nullable|file|mimes:jpeg,png,jpg,webp|max:4096',
+            'image'   => $request->attributes->get('media_selections', [])['image'] ?? false
+                ? 'nullable|string|max:2048' : 'nullable|file|mimes:jpeg,png,jpg,webp|max:4096',
         ]);
         $payload = [
             'name'     => $validated['name'],
@@ -166,6 +167,8 @@ class LocationController extends Controller
         ];
         if ($request->hasFile('image')) {
             $payload['image'] = Upload::fileUpload($request->file('image'), 'locations');
+        } elseif ($selected = $request->attributes->get('media_selections', [])['image'] ?? null) {
+            $payload['image'] = $selected;
         }
         $row = $this->model::create($payload);
         return response()->json([

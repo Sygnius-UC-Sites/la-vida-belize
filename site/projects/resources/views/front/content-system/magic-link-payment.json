@@ -1,0 +1,192 @@
+{
+  "label_001": {
+    "label": "Approval introduction before property name",
+    "type": "text",
+    "default": "Your booking request for"
+  },
+  "label_002": {
+    "label": "Approval confirmation and payment instruction",
+    "type": "text",
+    "default": "has been approved.\n            Please complete the payment below to confirm your reservation."
+  },
+  "label_003": {
+    "label": "Reservation summary heading",
+    "type": "text",
+    "default": "Booking summary"
+  },
+  "label_004": {
+    "label": "Summary property-name label",
+    "type": "text",
+    "default": "Property"
+  },
+  "label_005": {
+    "label": "Summary check-in label",
+    "type": "text",
+    "default": "Check-in"
+  },
+  "label_006": {
+    "label": "Summary check-out label",
+    "type": "text",
+    "default": "Check-out"
+  },
+  "label_007": {
+    "label": "Summary night-count label",
+    "type": "text",
+    "default": "Nights"
+  },
+  "label_008": {
+    "label": "Summary guest-count label",
+    "type": "text",
+    "default": "Guests"
+  },
+  "label_009": {
+    "label": "Adult count unit",
+    "type": "text",
+    "default": "adults"
+  },
+  "label_010": {
+    "label": "Child count unit",
+    "type": "text",
+    "default": "children"
+  },
+  "label_011": {
+    "label": "Summary pet-count label",
+    "type": "text",
+    "default": "Pets"
+  },
+  "label_012": {
+    "label": "Reservation total label",
+    "type": "text",
+    "default": "Booking total"
+  },
+  "label_013": {
+    "label": "Current installment amount label",
+    "type": "text",
+    "default": "Due today"
+  },
+  "label_014": {
+    "label": "Payment-plan heading",
+    "type": "text",
+    "default": "Payment schedule"
+  },
+  "label_015": {
+    "label": "Guest name prefix",
+    "type": "text",
+    "default": "Reservation under:"
+  },
+  "label_016": {
+    "label": "Guest email prefix",
+    "type": "text",
+    "default": "Email:"
+  },
+  "label_017": {
+    "label": "Guest phone prefix",
+    "type": "text",
+    "default": "Phone:"
+  },
+  "label_018": {
+    "label": "Payment options section heading",
+    "type": "text",
+    "default": "Payment method"
+  },
+  "label_019": {
+    "label": "Unavailable-payment explanation",
+    "type": "text",
+    "default": "No payment gateway is currently enabled. Please contact us to complete your payment."
+  },
+  "label_020": {
+    "label": "Contact action label",
+    "type": "text",
+    "default": "Contact us"
+  },
+  "label_021": {
+    "label": "Payment method selection prompt",
+    "type": "text",
+    "default": "Choose how you'd like to pay:"
+  },
+  "label_022": {
+    "label": "Hosted payment provider prefix",
+    "type": "text",
+    "default": "You'll complete payment through"
+  },
+  "label_023": {
+    "label": "Card details field label",
+    "type": "text",
+    "default": "Card details *"
+  },
+  "label_024": {
+    "label": "Payment button amount prefix",
+    "type": "text",
+    "default": "Pay $"
+  },
+  "navigation_contact_url": {
+    "label": "Contact link destination",
+    "type": "url",
+    "default": "/contact-us"
+  },
+  "script_msg_001": {
+    "label": "Payment navigation confirmation warning",
+    "type": "text",
+    "default": "A payment may be in progress. If you leave, you could double-charge or lose the booking. Are you sure you want to leave?"
+  },
+  "script_msg_002": {
+    "label": "Payment cancellation confirmation warning",
+    "type": "text",
+    "default": "Leaving this page will cancel your payment. Are you sure?"
+  },
+  "script_msg_003": {
+    "label": "Processing-payment navigation warning",
+    "type": "text",
+    "default": "A payment is being processed. Leaving now could double-charge your card or fail the booking."
+  },
+  "script_msg_004": {
+    "label": "Unsaved payment-details navigation warning",
+    "type": "text",
+    "default": "You have unsaved payment details. Leave and lose them?"
+  },
+  "script_msg_005": {
+    "label": "Missing payment-method message",
+    "type": "text",
+    "default": "Please choose a payment method."
+  },
+  "script_msg_006": {
+    "label": "Missing Stripe configuration message",
+    "type": "text",
+    "default": "Stripe is not configured. Please refresh or contact support."
+  },
+  "script_msg_007": {
+    "label": "Card validation error message",
+    "type": "text",
+    "default": "Card validation failed."
+  },
+  "script_msg_009": {
+    "label": "Payment completion error message",
+    "type": "text",
+    "default": "Payment could not be completed. Please try again."
+  },
+  "script_msg_010": {
+    "label": "Payment network error message",
+    "type": "text",
+    "default": "Network error. Please try again."
+  },
+  "script_msg_011": {
+    "label": "Stripe connection error message",
+    "type": "text",
+    "default": "Could not contact Stripe. Please try again."
+  },
+  "script_msg_012": {
+    "label": "Unavailable payment-method message",
+    "type": "text",
+    "default": "Selected payment method is not available."
+  },
+  "payment_redirecting_label": {
+    "label": "Payment redirect button text",
+    "type": "text",
+    "default": "Redirecting…"
+  },
+  "payment_processing_label": {
+    "label": "Payment processing button text",
+    "type": "text",
+    "default": "Processing…"
+  }
+}

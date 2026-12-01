@@ -1445,7 +1445,7 @@ public function saveBookingData(Request $request)
                         $data=$request->all();
                         $booking->rental_aggrement_status="true";
                         if(isset ($request->file("image")[0])){
-                            $booking->rental_aggrement_images = Upload::fileUpload($request->file("image")[0],"cms");
+                            $booking->rental_aggrement_images = Upload::fileUpload($request->file("image")[0],"private/agreements");
                         }
                         // Legacy audit columns — keep populating for existing readers
                         $booking->rentar_agreement_date=date('Y-m-d H:i:s');

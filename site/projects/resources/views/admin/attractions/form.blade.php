@@ -32,7 +32,7 @@
     <div class="col-md-6 col-lg-4">
         <div class="form-group">
             {!! Form::label("image", "Card image") !!}
-            {!! Form::file("image",["class"=>"form-control"]) !!}
+            {!! Form::file("image",['data-media-image'=>true, "class"=>"form-control"]) !!}
             <span class="text-danger">{{ $errors->first("image")}}</span>
              @isset($data)
                 @if($data->image!="")
@@ -49,7 +49,7 @@
     <div class="col-md-6 col-lg-4">
         <div class="form-group">
             {!! Form::label("bannerImage", "Banner image") !!}
-            {!! Form::file("bannerImage",["class"=>"form-control"]) !!}
+            {!! Form::file("bannerImage",['data-media-image'=>true, "class"=>"form-control"]) !!}
             <span class="text-danger">{{ $errors->first("bannerImage")}}</span>
              @isset($data)
                 @if($data->bannerImage!="")
@@ -352,7 +352,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         function resetContainer() {
             container.querySelectorAll('input[data-field]').forEach(function (el) {
-                if (el.type === 'file') el.value = '';
+                if (el.type === 'file') { el.value = ''; el.dispatchEvent(new Event('change', { bubbles: true })); }
                 else el.value = '';
             });
             container.querySelectorAll('[data-field-error]').forEach(function (el) { el.textContent = ''; });
@@ -375,6 +375,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 var fieldName = el.dataset.field;
                 if (el.type === 'file') {
                     if (el.files && el.files[0]) fd.append(fieldName, el.files[0]);
+                    else if (el.dataset.mediaId) { var mediaSelection = {}; mediaSelection[fieldName] = Number(el.dataset.mediaId); fd.append('_media_selections', JSON.stringify(mediaSelection)); }
                 } else {
                     fd.append(fieldName, el.value);
                 }

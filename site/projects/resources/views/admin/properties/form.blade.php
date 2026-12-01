@@ -568,7 +568,7 @@
     function enableSingleMode() {
         sectionsHost.classList.add('pe-single-mode');
         // Re-apply active so any CKEditor we just hid gets a resize.
-        setActive(initialId, { replaceHash: false });
+        setActive(currentSectionId || initialId, { replaceHash: false });
     }
     if (document.readyState === 'complete' || document.readyState === 'interactive') {
         setTimeout(enableSingleMode, 250);

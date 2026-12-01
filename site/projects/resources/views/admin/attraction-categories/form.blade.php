@@ -67,7 +67,7 @@
             <div class="col-md-6">
                 <div class="form-group">
                     {!! Form::label('image', 'Card image') !!}
-                    {!! Form::file('image', ['class' => 'form-control']) !!}
+                    {!! Form::file('image', ['data-media-image'=>true, 'class' => 'form-control']) !!}
                     @if($imagePreview)
                         <img src="{{ $imagePreview }}" alt="" class="owner-form-preview">
                         <div class="custom-control custom-checkbox mt-2">
@@ -81,7 +81,7 @@
             <div class="col-md-6">
                 <div class="form-group">
                     {!! Form::label('bannerImage', 'Banner image') !!}
-                    {!! Form::file('bannerImage', ['class' => 'form-control']) !!}
+                    {!! Form::file('bannerImage', ['data-media-image'=>true, 'class' => 'form-control']) !!}
                     @if($bannerPreview)
                         <img src="{{ $bannerPreview }}" alt="" class="owner-form-preview">
                         <div class="custom-control custom-checkbox mt-2">

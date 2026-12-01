@@ -37,7 +37,7 @@
                 </div>
             
                 <div class="col-md-4">
-                    {!! Form::file("space_image[]",["class"=>"form-control"]) !!}
+                    {!! Form::file("space_image[]",['data-media-image'=>true, "class"=>"form-control"]) !!}
                     @if($c->space_image)
                     <img src="{{ asset($c->space_image) }}" style="height:100px;" >
                     @endif

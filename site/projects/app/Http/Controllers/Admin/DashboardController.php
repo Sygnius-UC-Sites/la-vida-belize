@@ -57,6 +57,27 @@ class DashboardController extends Controller
         'copyright', 'favicon', 'header_logo', 'footer_logo', 'footer-image',
         'default_header_image', 'booking_window_months',
         'footer_brand_sub', 'footer_brand_tagline', 'owner_name', 'owner_image',
+        'announcement_text', 'header_cta_label', 'footer_discover_heading',
+        'footer_stay_heading', 'footer_contact_heading', 'footer_discover_links',
+        'footer_stay_links', 'footer_privacy_label', 'footer_terms_label', 'mobile_booking_label',
+        'booking_checkin_prompt', 'booking_checkout_prompt', 'booking_clear_label', 'booking_hint',
+        'booking_adults_label', 'booking_adults_note', 'booking_children_label', 'booking_children_note',
+        'booking_close_label', 'booking_guest_singular', 'booking_guest_plural',
+        'property_card_from_label', 'property_card_up_to_label',
+        'property_card_guest_singular', 'property_card_guest_plural',
+        'property_card_bed_singular', 'property_card_bed_plural',
+        'property_card_bath_singular', 'property_card_bath_plural', 'property_card_night_label',
+        'header_cta_url', 'mobile_booking_url',
+        'navigation_open_label', 'navigation_close_label', 'gallery_close_label',
+        'gallery_previous_label', 'gallery_next_label', 'gallery_image_alt',
+        'booking_date_dialog_label', 'booking_previous_month_label', 'booking_next_month_label',
+        'booking_guest_dialog_label', 'booking_remove_adult_label', 'booking_add_adult_label',
+        'booking_remove_child_label', 'booking_add_child_label', 'back_top_label',
+        'booking_capacity_message', 'group_email_greeting', 'group_email_intro', 'group_email_subject',
+        'email_checkin_label', 'email_checkout_label', 'email_guests_label',
+        'email_adults_unit', 'email_children_unit', 'review_score_label',
+        'property_card_photo_label', 'booking_pets_label', 'booking_pets_note',
+        'booking_pet_singular', 'booking_pet_plural', 'booking_remove_pet_label', 'booking_add_pet_label',
 
         // Social links (header/footer + admin form)
         'facebook', 'facebook_url', 'instagram', 'instagram_url',
@@ -153,11 +174,21 @@ class DashboardController extends Controller
 
     function mediasDelete(Request $request)
     {
-        $path = public_path() . '/uploads/uploads/' . $request->file;
-        if (is_file($path)) {
-            unlink($path);
+        // Legacy delete links must pass the same usage check as the picker.
+        $library = app(\App\Services\Media\MediaLibrary::class);
+        $asset = $library->register('uploads/uploads/' . basename((string) $request->input('file')));
+        if (!$asset) {
+            return redirect()->back()->with('danger', 'Image unavailable. Open the Media Library to manage images.');
         }
-        return redirect()->back()->with('success', 'Media deleted successfully');
+        try {
+            $result = $library->delete($asset);
+            if (!$result['deleted']) {
+                return redirect()->back()->with('danger', 'This image is still in use and cannot be deleted.');
+            }
+            return redirect()->back()->with('success', 'Unused image deleted.');
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            return redirect()->back()->with('danger', 'This image is still in use and cannot be deleted.');
+        }
     }
 
     function newFileUploads(Request $request)
@@ -178,27 +209,15 @@ class DashboardController extends Controller
      */
     function jeUpload(Request $request)
     {
-        $request->validate(['file' => 'required|image|max:5120']); // 5MB
-        $file = $request->file('file');
-        $name = preg_replace('/[^A-Za-z0-9_.-]/', '_', pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME))
-              . '_' . time() . '.' . strtolower($file->getClientOriginalExtension());
-        $dir = public_path('uploads/cms');
-        if (!is_dir($dir)) { @mkdir($dir, 0775, true); }
-        $file->move($dir, $name);
-        $path = 'uploads/cms/' . $name;
-        return response()->json(['url' => asset($path), 'path' => $path]);
+        $request->validate(['file' => 'required|image|mimes:jpg,jpeg,png,webp,gif|max:5120']);
+        $library = app(\App\Services\Media\MediaLibrary::class);
+        $asset = $library->upload($request->file('file'));
+        return response()->json(['url' => asset($asset->path), 'path' => $asset->path, 'id' => $asset->id]);
     }
 
     function mediaCenter()
     {
-        // Guard: fresh installs don't have the media folder yet.
-        $dir = public_path("uploads/uploads");
-        if (!is_dir($dir)) {
-            @mkdir($dir, 0755, true);
-        }
-        $data = is_dir($dir) ? scandir($dir) : [];
-        rsort($data);
-        return view("admin.dashboard.medias", compact("data"));
+        return redirect('/admin/cms')->with('success', 'Choose an image directly from its page editor using Choose from Media Library.');
     }
 
     function setting()
@@ -240,7 +259,31 @@ class DashboardController extends Controller
             unset($payload['input']);
         }
 
+        // Normalize legacy quoted field names before validating their values.
+        foreach (array_keys($payload) as $rawName) {
+            if (!is_string($rawName)) continue;
+            $name = str_replace("'", '', $rawName);
+            if ($name === $rawName) continue;
+            if (!array_key_exists($name, $payload)) $payload[$name] = $payload[$rawName];
+            unset($payload[$rawName]);
+        }
+        \Illuminate\Support\Facades\Validator::make($payload, [
+            'header_cta_url' => ['nullable', 'string', 'max:2048', $this->websiteLinkRule()],
+            'mobile_booking_url' => ['nullable', 'string', 'max:2048', $this->websiteLinkRule()],
+        ])->validate();
+
         // Phase 13B — fallback: empty per-event mail overrides inherit from admin_email_primary.
+        $imageRules = [];
+        foreach (['header_logo', 'footer_logo', 'favicon'] as $key) {
+            if (($payload[$key] ?? null) instanceof \Illuminate\Http\UploadedFile) {
+                $imageRules[$key] = ['file', 'mimes:png,jpg,jpeg,webp,gif,svg,ico', 'max:10240'];
+            }
+        }
+        \Illuminate\Support\Facades\Validator::make($payload, $imageRules)->validate();
+        if ($request->boolean('remove_footer_logo') && !$request->hasFile('footer_logo') && !isset($request->attributes->get('media_selections', [])['footer_logo'])) {
+            $payload['footer_logo'] = '';
+        }
+
         $primary = isset($payload['admin_email_primary']) ? trim((string) $payload['admin_email_primary']) : '';
         if ($primary !== '') {
             foreach (self::MAIL_OVERRIDE_KEYS as $k) {
@@ -253,8 +296,6 @@ class DashboardController extends Controller
         $ignored = [];
         foreach ($payload as $name => $value) {
             if (!is_string($name)) continue;
-            $name = str_replace("'", "", $name);
-
             // Skip CSRF / method spoofing / file companion fields.
             if (in_array($name, ['_token', '_method'], true)) continue;
             if (str_starts_with($name, 'old_')) continue;
@@ -264,7 +305,7 @@ class DashboardController extends Controller
                 continue;
             }
 
-            if (in_array($name, self::FILE_KEYS, true)) {
+            if (in_array($name, self::FILE_KEYS, true) && $value instanceof \Illuminate\Http\UploadedFile) {
                 // File companion field convention: old_<key> holds prior path for cleanup.
                 $oldFileKey = "old_" . $name;
                 if (!empty($request->$oldFileKey)) {
@@ -272,8 +313,10 @@ class DashboardController extends Controller
                 }
                 if ($name === 'home_video') {
                     $value = Upload::videoUploadData($value);
-                } else {
+                } elseif (in_array($name, ['header_logo', 'footer_logo', 'favicon', 'footer-image'], true)) {
                     $value = Upload::logouploadData($value);
+                } else {
+                    $value = Upload::fileUpload($value);
                 }
             }
 
@@ -281,6 +324,12 @@ class DashboardController extends Controller
             if (is_string($value) && $value === '') $value = null;
 
             $data = BasicSetting::where("name", $name)->first();
+            if (in_array($name, ['header_logo', 'footer_logo', 'favicon', 'footer-image'], true)) {
+                // Retain the branding role after a logo is replaced, so old
+                // logos do not reappear among reusable website photographs.
+                $this->rememberBrandingImage($data?->value);
+                $this->rememberBrandingImage(is_string($value) ? $value : null);
+            }
             if ($data) {
                 $data->value = $value;
                 $data->save();
@@ -437,6 +486,27 @@ class DashboardController extends Controller
             ->update(['pms_source' => null, 'pms_room_id' => null]);
     }
 
+
+    private function rememberBrandingImage(?string $value): void
+    {
+        if (!$value || !\Schema::hasTable('media_assets')) return;
+        $path = app(\App\Services\Media\MediaPath::class)->normalize($value);
+        if ($path !== null) {
+            \App\Models\MediaAsset::where('path_hash', hash('sha256', $path))->update(['source' => 'branding']);
+        }
+    }
+
+    private function websiteLinkRule(): \Closure
+    {
+        return static function ($attribute, $value, $fail): void {
+            if ($value === null || $value === '') return;
+            if (!is_string($value) || preg_match('/[\x00-\x20\x7F\\\\]/', $value)
+                || str_starts_with($value, '//')
+                || (preg_match('/^[a-z][a-z0-9+.-]*:/i', $value) && !preg_match('~^https?://~i', $value))) {
+                $fail('Use a website URL, internal path, or page anchor.');
+            }
+        };
+    }
 
     function changePassword()
     {

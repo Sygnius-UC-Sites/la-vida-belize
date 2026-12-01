@@ -89,6 +89,7 @@ PY
 
 as_site "$PHP_BIN artisan migrate --force --ansi"
 as_site "$PHP_BIN artisan db:seed --class=LaVidaPropertiesSeeder --force --ansi"
+as_site "$PHP_BIN artisan media:import-existing --no-ansi"
 as_site "$PHP_BIN artisan view:clear --ansi"
 as_site "$PHP_BIN artisan cache:clear --ansi" || true
 as_site "$PHP_BIN artisan adminlte:install --only=assets --force --ansi"

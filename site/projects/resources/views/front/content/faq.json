@@ -1,0 +1,22 @@
+{
+  "page_heading": {
+    "label": "Page heading",
+    "group": "Page header",
+    "type": "html",
+    "default": "Frequently asked<br>questions.",
+    "alias": "fw_banner_title"
+  },
+  "content_001": {
+    "label": "Hero image",
+    "group": "Page Hero",
+    "type": "image",
+    "default": "assets/image-10-0f2192a0362e.webp",
+    "alias": "inner_banner_image"
+  },
+  "content_002": {
+    "label": "Hero section introduction",
+    "group": "Page Hero",
+    "type": "text",
+    "default": "Practicalities"
+  }
+}

@@ -134,13 +134,13 @@ class BookingResendEmailTest extends TestCase
         $resp->assertSee('body.be-page .modal-dialog,', false);
         $resp->assertSee('body.be-page .modal-content { pointer-events: auto !important; }', false);
         $resp->assertSee('width: min(1100px, calc(100vw - 32px)) !important;', false);
-        $resp->assertSee('max-height: calc(100vh - 96px);', false);
+        $resp->assertSee('max-height: calc(100dvh - 96px);', false);
         $resp->assertSee('background: #fff !important;', false);
         $resp->assertSee('body.be-page .modal-header { display: flex !important;', false);
-        $resp->assertSee('body.be-page .modal-backdrop { z-index: 2990 !important; pointer-events: none !important; }', false);
+        $this->assertMatchesRegularExpression('/body\.be-page \.modal-backdrop\s*\{[^}]*z-index:\s*2990\s*!important;[^}]*pointer-events:\s*none\s*!important;/s', $resp->getContent());
         $resp->assertSee('body.be-page .swal2-container,', false);
         $resp->assertSee('z-index: 4200 !important;', false);
         $resp->assertSee('be-email-row', false);
-        $resp->assertSee('grid-template-columns: 36px minmax(0, 1fr) auto minmax(126px, auto);', false);
+        $resp->assertSee('grid-template-columns: 42px minmax(0, 1fr) auto minmax(160px, auto);', false);
     }
 }

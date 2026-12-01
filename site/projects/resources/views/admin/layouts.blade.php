@@ -1,5 +1,9 @@
 @extends('adminlte::page')
 
+@push('js')
+@include('admin.partials.media-picker')
+@endpush
+
 @section("css")
 {{-- Welcome toast — referrer-checked in JS. We also stash the user's
      first name here so the JS can greet them without a server roundtrip. --}}
@@ -7,7 +11,7 @@
 @if(session('welcome_back'))
     <meta name="ca-welcome" content="{{ session('welcome_back') }}">
 @endif
-<link rel="icon" href="{{ asset($setting_data['favicon'] ?? 'front/images/favicon.png') }}">
+@if(($setting_data['favicon'] ?? 'assets/favicon.svg') !== '')<link rel="icon" href="{{ asset($setting_data['favicon'] ?? 'assets/favicon.svg') }}">@endif
 <link rel="stylesheet" href="{{ asset('front/assets/fontawesome-free-6.4.0-web/css/all.min.css') }}">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css" />
 <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.1/themes/base/jquery-ui.css">
@@ -849,6 +853,7 @@
         color: #ffffff;
     }
     .ca-brand-mark svg { width: 100%; height: 100%; }
+    .ca-brand-mark img { width: 100%; height: 100%; object-fit: contain; }
     .ca-brand-name {
         font-family: var(--admin-font);
         font-weight: 700;
@@ -3032,11 +3037,7 @@ reserved.
 
             <a href="{{ url('/admin') }}" class="ca-brand" aria-label="{{ $setting_data['website'] ?? 'Admin' }} home">
                 <span class="ca-brand-mark" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <rect x="2"  y="13" width="9"   height="9"   rx="2"  fill="currentColor"/>
-                        <rect x="9.5" y="7.5" width="7" height="7" rx="1.6" fill="currentColor" opacity=".75"/>
-                        <rect x="15.5" y="3.5" width="5" height="5" rx="1.2" fill="currentColor" opacity=".55"/>
-                    </svg>
+                    <img src="{{ asset(($setting_data['header_logo'] ?? '') ?: 'assets/logo.png') }}" alt="" width="28" height="28">
                 </span>
                 <span class="ca-brand-name">{{ $setting_data['website'] ?? 'Admin' }}</span>
             </a>

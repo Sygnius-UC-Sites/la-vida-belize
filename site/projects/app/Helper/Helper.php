@@ -41,8 +41,7 @@ class Helper
 				}
 			}
 		}
-		$val = $labels[$key] ?? null;
-		return ($val !== null && $val !== '') ? $val : $default;
+		return array_key_exists($key, $labels) ? (string) ($labels[$key] ?? '') : $default;
 	}
 
 	public function getIp()
@@ -86,6 +85,11 @@ class Helper
 
 	public function deleteFile($file)
 	{
+		// Image fields detach references. Only the Media Library may delete a
+		// shared image after checking every remaining use.
+		if (is_string($file) && preg_match('/\.(?:jpe?g|png|webp|gif|avif|svg|ico)(?:[?#].*)?$/i', $file)) {
+			return true;
+		}
 
 		$filePath = base_path('../'.$file);
 		if (File::exists($filePath)) {

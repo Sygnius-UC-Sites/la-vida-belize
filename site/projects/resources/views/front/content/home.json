@@ -1,0 +1,953 @@
+{
+  "hero_heading": {
+    "label": "Hero heading",
+    "group": "Hero Section",
+    "type": "html",
+    "default": "Where the<br>Caribbean feels<br><i>like your own.</i>",
+    "alias": "hero_heading"
+  },
+  "content_001": {
+    "label": "Hero section accessible label",
+    "group": "Page content",
+    "type": "text",
+    "default": "La Vida Belize beachfront getaway"
+  },
+  "content_002": {
+    "label": "Video cover image",
+    "group": "Home",
+    "type": "image",
+    "default": "assets/hero-poster.webp"
+  },
+  "content_003": {
+    "label": "Hero video URL",
+    "group": "Home",
+    "type": "video",
+    "default": "assets/hero-pier.mp4"
+  },
+  "content_004": {
+    "label": "Hero section introduction",
+    "group": "Home",
+    "type": "text",
+    "default": "A PRIVATE SLICE OF PARADISE · BELIZE",
+    "alias": "hero_eyebrow"
+  },
+  "content_005": {
+    "label": "Hero description",
+    "group": "Home",
+    "type": "textarea",
+    "default": "A private beachfront retreat near Placencia, with three distinct homes, a pier and palapa, and the Caribbean a few steps from your door.",
+    "alias": "hero_sub"
+  },
+  "content_006": {
+    "label": "Stays button destination",
+    "group": "Home",
+    "type": "url",
+    "default": "#stays"
+  },
+  "content_007": {
+    "label": "Stays button label",
+    "group": "Home",
+    "type": "text",
+    "default": "Explore our stays"
+  },
+  "content_008": {
+    "label": "Check-in field label",
+    "group": "Home",
+    "type": "text",
+    "default": "Check-in"
+  },
+  "content_009": {
+    "label": "Check-in date button label",
+    "group": "Home",
+    "type": "text",
+    "default": "Add date"
+  },
+  "content_010": {
+    "label": "Check-out field label",
+    "group": "Home",
+    "type": "text",
+    "default": "Check-out"
+  },
+  "content_011": {
+    "label": "Check-out date button label",
+    "group": "Home",
+    "type": "text",
+    "default": "Add date"
+  },
+  "content_012": {
+    "label": "Guest count field label",
+    "group": "Home",
+    "type": "text",
+    "default": "Guests"
+  },
+  "content_013": {
+    "label": "Guest count button label",
+    "group": "Home",
+    "type": "text",
+    "default": "1 guest"
+  },
+  "content_014": {
+    "label": "Accommodation field label",
+    "group": "Home",
+    "type": "text",
+    "default": "Accommodation"
+  },
+  "content_015": {
+    "label": "Accommodation selector accessible label",
+    "group": "Home",
+    "type": "text",
+    "default": "Choose accommodation"
+  },
+  "content_016": {
+    "label": "All accommodations option label",
+    "group": "Home",
+    "type": "text",
+    "default": "All accommodations"
+  },
+  "content_022": {
+    "label": "Welcome section introduction",
+    "group": "Welcome",
+    "type": "text",
+    "default": "Welcome to La Vida"
+  },
+  "content_023": {
+    "label": "Heading opening line",
+    "group": "Welcome",
+    "type": "text",
+    "default": "Consider this your invitation to"
+  },
+  "content_024": {
+    "label": "Heading emphasized phrase",
+    "group": "Welcome",
+    "type": "text",
+    "default": "slow down."
+  },
+  "content_025": {
+    "label": "Welcome lead paragraph",
+    "group": "Welcome",
+    "type": "text",
+    "default": "Trade crowded resorts for coconut palms, your own space, and the sound of the sea."
+  },
+  "content_026": {
+    "label": "Welcome description",
+    "group": "Welcome",
+    "type": "textarea",
+    "default": "On the Caribbean coast of the Placencia Peninsula, La Vida Belize offers three unique accommodations, tropical grounds, pools, and a peaceful stretch of beach. It is the warmth of a vacation home with the ease of a private tropical retreat."
+  },
+  "content_027": {
+    "label": "Experience link destination",
+    "group": "Welcome",
+    "type": "url",
+    "default": "/experience"
+  },
+  "content_028": {
+    "label": "Experience link label",
+    "group": "Welcome",
+    "type": "text",
+    "default": "Get to know La Vida"
+  },
+  "content_029": {
+    "label": "Value 1 title",
+    "group": "Welcome",
+    "type": "text",
+    "default": "Beachfront by nature"
+  },
+  "content_030": {
+    "label": "Value 1 description",
+    "group": "Welcome",
+    "type": "text",
+    "default": "Soft sand, sea breezes and a pier reaching into the Caribbean."
+  },
+  "content_031": {
+    "label": "Value 2 title",
+    "group": "Welcome",
+    "type": "text",
+    "default": "Intimate by design"
+  },
+  "content_032": {
+    "label": "Value 2 description",
+    "group": "Welcome",
+    "type": "text",
+    "default": "Just three distinct retreats, with space to make the days your own."
+  },
+  "content_033": {
+    "label": "Value 3 title",
+    "group": "Welcome",
+    "type": "text",
+    "default": "At home in paradise"
+  },
+  "content_034": {
+    "label": "Value 3 description",
+    "group": "Welcome",
+    "type": "text",
+    "default": "Outdoor living, thoughtful comforts and a setting that feels personal."
+  },
+  "content_035": {
+    "label": "Stays section introduction",
+    "group": "Stays",
+    "type": "text",
+    "default": "Stay awhile"
+  },
+  "content_036": {
+    "label": "Heading opening line",
+    "group": "Stays",
+    "type": "text",
+    "default": "Three ways to find"
+  },
+  "content_037": {
+    "label": "Heading emphasized phrase",
+    "group": "Stays",
+    "type": "text",
+    "default": "your kind of paradise."
+  },
+  "content_038": {
+    "label": "Stays description",
+    "group": "Stays",
+    "type": "text",
+    "default": "Traveling as two, bringing the family, or gathering everyone together? There is a La Vida space that fits."
+  },
+  "content_081": {
+    "label": "Direct booking note",
+    "group": "Stays",
+    "type": "text",
+    "default": "Book directly with La Vida for our best available rates."
+  },
+  "content_082": {
+    "label": "Accommodations link destination",
+    "group": "Stays",
+    "type": "url",
+    "default": "/properties"
+  },
+  "content_083": {
+    "label": "Accommodations link label",
+    "group": "Stays",
+    "type": "text",
+    "default": "See all three homes"
+  },
+  "content_084": {
+    "label": "Experience section introduction",
+    "group": "Experience",
+    "type": "text",
+    "default": "Not quite a resort. So much more than a rental."
+  },
+  "content_085": {
+    "label": "Heading opening line",
+    "group": "Experience",
+    "type": "text",
+    "default": "A place where"
+  },
+  "content_086": {
+    "label": "Heading emphasized phrase",
+    "group": "Experience",
+    "type": "text",
+    "default": "every moment"
+  },
+  "content_087": {
+    "label": "Heading closing line",
+    "group": "Experience",
+    "type": "text",
+    "default": "belongs to you."
+  },
+  "content_088": {
+    "label": "Experience description",
+    "group": "Experience",
+    "type": "textarea",
+    "default": "Swim before breakfast. Wander down to the pier. Take a kayak out when the water turns glassy. The beach, pools and palapa are here whenever you want them."
+  },
+  "content_089": {
+    "label": "Experience button destination",
+    "group": "Experience",
+    "type": "url",
+    "default": "/experience"
+  },
+  "content_090": {
+    "label": "Experience button label",
+    "group": "Experience",
+    "type": "text",
+    "default": "Experience La Vida"
+  },
+  "content_091": {
+    "label": "Amenity 1 number",
+    "group": "Experience",
+    "type": "text",
+    "default": "01"
+  },
+  "content_092": {
+    "label": "Amenity 1 title",
+    "group": "Experience",
+    "type": "text",
+    "default": "Private beachfront"
+  },
+  "content_093": {
+    "label": "Amenity 2 number",
+    "group": "Experience",
+    "type": "text",
+    "default": "02"
+  },
+  "content_094": {
+    "label": "Amenity 2 title",
+    "group": "Experience",
+    "type": "text",
+    "default": "Refreshing swimming pools"
+  },
+  "content_095": {
+    "label": "Amenity 3 number",
+    "group": "Experience",
+    "type": "text",
+    "default": "03"
+  },
+  "content_096": {
+    "label": "Amenity 3 title",
+    "group": "Experience",
+    "type": "text",
+    "default": "A private pier & palapa"
+  },
+  "content_097": {
+    "label": "Amenity 4 number",
+    "group": "Experience",
+    "type": "text",
+    "default": "04"
+  },
+  "content_098": {
+    "label": "Amenity 4 title",
+    "group": "Experience",
+    "type": "text",
+    "default": "Kayaks, bikes & more"
+  },
+  "content_099": {
+    "label": "Amenities section introduction",
+    "group": "Amenities",
+    "type": "text",
+    "default": "The little luxuries"
+  },
+  "content_100": {
+    "label": "Heading opening line",
+    "group": "Amenities",
+    "type": "text",
+    "default": "The good life is"
+  },
+  "content_101": {
+    "label": "Heading emphasized phrase",
+    "group": "Amenities",
+    "type": "text",
+    "default": "right here."
+  },
+  "content_102": {
+    "label": "Amenities description",
+    "group": "Amenities",
+    "type": "text",
+    "default": "A few steps from your door, the easy pleasures of a private Caribbean retreat."
+  },
+  "content_103": {
+    "label": "Amenity 1 image description",
+    "group": "Amenities",
+    "type": "text",
+    "default": "La Vida Belize Casa pool with covered outdoor living deck"
+  },
+  "content_104": {
+    "label": "Amenity 1 image",
+    "group": "Amenities",
+    "type": "image",
+    "default": "assets/image-09-6a1b93b083df.webp"
+  },
+  "content_105": {
+    "label": "Amenity 1 number and caption",
+    "group": "Amenities",
+    "type": "text",
+    "default": "01 / Dip in"
+  },
+  "content_106": {
+    "label": "Amenity 1 title",
+    "group": "Amenities",
+    "type": "text",
+    "default": "Poolside state of mind"
+  },
+  "content_107": {
+    "label": "Amenity 2 image description",
+    "group": "Amenities",
+    "type": "text",
+    "default": "La Vida Belize private wooden pier and beachfront palapa"
+  },
+  "content_108": {
+    "label": "Amenity 2 image",
+    "group": "Amenities",
+    "type": "image",
+    "default": "assets/image-10-0f2192a0362e.webp"
+  },
+  "content_109": {
+    "label": "Amenity 2 number and caption",
+    "group": "Amenities",
+    "type": "text",
+    "default": "02 / Wander out"
+  },
+  "content_110": {
+    "label": "Amenity 2 title",
+    "group": "Amenities",
+    "type": "text",
+    "default": "Time on the pier"
+  },
+  "content_111": {
+    "label": "Amenity 3 image description",
+    "group": "Amenities",
+    "type": "text",
+    "default": "Kayaks on the actual La Vida Belize beachfront"
+  },
+  "content_112": {
+    "label": "Amenity 3 image",
+    "group": "Amenities",
+    "type": "image",
+    "default": "assets/image-11-4aff61cc3df3.webp"
+  },
+  "content_113": {
+    "label": "Amenity 3 number and caption",
+    "group": "Amenities",
+    "type": "text",
+    "default": "03 / Get outside"
+  },
+  "content_114": {
+    "label": "Amenity 3 title",
+    "group": "Amenities",
+    "type": "text",
+    "default": "Water, wonder & wide-open days"
+  },
+  "content_115": {
+    "label": "Included activities description",
+    "group": "Amenities",
+    "type": "text",
+    "default": "Kayaks, snorkeling, bikes and sun-drenched decks are part of staying at La Vida."
+  },
+  "content_116": {
+    "label": "Accommodation amenities note",
+    "group": "Amenities",
+    "type": "text",
+    "default": "Specific amenities vary by accommodation."
+  },
+  "content_117": {
+    "label": "Experience link destination",
+    "group": "Amenities",
+    "type": "url",
+    "default": "/experience"
+  },
+  "content_118": {
+    "label": "Experience link label",
+    "group": "Amenities",
+    "type": "text",
+    "default": "See the full experience"
+  },
+  "content_119": {
+    "label": "Day section image description",
+    "group": "Day",
+    "type": "text",
+    "default": "Sunset from the La Vida Belize beachfront"
+  },
+  "content_120": {
+    "label": "Day section image",
+    "group": "Day",
+    "type": "image",
+    "default": "assets/image-12-df4e2463e030.webp"
+  },
+  "content_121": {
+    "label": "Day image caption",
+    "group": "Day",
+    "type": "text",
+    "default": "Sunrise to sunset / Belize"
+  },
+  "content_122": {
+    "label": "Day section introduction",
+    "group": "Day",
+    "type": "text",
+    "default": "A day, the La Vida way"
+  },
+  "content_123": {
+    "label": "Heading opening line",
+    "group": "Day",
+    "type": "text",
+    "default": "Here, the days"
+  },
+  "content_124": {
+    "label": "Heading emphasized phrase",
+    "group": "Day",
+    "type": "text",
+    "default": "unfold naturally."
+  },
+  "content_125": {
+    "label": "Day description",
+    "group": "Day",
+    "type": "text",
+    "default": "Coffee at first light. A swim when the water turns glassy. Golden hour on the pier."
+  },
+  "content_126": {
+    "label": "Timeline item 1 time label",
+    "group": "Day",
+    "type": "text",
+    "default": "Sunrise"
+  },
+  "content_127": {
+    "label": "Timeline item 1 title",
+    "group": "Day",
+    "type": "text",
+    "default": "First light on the water"
+  },
+  "content_128": {
+    "label": "Timeline item 1 description",
+    "group": "Day",
+    "type": "text",
+    "default": "Watch the day begin from the beach or palapa."
+  },
+  "content_129": {
+    "label": "Timeline item 2 time label",
+    "group": "Day",
+    "type": "text",
+    "default": "Midday"
+  },
+  "content_130": {
+    "label": "Timeline item 2 title",
+    "group": "Day",
+    "type": "text",
+    "default": "The sea is close"
+  },
+  "content_131": {
+    "label": "Timeline item 2 description",
+    "group": "Day",
+    "type": "text",
+    "default": "Kayak, snorkel the coral heads off the beach, or linger by the pool."
+  },
+  "content_132": {
+    "label": "Timeline item 3 time label",
+    "group": "Day",
+    "type": "text",
+    "default": "Evening"
+  },
+  "content_133": {
+    "label": "Timeline item 3 title",
+    "group": "Day",
+    "type": "text",
+    "default": "A golden-hour kind of night"
+  },
+  "content_134": {
+    "label": "Timeline item 3 description",
+    "group": "Day",
+    "type": "text",
+    "default": "Local flavors nearby, then stargazing from the pier."
+  },
+  "content_135": {
+    "label": "Day experience link destination",
+    "group": "Day",
+    "type": "url",
+    "default": "/experience"
+  },
+  "content_136": {
+    "label": "Day experience link label",
+    "group": "Day",
+    "type": "text",
+    "default": "Read more about a day here"
+  },
+  "content_137": {
+    "label": "Explore section introduction",
+    "group": "Explore",
+    "type": "text",
+    "default": "Beyond the beach"
+  },
+  "content_138": {
+    "label": "Heading opening line",
+    "group": "Explore",
+    "type": "text",
+    "default": "A world of wonder"
+  },
+  "content_139": {
+    "label": "Heading emphasized phrase",
+    "group": "Explore",
+    "type": "text",
+    "default": "just beyond."
+  },
+  "content_140": {
+    "label": "Explore description",
+    "group": "Explore",
+    "type": "text",
+    "default": "The Placencia Peninsula opens onto village life, reef days, jungle trails and easy evenings out."
+  },
+  "content_141": {
+    "label": "Explore card 1 destination",
+    "group": "Explore",
+    "type": "url",
+    "default": "/attractions"
+  },
+  "content_142": {
+    "label": "Explore card 1 image description",
+    "group": "Explore",
+    "type": "text",
+    "default": "Kayaks and Caribbean water at La Vida Belize"
+  },
+  "content_143": {
+    "label": "Explore card 1 image",
+    "group": "Explore",
+    "type": "image",
+    "default": "assets/image-11-4aff61cc3df3.webp"
+  },
+  "content_144": {
+    "label": "Explore card 1 category label",
+    "group": "Explore",
+    "type": "text",
+    "default": "The reef"
+  },
+  "content_145": {
+    "label": "Explore card 1 title",
+    "group": "Explore",
+    "type": "text",
+    "default": "Underwater worlds"
+  },
+  "content_146": {
+    "label": "Explore card 1 description",
+    "group": "Explore",
+    "type": "text",
+    "default": "Snorkeling just off the beach, plus reef trips from Placencia."
+  },
+  "content_147": {
+    "label": "Explore card 2 destination",
+    "group": "Explore",
+    "type": "url",
+    "default": "/attractions"
+  },
+  "content_148": {
+    "label": "Explore card 2 image description",
+    "group": "Explore",
+    "type": "text",
+    "default": "Palm-lined beach at sunset"
+  },
+  "content_149": {
+    "label": "Explore card 2 image",
+    "group": "Explore",
+    "type": "image",
+    "default": "assets/peninsula/sunset-palms.webp"
+  },
+  "content_150": {
+    "label": "Explore card 2 category label",
+    "group": "Explore",
+    "type": "text",
+    "default": "The peninsula"
+  },
+  "content_151": {
+    "label": "Explore card 2 title",
+    "group": "Explore",
+    "type": "text",
+    "default": "Placencia, nearby"
+  },
+  "content_152": {
+    "label": "Explore card 2 description",
+    "group": "Explore",
+    "type": "text",
+    "default": "Restaurants, shops and an easygoing village a short drive south."
+  },
+  "content_153": {
+    "label": "Explore card 3 destination",
+    "group": "Explore",
+    "type": "url",
+    "default": "/attractions"
+  },
+  "content_154": {
+    "label": "Explore card 3 image description",
+    "group": "Explore",
+    "type": "text",
+    "default": "River tubing through jungle on a Belize inland waterway"
+  },
+  "content_155": {
+    "label": "Explore card 3 image",
+    "group": "Explore",
+    "type": "image",
+    "default": "assets/attractions/adventures-tubing.jpg"
+  },
+  "content_156": {
+    "label": "Explore card 3 category label",
+    "group": "Explore",
+    "type": "text",
+    "default": "The wild"
+  },
+  "content_157": {
+    "label": "Explore card 3 title",
+    "group": "Explore",
+    "type": "text",
+    "default": "Into the green"
+  },
+  "content_158": {
+    "label": "Explore card 3 description",
+    "group": "Explore",
+    "type": "text",
+    "default": "Wildlife sanctuaries, river days and jungle adventures within reach."
+  },
+  "content_159": {
+    "label": "Groups section introduction",
+    "group": "Groups",
+    "type": "text",
+    "default": "Better together"
+  },
+  "content_160": {
+    "label": "Heading opening line",
+    "group": "Groups",
+    "type": "text",
+    "default": "Bring the whole"
+  },
+  "content_161": {
+    "label": "Heading middle line",
+    "group": "Groups",
+    "type": "text",
+    "default": "crew. Keep the"
+  },
+  "content_162": {
+    "label": "Heading emphasized phrase",
+    "group": "Groups",
+    "type": "text",
+    "default": "Caribbean feeling."
+  },
+  "content_163": {
+    "label": "Group stay description",
+    "group": "Groups",
+    "type": "textarea",
+    "default": "Three separate homes make room for everybody to come together — and still find a little space of their own. Ask us about reserving more than one stay, or the whole property."
+  },
+  "content_165": {
+    "label": "Retreat count caption",
+    "group": "Groups",
+    "type": "text",
+    "default": "Distinct retreats"
+  },
+  "content_167": {
+    "label": "Guest capacity caption",
+    "group": "Groups",
+    "type": "text",
+    "default": "Combined guest capacity"
+  },
+  "content_168": {
+    "label": "Setting count",
+    "group": "Groups",
+    "type": "text",
+    "default": "1"
+  },
+  "content_169": {
+    "label": "Setting count caption",
+    "group": "Groups",
+    "type": "text",
+    "default": "Beautiful setting"
+  },
+  "content_170": {
+    "label": "Group stay button destination",
+    "group": "Groups",
+    "type": "url",
+    "default": "/groups"
+  },
+  "content_171": {
+    "label": "Group stay button label",
+    "group": "Groups",
+    "type": "text",
+    "default": "Plan a group stay"
+  },
+  "content_172": {
+    "label": "Group stay image description",
+    "group": "Groups",
+    "type": "text",
+    "default": "Palm-lined La Vida Belize private beachfront"
+  },
+  "content_173": {
+    "label": "Group stay image",
+    "group": "Groups",
+    "type": "image",
+    "default": "assets/image-13-1a4592828319.webp"
+  },
+  "content_174": {
+    "label": "Group stay image caption",
+    "group": "Groups",
+    "type": "text",
+    "default": "A little place to be together"
+  },
+  "content_175": {
+    "label": "Reviews section introduction",
+    "group": "Reviews",
+    "type": "text",
+    "default": "Words we treasure"
+  },
+  "content_176": {
+    "label": "Heading opening line",
+    "group": "Reviews",
+    "type": "text",
+    "default": "Little moments."
+  },
+  "content_177": {
+    "label": "Heading emphasized phrase",
+    "group": "Reviews",
+    "type": "text",
+    "default": "Lasting memories."
+  },
+  "content_179": {
+    "label": "Guest reviews description",
+    "group": "Reviews",
+    "type": "text",
+    "default": "Guest notes from stays at the Casa, Casita and Studio — the quiet beach days, the welcome, and the small details."
+  },
+  "content_180": {
+    "label": "Guest reviews link destination",
+    "group": "Reviews",
+    "type": "url",
+    "default": "/reviews"
+  },
+  "content_181": {
+    "label": "Guest reviews link label",
+    "group": "Reviews",
+    "type": "text",
+    "default": "More guest stories"
+  },
+  "content_185": {
+    "label": "Previous review button accessible label",
+    "group": "Reviews",
+    "type": "text",
+    "default": "Previous guest review"
+  },
+  "content_186": {
+    "label": "Next review button accessible label",
+    "group": "Reviews",
+    "type": "text",
+    "default": "Next guest review"
+  },
+  "content_187": {
+    "label": "Story main image description",
+    "group": "Story",
+    "type": "text",
+    "default": "The Casita exterior surrounded by tropical palms"
+  },
+  "content_188": {
+    "label": "Story main image",
+    "group": "Story",
+    "type": "image",
+    "default": "assets/image-14-2c6c09ac4a38.webp"
+  },
+  "content_189": {
+    "label": "Story secondary image description",
+    "group": "Story",
+    "type": "text",
+    "default": "Casita steps, deck and plunge pool at La Vida Belize"
+  },
+  "content_190": {
+    "label": "Story secondary image",
+    "group": "Story",
+    "type": "image",
+    "default": "assets/image-15-d4171de3d77a.webp"
+  },
+  "content_191": {
+    "label": "Story section introduction",
+    "group": "Story",
+    "type": "text",
+    "default": "A little more personal"
+  },
+  "content_192": {
+    "label": "Heading opening line",
+    "group": "Story",
+    "type": "text",
+    "default": "A home to make"
+  },
+  "content_193": {
+    "label": "Heading emphasized phrase",
+    "group": "Story",
+    "type": "text",
+    "default": "your own stories."
+  },
+  "content_194": {
+    "label": "Story description",
+    "group": "Story",
+    "type": "textarea",
+    "default": "La Vida is not a sprawling resort. It is a cared-for hideaway for travelers who want a more personal way to experience Belize — with space to explore, space to connect, and space simply to be here."
+  },
+  "content_195": {
+    "label": "About link destination",
+    "group": "Story",
+    "type": "url",
+    "default": "/about-us"
+  },
+  "content_196": {
+    "label": "About link label",
+    "group": "Story",
+    "type": "text",
+    "default": "About us"
+  },
+  "content_197": {
+    "label": "Final invitation section introduction",
+    "group": "Finale",
+    "type": "text",
+    "default": "The Caribbean is calling"
+  },
+  "content_198": {
+    "label": "Heading opening line",
+    "group": "Finale",
+    "type": "text",
+    "default": "A little bit of heaven."
+  },
+  "content_199": {
+    "label": "Heading emphasized phrase",
+    "group": "Finale",
+    "type": "text",
+    "default": "All yours to discover."
+  },
+  "content_200": {
+    "label": "Final invitation description",
+    "group": "Finale",
+    "type": "text",
+    "default": "Your beach days and Belize memories begin here. Choose your home and check dates when you are ready."
+  },
+  "content_201": {
+    "label": "Booking button destination",
+    "group": "Finale",
+    "type": "url",
+    "default": "#booking"
+  },
+  "content_202": {
+    "label": "Booking button label",
+    "group": "Finale",
+    "type": "text",
+    "default": "Plan your stay"
+  },
+  "content_203": {
+    "label": "Accommodations button destination",
+    "group": "Finale",
+    "type": "url",
+    "default": "/properties"
+  },
+  "content_204": {
+    "label": "Accommodations button label",
+    "group": "Finale",
+    "type": "text",
+    "default": "Explore accommodations"
+  },
+  "hero_background_image": {
+    "label": "Hero background photo (leave empty to play video)",
+    "group": "Hero media",
+    "type": "image",
+    "default": ""
+  },
+  "feature_background_image": {
+    "label": "Experience banner background photo",
+    "group": "Section backgrounds",
+    "type": "image",
+    "default": "assets/image-03-18d612badad3.webp"
+  },
+  "finale_background_image": {
+    "label": "Final invitation background photo",
+    "group": "Section backgrounds",
+    "type": "image",
+    "default": "assets/image-04-5b2cfd65977d.webp"
+  },
+  "collection_label": {
+    "label": "Collection number caption",
+    "group": "Stays",
+    "type": "text",
+    "default": "THE COLLECTION"
+  },
+  "content_020": {
+    "label": "Full property booking option",
+    "group": "Booking search",
+    "type": "text",
+    "default": "Whole property enquiry"
+  },
+  "content_021": {
+    "label": "Search button label",
+    "group": "Booking search",
+    "type": "text",
+    "default": "Check availability"
+  }
+}

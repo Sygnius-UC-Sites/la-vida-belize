@@ -1,0 +1,130 @@
+{
+  "page_heading": {
+    "label": "Page heading",
+    "group": "Page header",
+    "type": "html",
+    "default": "Tell us what kind of stay you are planning.",
+    "alias": "fw_banner_title"
+  },
+  "content_001": {
+    "label": "Hero image description",
+    "group": "Page Hero",
+    "type": "text",
+    "default": "Beachfront at La Vida Belize"
+  },
+  "content_002": {
+    "label": "Hero image",
+    "group": "Page Hero",
+    "type": "image",
+    "default": "assets/peninsula/sunset-palms.webp",
+    "alias": "inner_banner_image"
+  },
+  "content_003": {
+    "label": "Hero section introduction",
+    "group": "Page Hero",
+    "type": "text",
+    "default": "Contact"
+  },
+  "content_004": {
+    "label": "Hero description",
+    "group": "Page Hero",
+    "type": "text",
+    "default": "Questions about La Vida Belize? We will get back to you soon."
+  },
+  "content_005": {
+    "label": "Contact section introduction",
+    "group": "Contact Body",
+    "type": "text",
+    "default": "Get in touch"
+  },
+  "content_006": {
+    "label": "Contact section heading",
+    "group": "Contact Body",
+    "type": "text",
+    "default": "Questions before you book?"
+  },
+  "content_007": {
+    "label": "Contact section description",
+    "group": "Contact Body",
+    "type": "text",
+    "default": "Email La Vida Belize or use the form below and we will get back to you soon."
+  },
+  "content_008": {
+    "label": "Contact details heading",
+    "group": "Contact Body",
+    "type": "text",
+    "default": "Contact details"
+  },
+  "content_009": {
+    "label": "Contact email label",
+    "group": "Contact Body",
+    "type": "text",
+    "default": "Email"
+  },
+  "content_011": {
+    "label": "Contact phone label",
+    "group": "Contact Body",
+    "type": "text",
+    "default": "Phone"
+  },
+  "content_014": {
+    "label": "Contact WhatsApp label",
+    "group": "Contact Body",
+    "type": "text",
+    "default": "WhatsApp"
+  },
+  "content_017": {
+    "label": "Property address label",
+    "group": "Contact Body",
+    "type": "text",
+    "default": "Property"
+  },
+  "content_020": {
+    "label": "Map accessible title",
+    "group": "Contact Body",
+    "type": "text",
+    "default": "La Vida Belize on Google Maps"
+  },
+  "content_022": {
+    "label": "Hidden website field label",
+    "group": "Contact Body",
+    "type": "text",
+    "default": "Website"
+  },
+  "content_023": {
+    "label": "Full name field label",
+    "group": "Contact Body",
+    "type": "text",
+    "default": "Full name *"
+  },
+  "content_024": {
+    "label": "Email field label",
+    "group": "Contact Body",
+    "type": "text",
+    "default": "Email *"
+  },
+  "content_025": {
+    "label": "Phone field label",
+    "group": "Contact Body",
+    "type": "text",
+    "default": "Phone *"
+  },
+  "content_026": {
+    "label": "Message field label",
+    "group": "Contact Body",
+    "type": "text",
+    "default": "Message *"
+  },
+  "content_027": {
+    "label": "Message field placeholder",
+    "group": "Contact Body",
+    "type": "text",
+    "default": "How can we help?"
+  },
+  "content_028": {
+    "label": "Contact form submit button label",
+    "group": "Contact Body",
+    "type": "text",
+    "default": "Send Message"
+  }
+}

@@ -9,7 +9,6 @@
 @endsection
 
 @section('content')
-@include("front.booking.payment.square.vendor.autoload")
 @php
 $USE_PROD = 'false';
 

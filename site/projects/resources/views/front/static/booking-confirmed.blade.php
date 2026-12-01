@@ -81,7 +81,7 @@
                 </div>
                 <h1>{{ $data->name ?? "You're booked!" }}</h1>
                 <p class="status-page__lead">{{ $data->description ?? 'Your reservation is confirmed.' }}</p>
-                <a href="{{ url('/') }}" class="btn-confirm"><span class="btn-confirm__label">{{ Helper::label($data,'bc_back_home','Back to home') }}</span></a>
+                <a href="{{ app(\App\Services\SiteContent::class)->systemLink($cms ?? $data ?? null, 'navigation_home_url', url('/')) }}" class="btn-confirm"><span class="btn-confirm__label">{{ Helper::label($data,'bc_back_home','Back to home') }}</span></a>
             </div>
         </div>
     </section>
@@ -96,12 +96,12 @@
                     <polyline points="20 6 9 17 4 12"/>
                 </svg>
             </div>
-            <h1>You're booked, {{ explode(' ', $guestName)[0] ?: 'guest' }}.</h1>
+            <h1>{{ Helper::label($cms ?? $data ?? null, 'label_001', 'You\'re booked,') }} {{ explode(' ', $guestName)[0] ?: 'guest' }}.</h1>
             <p class="confirmation-hero__lead">
-                Your reservation at <strong>{{ $property->name }}</strong> is confirmed.
-                A receipt has been emailed to <strong>{{ $booking->email }}</strong>.
+                {{ Helper::label($cms ?? $data ?? null, 'label_002', 'Your reservation at') }} <strong>{{ $property->name }}</strong> {{ Helper::label($cms ?? $data ?? null, 'label_003', 'is confirmed.
+                A receipt has been emailed to') }} <strong>{{ $booking->email }}</strong>.
             </p>
-            <p class="confirmation-hero__id">Confirmation #{{ str_pad($booking->id, 6, '0', STR_PAD_LEFT) }}</p>
+            <p class="confirmation-hero__id">{{ Helper::label($cms ?? $data ?? null, 'label_004', 'Confirmation #') }}{{ str_pad($booking->id, 6, '0', STR_PAD_LEFT) }}</p>
         </div>
 
         <div class="confirmation-layout">
@@ -130,14 +130,14 @@
                             <span class="trip-grid__label">{{ Helper::label($data,'bc_checkin','Check-in') }}</span>
                             <strong>{{ \Carbon\Carbon::parse($booking->checkin)->format('D, M j, Y') }}</strong>
                             @if(!empty($property->check_in_time))
-                                <small>From {{ $property->check_in_time }}</small>
+                                <small>{{ Helper::label($cms ?? $data ?? null, 'label_005', 'From') }} {{ $property->check_in_time }}</small>
                             @endif
                         </div>
                         <div class="trip-grid__cell">
                             <span class="trip-grid__label">{{ Helper::label($data,'bc_checkout','Check-out') }}</span>
                             <strong>{{ \Carbon\Carbon::parse($booking->checkout)->format('D, M j, Y') }}</strong>
                             @if(!empty($property->check_out_time))
-                                <small>By {{ $property->check_out_time }}</small>
+                                <small>{{ Helper::label($cms ?? $data ?? null, 'label_006', 'By') }} {{ $property->check_out_time }}</small>
                             @endif
                         </div>
                         <div class="trip-grid__cell">
@@ -161,14 +161,14 @@
                 <div class="confirmation-card">
                     <h2 class="confirmation-card__title">{{ Helper::label($data,'bc_guest_info_title','Guest information') }}</h2>
                     <dl class="kv-list">
-                        <div class="kv-row"><dt>Name</dt><dd>{{ $guestName ?: '—' }}</dd></div>
-                        <div class="kv-row"><dt>Email</dt><dd>{{ $booking->email ?: '—' }}</dd></div>
-                        <div class="kv-row"><dt>Phone</dt><dd>{{ $booking->mobile ?: '—' }}</dd></div>
+                        <div class="kv-row"><dt>{{ Helper::label($cms ?? $data ?? null, 'label_007', 'Name') }}</dt><dd>{{ $guestName ?: '—' }}</dd></div>
+                        <div class="kv-row"><dt>{{ Helper::label($cms ?? $data ?? null, 'label_008', 'Email') }}</dt><dd>{{ $booking->email ?: '—' }}</dd></div>
+                        <div class="kv-row"><dt>{{ Helper::label($cms ?? $data ?? null, 'label_009', 'Phone') }}</dt><dd>{{ $booking->mobile ?: '—' }}</dd></div>
                         @if(!empty($booking->source))
-                            <div class="kv-row"><dt>Heard about us via</dt><dd>{{ ucfirst(str_replace('_', ' ', $booking->source)) }}</dd></div>
+                            <div class="kv-row"><dt>{{ Helper::label($cms ?? $data ?? null, 'label_010', 'Heard about us via') }}</dt><dd>{{ ucfirst(str_replace('_', ' ', $booking->source)) }}</dd></div>
                         @endif
                         @if(!empty($booking->message))
-                            <div class="kv-row"><dt>Note to host</dt><dd>{{ $booking->message }}</dd></div>
+                            <div class="kv-row"><dt>{{ Helper::label($cms ?? $data ?? null, 'label_011', 'Note to host') }}</dt><dd>{{ $booking->message }}</dd></div>
                         @endif
                     </dl>
                 </div>
@@ -178,19 +178,19 @@
                     <h2 class="confirmation-card__title">{{ Helper::label($data,'bc_next_title','What happens next') }}</h2>
                     <ol class="next-steps">
                         <li>
-                            <strong>Today</strong>
-                            <p>You'll receive a confirmation email at <strong>{{ $booking->email }}</strong> with these details and a link back to this page.</p>
+                            <strong>{{ Helper::label($cms ?? $data ?? null, 'label_012', 'Today') }}</strong>
+                            <p>{{ Helper::label($cms ?? $data ?? null, 'label_013', 'You\'ll receive a confirmation email at') }} <strong>{{ $booking->email }}</strong> {{ Helper::label($cms ?? $data ?? null, 'label_014', 'with these details and a link back to this page.') }}</p>
                         </li>
                         <li>
-                            <strong>3 days before check-in</strong>
+                            <strong>{{ Helper::label($cms ?? $data ?? null, 'label_015', '3 days before check-in') }}</strong>
                             <p>{!! Helper::label($data,'bc_next_step1','We send a welcome email with directions, gate codes, Wi-Fi credentials, and tips for your stay.') !!}</p>
                         </li>
                         <li>
-                            <strong>Day of arrival</strong>
-                            <p>Self check-in from {{ $property->check_in_time ?? '3:00 PM' }}. Your host is on call for anything you need.</p>
+                            <strong>{{ Helper::label($cms ?? $data ?? null, 'label_016', 'Day of arrival') }}</strong>
+                            <p>{{ Helper::label($cms ?? $data ?? null, 'label_017', 'Self check-in from') }} {{ $property->check_in_time ?? '3:00 PM' }}{{ Helper::label($cms ?? $data ?? null, 'label_018', '. Your host is on call for anything you need.') }}</p>
                         </li>
                         <li>
-                            <strong>After your stay</strong>
+                            <strong>{{ Helper::label($cms ?? $data ?? null, 'label_019', 'After your stay') }}</strong>
                             <p>{!! Helper::label($data,'bc_next_step2',"We'll follow up with a quick review request. Your refundable deposit (if any) is released within 7 days.") !!}</p>
                         </li>
                     </ol>
@@ -221,9 +221,9 @@
                                 <strong>{{ $supportPhone }}</strong>
                             </a>
                         @endif
-                        <a class="help-tile" href="{{ url('faqs') }}">
+                        <a class="help-tile" href="{{ app(\App\Services\SiteContent::class)->systemLink($cms ?? $data ?? null, 'navigation_faq_url', url('faqs')) }}">
                             <span class="help-tile__label">{{ Helper::label($data,'bc_help_faqs','FAQs') }}</span>
-                            <strong>Browse common questions →</strong>
+                            <strong>{{ Helper::label($cms ?? $data ?? null, 'label_020', 'Browse common questions →') }}</strong>
                         </a>
                     </div>
                 </div>
@@ -241,28 +241,28 @@
                         </div>
                     @endif
                     @if((float) ($booking->guest_fee ?? 0) > 0)
-                        <div class="receipt-row"><span>Extra guest fee</span><span>${{ number_format((float)$booking->guest_fee, 2) }}</span></div>
+                        <div class="receipt-row"><span>{{ Helper::label($cms ?? $data ?? null, 'label_021', 'Extra guest fee') }}</span><span>${{ number_format((float)$booking->guest_fee, 2) }}</span></div>
                     @endif
                     @if((float) ($booking->pet_fee ?? 0) > 0)
-                        <div class="receipt-row"><span>Pet fee</span><span>${{ number_format((float)$booking->pet_fee, 2) }}</span></div>
+                        <div class="receipt-row"><span>{{ Helper::label($cms ?? $data ?? null, 'label_022', 'Pet fee') }}</span><span>${{ number_format((float)$booking->pet_fee, 2) }}</span></div>
                     @endif
                     @if((float) ($booking->heating_pool_fee ?? 0) > 0)
-                        <div class="receipt-row"><span>Pool heating</span><span>${{ number_format((float)$booking->heating_pool_fee, 2) }}</span></div>
+                        <div class="receipt-row"><span>{{ Helper::label($cms ?? $data ?? null, 'label_023', 'Pool heating') }}</span><span>${{ number_format((float)$booking->heating_pool_fee, 2) }}</span></div>
                     @endif
                     @if((float) ($property->cleaning_fee ?? 0) > 0)
-                        <div class="receipt-row"><span>Cleaning fee</span><span>${{ number_format((float)$property->cleaning_fee, 2) }}</span></div>
+                        <div class="receipt-row"><span>{{ Helper::label($cms ?? $data ?? null, 'label_024', 'Cleaning fee') }}</span><span>${{ number_format((float)$property->cleaning_fee, 2) }}</span></div>
                     @endif
                     @if((float) ($booking->discount ?? 0) > 0)
                         <div class="receipt-row receipt-row--discount">
-                            <span>{{ !empty($booking->discount_coupon) ? 'Coupon (' . strtoupper($booking->discount_coupon) . ')' : 'Discount' }}</span>
+                            <span>{{ !empty($booking->discount_coupon) ? Helper::label($cms ?? $data ?? null, 'coupon_prefix', 'Coupon (') . strtoupper($booking->discount_coupon) . ')' : Helper::label($cms ?? $data ?? null, 'discount_label', 'Discount') }}</span>
                             <span>−${{ number_format((float)$booking->discount, 2) }}</span>
                         </div>
                     @endif
                     @if((float) ($booking->tax ?? 0) > 0)
-                        <div class="receipt-row"><span>Tax</span><span>${{ number_format((float)$booking->tax, 2) }}</span></div>
+                        <div class="receipt-row"><span>{{ Helper::label($cms ?? $data ?? null, 'label_025', 'Tax') }}</span><span>${{ number_format((float)$booking->tax, 2) }}</span></div>
                     @endif
                     @if((float) ($property->security_deposit_amount ?? 0) > 0 && (bool)($property->security_deposit_charge_at_booking ?? false))
-                        <div class="receipt-row"><span>Refundable deposit</span><span>${{ number_format((float)$property->security_deposit_amount, 2) }}</span></div>
+                        <div class="receipt-row"><span>{{ Helper::label($cms ?? $data ?? null, 'label_026', 'Refundable deposit') }}</span><span>${{ number_format((float)$property->security_deposit_amount, 2) }}</span></div>
                     @endif
 
                     @php
@@ -289,7 +289,7 @@
                     @endphp
 
                     <div class="receipt-total">
-                        <span>{{ $hasPartial ? 'Total' : 'Total paid' }}</span>
+                        <span>{{ $hasPartial ? Helper::label($cms ?? $data ?? null, 'total_label', 'Total') : Helper::label($cms ?? $data ?? null, 'total_paid_label', 'Total paid') }}</span>
                         <span>${{ number_format((float)$booking->total_amount, 2) }}</span>
                     </div>
                     @if($hasPartial)
@@ -306,7 +306,7 @@
                     {{-- Optional: payment-schedule installments if the booking has them --}}
                     @if(count($paymentScheduleRows) > 1)
                         <div class="receipt-installments">
-                            <strong>Payment schedule</strong>
+                            <strong>{{ Helper::label($cms ?? $data ?? null, 'label_027', 'Payment schedule') }}</strong>
                             <ul>
                                 @foreach($paymentScheduleRows as $row)
                                     @if(!empty($row['amount']))
@@ -320,9 +320,9 @@
                                         @endphp
                                         <li>
                                             <span>
-                                                {{ $row['label'] ?? ('Installment ' . $loop->iteration) }}
-                                                @if($dueTs) — due {{ date('M j, Y', $dueTs) }} @endif
-                                                @if($isPaid) <span style="color:#2d8a4e;">✓ paid</span> @endif
+                                                {{ $row['label'] ?? (Helper::label($cms ?? $data ?? null, 'installment_label', 'Installment') . ' ' . $loop->iteration) }}
+                                                @if($dueTs) {{ Helper::label($cms ?? $data ?? null, 'label_028', '— due') }} {{ date('M j, Y', $dueTs) }} @endif
+                                                @if($isPaid) <span style="color:#2d8a4e;">{{ Helper::label($cms ?? $data ?? null, 'label_029', '✓ paid') }}</span> @endif
                                             </span>
                                             <span>${{ number_format((float)$row['amount'], 2) }}</span>
                                         </li>
@@ -334,15 +334,15 @@
 
                     @if(!empty($booking->payment_method))
                         <p class="receipt-payment-method">
-                            Paid via {{ ucfirst($booking->payment_method) }}
+                            {{ Helper::label($cms ?? $data ?? null, 'label_030', 'Paid via') }} {{ ucfirst($booking->payment_method) }}
                             @if(!empty($booking->discount_coupon))
-                                · Coupon <strong>{{ strtoupper($booking->discount_coupon) }}</strong> applied
+                                {{ Helper::label($cms ?? $data ?? null, 'label_031', '· Coupon') }} <strong>{{ strtoupper($booking->discount_coupon) }}</strong> {{ Helper::label($cms ?? $data ?? null, 'label_032', 'applied') }}
                             @endif
                         </p>
                     @endif
                 </div>
 
-                <button type="button" class="btn-secondary confirmation-print" onclick="window.print()" aria-label="Print or save this confirmation">
+                <button type="button" class="btn-secondary confirmation-print" onclick="window.print()" aria-label="{{ Helper::label($cms ?? $data ?? null, 'label_033', 'Print or save this confirmation') }}">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <polyline points="6 9 6 2 18 2 18 9"/>
                         <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
@@ -351,7 +351,7 @@
                     <span>{{ Helper::label($data,'bc_print','Print or save as PDF') }}</span>
                 </button>
 
-                <a href="{{ url('/') }}" class="btn-confirm confirmation-cta">
+                <a href="{{ app(\App\Services\SiteContent::class)->systemLink($cms ?? $data ?? null, 'navigation_home_url', url('/')) }}" class="btn-confirm confirmation-cta">
                     <span class="btn-confirm__label">{{ Helper::label($data,'bc_back_home','Back to home') }}</span>
                 </a>
             </aside>

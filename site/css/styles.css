@@ -2112,3 +2112,6 @@ dialog.stay-drawer::backdrop {
     border-top: 1px solid var(--line);
   }
 }
+
+/* Keep empty optional portraits and gallery placeholders hidden. */
+img[hidden]{display:none!important}

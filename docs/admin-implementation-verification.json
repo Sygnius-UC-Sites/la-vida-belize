@@ -1,0 +1,49 @@
+{
+  "environment": "local only",
+  "review_links": {
+    "website": "http://127.0.0.1:8000/",
+    "admin": "http://127.0.0.1:8000/admin/properties",
+    "media_library": "http://127.0.0.1:8000/admin/media-center"
+  },
+  "coverage": {
+    "guest_templates": 17,
+    "guest_fields": 325,
+    "system_templates": 8,
+    "system_fields": 308,
+    "shared_copy_fields": 32
+  },
+  "regression_suite": {
+    "tests": 490,
+    "assertions": 4417,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0
+  },
+  "admin_screens": {
+    "checked": 63,
+    "server_errors": 0,
+    "developer_feature_screen": "404 expected for client account"
+  },
+  "browser_checks_passed": [
+    "CMS save, admin reload and immediate public heading update",
+    "Selected property cover survives refresh and leads the public mosaic",
+    "Library image added to gallery, survives reload and enters public gallery data",
+    "New upload is available from the same picker and after refresh",
+    "Media picker works in nested quick-create modal; cancel clears selected image",
+    "Media picker layout at 390px width",
+    "Checkout guest summary, coupon Apply and request button retain saved labels after JavaScript initialization"
+  ],
+  "temporary_browser_changes": "Restored original CMS and property content; removed temporary gallery reference and unused test upload.",
+  "deployment_rehearsal": "Passed on disposable local MariaDB; original content and repeated initialization with owner edits preserved.",
+  "reviews": {
+    "content_spec": "approved",
+    "content_quality": "approved",
+    "media_spec": "approved",
+    "media_quality": "approved",
+    "picker_spec": "approved",
+    "picker_quality": "approved",
+    "integration_quality": "approved"
+  },
+  "live_transactions": "No live payments, booking submissions, customer emails or provider sync actions executed.",
+  "release_boundary": "No commits, pushes or staging deployment. Await user review on local and explicit instruction to push."
+}

@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Cms extends Model
 {
+    protected $casts = ['brad_content' => 'array'];
 	public $table = "cms";
 
 	public $primaryKey = "id";
@@ -13,6 +14,7 @@ class Cms extends Model
 	public $timestamps = true;
 
 	public $fillable = [
+        'brad_content',
 		'id',
 		'name',
 		'seo_url',

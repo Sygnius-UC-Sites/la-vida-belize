@@ -441,6 +441,11 @@ body:has(#photo-modal.show) .modal-backdrop.show,
                 <div class="modal-body">
                     <img id="modal-preview" src="" alt="" style="width: 100%; max-height: 60vh; object-fit: contain; background: #000;">
                     <div class="form-group mt-3">
+                        <button type="button" class="media-choose" id="modal-choose-image">Choose from Media Library</button>
+                        <button type="button" class="btn btn-primary" id="modal-save-image" disabled>Save image</button>
+                        <p id="modal-image-status" class="small text-muted" role="status">Choose a replacement, then save this image.</p>
+                    </div>
+                    <div class="form-group mt-3">
                         <label>Caption</label>
                         <input type="text" id="modal-caption" class="form-control" placeholder="(no caption)">
                         <small class="text-muted">Saves automatically when you click outside the field.</small>
@@ -483,6 +488,63 @@ body:has(#photo-modal.show) .modal-backdrop.show,
         var bulkCatBtn = document.getElementById('gallery-bulk-cat-btn');
         var selectedCountEl = document.getElementById('gallery-selected-count');
         var currentPhotoId = null;
+        var pendingPhotoAsset = null;
+        var photoSaving = false;
+        var chooseImage = document.getElementById('modal-choose-image');
+        var saveImage = document.getElementById('modal-save-image');
+        var imageStatus = document.getElementById('modal-image-status');
+        function resetImageChoice() {
+            pendingPhotoAsset = null;
+            saveImage.disabled = true;
+            chooseImage.disabled = photoSaving;
+            modalCover.disabled = photoSaving;
+            imageStatus.textContent = 'Choose a replacement, then save this image.';
+        }
+        modal.on('hidden.bs.modal', resetImageChoice);
+        chooseImage.addEventListener('click', function () {
+            if (!currentPhotoId || photoSaving || !window.AdminMediaLibrary) return;
+            window.AdminMediaLibrary.open({context: 'property-' + propertyId, current: modalImg.src, onSelect: function (asset) {
+                pendingPhotoAsset = asset;
+                modalImg.src = asset.url;
+                saveImage.disabled = false;
+                modalCover.disabled = true;
+                imageStatus.textContent = 'Selected: ' + asset.name + '. Click Save image to apply.';
+            }});
+        });
+        saveImage.addEventListener('click', async function () {
+            if (!currentPhotoId || !pendingPhotoAsset || photoSaving) return;
+            var photoId = currentPhotoId, asset = pendingPhotoAsset;
+            photoSaving = true;
+            saveImage.disabled = chooseImage.disabled = modalCover.disabled = true;
+            imageStatus.textContent = 'Saving image…';
+            try {
+                var response = await fetch('{{ url("admin/properties/".$data->id."/gallery") }}/' + photoId, {
+                    method: 'PUT', credentials: 'same-origin',
+                    headers: {'Content-Type':'application/json','Accept':'application/json','X-CSRF-TOKEN':csrfToken},
+                    body: JSON.stringify({_media_selections: {image: asset.id}})
+                });
+                var result = await response.json();
+                if (!response.ok) throw new Error(Object.values(result.errors || {}).flat().join(' ') || result.message || 'Image could not be saved.');
+                var card = document.querySelector('.gallery-card[data-photo-id="' + photoId + '"]');
+                if (card) {
+                    card.setAttribute('data-image-src', result.url);
+                    card.querySelector('.gallery-card-frame img').src = result.url;
+                    if (result.url !== @json(asset($coverImage))) {
+                        card.classList.remove('is-cover');
+                        var badge = card.querySelector('.gallery-cover-badge');
+                        if (badge) badge.remove();
+                    }
+                }
+                if (currentPhotoId === photoId) {pendingPhotoAsset = null; imageStatus.textContent = 'Image saved.';}
+            } catch (error) {
+                if (currentPhotoId === photoId) imageStatus.textContent = error.message;
+            } finally {
+                photoSaving = false;
+                chooseImage.disabled = false;
+                saveImage.disabled = !pendingPhotoAsset;
+                modalCover.disabled = !!pendingPhotoAsset;
+            }
+        });
 
         function selectedIds() {
             return Array.from(document.querySelectorAll('.gallery-select:checked')).map(function (c) { return c.value; });
@@ -564,6 +626,7 @@ body:has(#photo-modal.show) .modal-backdrop.show,
                 var card = e.target.closest('.gallery-card');
                 if (!card) return;
                 currentPhotoId = card.getAttribute('data-photo-id');
+                resetImageChoice();
                 modalImg.src = card.getAttribute('data-image-src');
                 modalCap.value = card.getAttribute('data-caption') || '';
                 modalCat.value = card.getAttribute('data-category') || '';

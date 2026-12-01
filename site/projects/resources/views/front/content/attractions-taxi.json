@@ -1,0 +1,26 @@
+{
+  "category_eyebrow": {
+    "label": "Hero eyebrow",
+    "type": "text",
+    "group": "Category page navigation",
+    "default": "Attractions"
+  },
+  "breadcrumb_label": {
+    "label": "Attractions breadcrumb label",
+    "type": "text",
+    "group": "Category page navigation",
+    "default": "Attractions"
+  },
+  "back_label": {
+    "label": "Back link label",
+    "type": "text",
+    "group": "Category page navigation",
+    "default": "Back to attractions"
+  },
+  "back_url": {
+    "label": "Back link destination",
+    "type": "url",
+    "group": "Category page navigation",
+    "default": "/attractions"
+  }
+}

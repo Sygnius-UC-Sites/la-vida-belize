@@ -108,7 +108,7 @@ Route::get('pms-setup/diag', [\App\Http\Controllers\PmsSetupController::class, '
 | Admin
 |--------------------------------------------------------------------------
 */
-Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], function () {
+Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth', 'media.bindings']], function () {
 
     Route::resource('pms_properties', PmsPropertyController::class);
     // Publish a synced room to the public site (creates the linked core property).

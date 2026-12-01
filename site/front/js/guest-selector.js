@@ -36,8 +36,8 @@
       var children = getValue('children');
       var pets = getValue('pets');
       var guests = adults + children;
-      var parts = [guests + ' guest' + (guests === 1 ? '' : 's')];
-      if (pets > 0) parts.push(pets + ' pet' + (pets === 1 ? '' : 's'));
+      var parts = [guests + ' ' + (guests === 1 ? (root.dataset.guestSingular ?? 'guest') : (root.dataset.guestPlural ?? 'guests'))];
+      if (pets > 0) parts.push(pets + ' ' + (pets === 1 ? (root.dataset.petSingular ?? 'pet') : (root.dataset.petPlural ?? 'pets')));
       if (summary) summary.textContent = parts.join(', ');
     }
 

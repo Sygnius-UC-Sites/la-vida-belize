@@ -1,0 +1,99 @@
+{
+  "page_heading": {
+    "label": "Page heading",
+    "group": "Page header",
+    "type": "html",
+    "default": "Privacy Policy",
+    "alias": "fw_banner_title"
+  },
+  "content_001": {
+    "label": "Legal section introduction",
+    "group": "Page Copy",
+    "type": "text",
+    "default": "Legal"
+  },
+  "content_002": {
+    "label": "Policy scope paragraph",
+    "group": "Page Copy",
+    "type": "textarea",
+    "default": "This policy applies to our online activities and to information visitors share or that is collected on this website. It does not apply to information collected offline or through other channels."
+  },
+  "content_003": {
+    "label": "Consent section heading",
+    "group": "Page Copy",
+    "type": "text",
+    "default": "Consent"
+  },
+  "content_004": {
+    "label": "Consent section description",
+    "group": "Page Copy",
+    "type": "text",
+    "default": "By using our website, you consent to this Privacy Policy and agree to its terms."
+  },
+  "content_005": {
+    "label": "Information collection section heading",
+    "group": "Page Copy",
+    "type": "text",
+    "default": "Information we collect"
+  },
+  "content_006": {
+    "label": "Information collection section description",
+    "group": "Page Copy",
+    "type": "textarea",
+    "default": "When we ask for personal information, we will explain what is requested and why. If you contact us directly, we may receive your name, email address, phone number, message contents, attachments, and any other information you choose to provide."
+  },
+  "content_007": {
+    "label": "Information usage section heading",
+    "group": "Page Copy",
+    "type": "text",
+    "default": "How we use your information"
+  },
+  "content_008": {
+    "label": "Information usage section description",
+    "group": "Page Copy",
+    "type": "textarea",
+    "default": "We use collected information to operate and improve the website, understand how it is used, communicate with you about your stay or updates, send emails, and help prevent fraud."
+  },
+  "content_009": {
+    "label": "Logs and cookies section heading",
+    "group": "Page Copy",
+    "type": "text",
+    "default": "Log files and cookies"
+  },
+  "content_010": {
+    "label": "Logs and cookies section description",
+    "group": "Page Copy",
+    "type": "textarea",
+    "default": "Like most websites, we use log files and cookies. Logs may include IP address, browser type, ISP, date and time, referring pages, and click counts, used to analyze trends and administer the site. Cookies store preferences and visited pages to improve the experience."
+  },
+  "content_011": {
+    "label": "Privacy rights section heading",
+    "group": "Page Copy",
+    "type": "text",
+    "default": "Your rights"
+  },
+  "content_012": {
+    "label": "Privacy rights section description",
+    "group": "Page Copy",
+    "type": "textarea",
+    "default": "Depending on where you live, you may have rights to access, correct, delete, restrict, or object to processing of personal data, and to data portability. California residents may also request disclosure or deletion of personal data collected about them. We have one month to respond. Contact us to exercise these rights."
+  },
+  "content_013": {
+    "label": "Children section heading",
+    "group": "Page Copy",
+    "type": "text",
+    "default": "Children"
+  },
+  "content_014": {
+    "label": "Children section description",
+    "group": "Page Copy",
+    "type": "textarea",
+    "default": "We do not knowingly collect personal information from children under 13. If you believe a child has provided such information, contact us and we will work to remove it."
+  },
+  "content_015": {
+    "label": "Privacy policy introduction paragraph",
+    "group": "Page Copy",
+    "type": "textarea",
+    "default": "Privacy Policy for La Vida Belize LTD, accessible at www.lavidabelize.com. One of our main priorities is the privacy of our visitors. Email questions to info@lavidabelize.com."
+  }
+}

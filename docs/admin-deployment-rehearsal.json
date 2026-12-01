@@ -1,0 +1,24 @@
+{
+    "environment": "disposable local MariaDB on 3307",
+    "existing_content_preserved": {
+        "properties": true,
+        "property_galleries": true,
+        "property_amenity_groups": true,
+        "property_amenities": true,
+        "property_reviews": true,
+        "cms": true
+    },
+    "repeat_initialization_preserved": {
+        "properties": true,
+        "property_galleries": true,
+        "property_amenity_groups": true,
+        "property_amenities": true,
+        "property_reviews": true,
+        "cms": true,
+        "faqs": true,
+        "testimonials": true,
+        "basic_settings": true
+    },
+    "media_assets": 302,
+    "passed": true
+}

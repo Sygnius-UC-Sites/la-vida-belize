@@ -43,6 +43,7 @@
       <div class="card">
         <div class="card-header"><h3 class="card-title">Website settings</h3></div>
         {!! Form::model($data, ['route' => ['properties.update', $data->id], 'method' => 'put']) !!}
+        <input type="hidden" name="_property_editor" value="1">
         <div class="card-body">
 
           @if($errors->any())

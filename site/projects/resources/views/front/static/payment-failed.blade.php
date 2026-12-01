@@ -23,10 +23,10 @@
             <p class="status-page__lead">{{ $data->description ?? "We couldn't process your payment. No charge was made. You can try again with the same card or a different one, or get in touch and we'll help you finish the booking." }}</p>
 
             <div class="status-page__actions">
-                <a href="{{ url()->previous() }}" class="btn-confirm">
-                    <span class="btn-confirm__label">Try again</span>
+                <a href="{{ app(\App\Services\SiteContent::class)->systemLink($data, 'navigation_back_url', url()->previous()) }}" class="btn-confirm">
+                    <span class="btn-confirm__label">{{ Helper::label($cms ?? $data ?? null, 'label_001', 'Try again') }}</span>
                 </a>
-                <a href="{{ url('contact-us') }}" class="btn-secondary">Contact us</a>
+                <a href="{{ app(\App\Services\SiteContent::class)->systemLink($cms ?? $data ?? null, 'navigation_contact_url', url('contact-us')) }}" class="btn-secondary">{{ Helper::label($cms ?? $data ?? null, 'label_002', 'Contact us') }}</a>
             </div>
         </div>
     </div>

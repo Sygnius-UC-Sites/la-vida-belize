@@ -74,9 +74,18 @@ class QaRegressionTest extends TestCase
     /** B: home grid must honour is_home, not show every active property. */
     public function test_home_grid_filters_by_is_home(): void
     {
-        $home = file_get_contents(resource_path('views/front/static/home.blade.php'));
-        $this->assertMatchesRegularExpression('/is_home\s*===\s*[\'"]true[\'"]/', $home,
-            'Home property grid no longer filters by is_home.');
+        $property = \App\Models\Property::findOrFail(1);
+        $property->update(['name'=>'Featured card proof','card_heading'=>null,'status'=>'true','is_home'=>'true']);
+        $hidden = $property->replicate();
+        $hidden->name='Hidden card proof'; $hidden->seo_url='hidden-card-proof'; $hidden->is_home='false'; $hidden->save();
+        $response=$this->get('/')->assertOk();
+        $dom = new \DOMDocument();
+        $dom->loadHTML($response->getContent(), LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING);
+        $nodes = (new \DOMXPath($dom))->query('//article[contains(concat(" ", normalize-space(@class), " "), " stay-card ")]');
+        $cards = '';
+        foreach ($nodes as $node) $cards .= $node->textContent . "\n";
+        $this->assertStringContainsString('Featured card proof', $cards);
+        $this->assertStringNotContainsString('Hidden card proof', $cards);
     }
 
     /** C: prices must be formatted, never raw floats (the $691.715 bug). */

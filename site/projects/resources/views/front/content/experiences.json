@@ -1,0 +1,172 @@
+{
+  "page_heading": {
+    "label": "Page heading",
+    "group": "Page header",
+    "type": "html",
+    "default": "Beach, pier,<br>pool and palapa.",
+    "alias": "fw_banner_title"
+  },
+  "content_001": {
+    "label": "Hero image",
+    "group": "Page Hero",
+    "type": "image",
+    "default": "assets/image-09-6a1b93b083df.webp",
+    "alias": "inner_banner_image"
+  },
+  "content_002": {
+    "label": "Hero section introduction",
+    "group": "Page Hero",
+    "type": "text",
+    "default": "The experience"
+  },
+  "content_003": {
+    "label": "Beachfront section introduction",
+    "group": "Page Copy",
+    "type": "text",
+    "default": "Beachfront living"
+  },
+  "content_004": {
+    "label": "Beachfront section heading",
+    "group": "Page Copy",
+    "type": "text",
+    "default": "The Caribbean is waiting outside."
+  },
+  "content_005": {
+    "label": "Beachfront description",
+    "group": "Page Copy",
+    "type": "textarea",
+    "default": "La Vida Belize sits on the Placencia Peninsula with the sea a few steps from your door. Spend the morning on the private beach, cool off in a pool, walk the pier, or take a kayak into clear water."
+  },
+  "content_006": {
+    "label": "Accommodation design description",
+    "group": "Page Copy",
+    "type": "textarea",
+    "default": "Accommodations are built with Belizean hardwoods from the nearby Maya Mountains. French doors open toward the sea, kitchens are fully equipped, and every room is air-conditioned."
+  },
+  "content_007": {
+    "label": "Beachfront section image description",
+    "group": "Page Copy",
+    "type": "text",
+    "default": "Pool and outdoor living"
+  },
+  "content_008": {
+    "label": "Beachfront section image",
+    "group": "Page Copy",
+    "type": "image",
+    "default": "assets/image-09-6a1b93b083df.webp"
+  },
+  "content_009": {
+    "label": "Amenity 1 number",
+    "group": "Page Copy",
+    "type": "text",
+    "default": "01"
+  },
+  "content_010": {
+    "label": "Amenity 1 title",
+    "group": "Page Copy",
+    "type": "text",
+    "default": "Private beach & pier"
+  },
+  "content_011": {
+    "label": "Amenity 1 description",
+    "group": "Page Copy",
+    "type": "text",
+    "default": "A peaceful stretch of sand and a wooden pier with palapa — a favorite for sunrise, sunset and stargazing."
+  },
+  "content_012": {
+    "label": "Amenity 2 number",
+    "group": "Page Copy",
+    "type": "text",
+    "default": "02"
+  },
+  "content_013": {
+    "label": "Amenity 2 title",
+    "group": "Page Copy",
+    "type": "text",
+    "default": "Pools"
+  },
+  "content_014": {
+    "label": "Amenity 2 description",
+    "group": "Page Copy",
+    "type": "text",
+    "default": "The Casa has a swimming pool and outdoor living deck. The Casita has a private plunge pool."
+  },
+  "content_015": {
+    "label": "Amenity 3 number",
+    "group": "Page Copy",
+    "type": "text",
+    "default": "03"
+  },
+  "content_016": {
+    "label": "Amenity 3 title",
+    "group": "Page Copy",
+    "type": "text",
+    "default": "Kayaks & bikes"
+  },
+  "content_017": {
+    "label": "Amenity 3 description",
+    "group": "Page Copy",
+    "type": "text",
+    "default": "Complimentary tandem kayaks and bicycles for exploring the coast at your own pace."
+  },
+  "content_018": {
+    "label": "Amenity 4 number",
+    "group": "Page Copy",
+    "type": "text",
+    "default": "04"
+  },
+  "content_019": {
+    "label": "Amenity 4 title",
+    "group": "Page Copy",
+    "type": "text",
+    "default": "Snorkel & fish"
+  },
+  "content_020": {
+    "label": "Amenity 4 description",
+    "group": "Page Copy",
+    "type": "textarea",
+    "default": "Practice snorkeling on coral heads just off the beach. Fishing is possible from the kayak, with tarpon across the road in the lagoon."
+  },
+  "content_021": {
+    "label": "Day section image description",
+    "group": "Page Copy",
+    "type": "text",
+    "default": "Sunset on the beach"
+  },
+  "content_022": {
+    "label": "Day section image",
+    "group": "Page Copy",
+    "type": "image",
+    "default": "assets/image-12-df4e2463e030.webp"
+  },
+  "content_023": {
+    "label": "Day section introduction",
+    "group": "Page Copy",
+    "type": "text",
+    "default": "A day here"
+  },
+  "content_024": {
+    "label": "Day section heading",
+    "group": "Page Copy",
+    "type": "text",
+    "default": "Let the light set the pace."
+  },
+  "content_025": {
+    "label": "Day description",
+    "group": "Page Copy",
+    "type": "textarea",
+    "default": "Sunrise coffee as the palms begin to move. Midday on the water or by the pool. Evening on the pier as the sky turns gold, then a short drive to Maya Beach or Placencia Village for dinner."
+  },
+  "content_026": {
+    "label": "Tour pickup description",
+    "group": "Page Copy",
+    "type": "textarea",
+    "default": "Many tour operators offer courtesy pick-up from La Vida, so reef trips, jungle days and village evenings are easy to arrange when you want them."
+  },
+  "content_027": {
+    "label": "Booking button label",
+    "group": "Page Copy",
+    "type": "text",
+    "default": "Check dates"
+  }
+}

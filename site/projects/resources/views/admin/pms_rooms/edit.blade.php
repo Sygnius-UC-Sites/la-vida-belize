@@ -228,7 +228,7 @@
                 </div>
             
                 <div class="col-md-4">
-                    {!! Form::file("space_image[]",["class"=>"form-control"]) !!}
+                    {!! Form::file("space_image[]",['data-media-image'=>true, "class"=>"form-control"]) !!}
                 </div>
                 <div class="col-md-2">
                     {!! Form::select("space_status[]",["active"=>"active","deactive"=>"deactive"],null,["required","class"=>"form-control"]) !!}

@@ -41,7 +41,7 @@ class CmsController extends Controller
         if ($validator->fails()) {
             return redirect()->back()->withInput()->with("danger", $validator->errors()->first())->withErrors($validator->errors());
         }
-        $data = $request->all();
+        $data = array_merge($request->all(), app(\App\Services\SiteContent::class)->prepare($request, null));
         // FIX (Jun 18 2026): cms.templete is NOT NULL with no default; the Add-page form doesn't
         // post it, so creating a CMS page 500'd. Default it (existing pages are seeded / the
         // booking-flow firstOrCreate set it; only the admin "Add" path missed it).
@@ -71,6 +71,10 @@ class CmsController extends Controller
     {
         $data = $this->model::find($id);
         if ($data) {
+            $canonicalSlug = ['privacy-policy'=>'privacy', 'terms-of-service'=>'terms', 'booking-confirmed-instant'=>'booking-confirmed', 'contact-us'=>'contact', 'our-story'=>'about-us', 'faqs'=>'faq', 'experiences'=>'experience', 'explore'=>'attractions'][$data->seo_url] ?? null;
+            if ($canonicalSlug && ($canonical = Cms::where('seo_url',$canonicalSlug)->first())) {
+                return redirect()->route('cms.edit',$canonical->id)->with('success','This URL shares its content with '.$canonical->name.'. Edit the live canonical page here.');
+            }
             return view($this->admin_view . ".edit", compact("data"));
         }
         return redirect()->route($this->admin_base_url)->with("danger", "Invalid Calling");
@@ -84,7 +88,7 @@ class CmsController extends Controller
         }
         $exist = $this->model::find($id);
         if ($exist) {
-            $data = $request->all();
+            $data = array_merge($request->all(), app(\App\Services\SiteContent::class)->prepare($request, $exist));
             $templateOptions = Helper::getTempletes();
 
             if (!empty($exist->templete) && !array_key_exists((string) $exist->templete, $templateOptions)) {

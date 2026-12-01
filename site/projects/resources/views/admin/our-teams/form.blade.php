@@ -9,7 +9,7 @@
     <div class="col-md-4">
         <div class="form-group">
             {!! Form::label("image") !!}
-            {!! Form::file("image",["class"=>"form-control"]) !!}
+            {!! Form::file("image",['data-media-image'=>true, "class"=>"form-control"]) !!}
             <span class="text-danger">{{ $errors->first("image")}}</span>
             @isset($data)
             @if($data->image!="")

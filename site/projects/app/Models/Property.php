@@ -10,6 +10,7 @@ class Property extends Model
     use HasFactory;
 
     public $fillable=[
+        "card_heading", "card_tag", "card_description", "card_subtitle", "card_button_label", "card_feature",
         "name",
             "firebase_base_price",
             "seo_url",
@@ -165,6 +166,8 @@ class Property extends Model
       // Plan A: Booking rules tab
       'instant_booking_enabled',
       'rental_agreement_required',
+      'rental_agreement_template_html',
+      'rental_agreement_house_rules_html',
       'cancellation_policy_type',
       'max_stay',
       'accepts_pets',

@@ -17,6 +17,7 @@ class Testimonial extends Model
     public $timestamps = true;
 
     public $fillable = [
+        "home_excerpt", "home_meta", "home_order",
         // [PMS-MODULE] fillable additions (duplicates are harmless)
         'pms_source', 'pms_review_id', 'end_date',
 

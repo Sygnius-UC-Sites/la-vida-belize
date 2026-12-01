@@ -2,13 +2,9 @@
 
 require __DIR__ . '/../vendor/autoload.php';
 
-$database = sys_get_temp_dir() . '/base-crm-phpunit-' . getmypid() . '.sqlite';
-if (file_exists($database)) {
-    unlink($database);
-}
-if (touch($database) === false) {
-    throw new RuntimeException("Unable to create isolated test database: {$database}");
-}
+// Laravel RefreshDatabase retains this process-local PDO connection between
+// tests. This avoids slow filesystem syncs without using the local site DB.
+$database = ':memory:';
 
 foreach ([
     'DB_CONNECTION' => 'sqlite',
@@ -21,9 +17,3 @@ foreach ([
     $_ENV[$key] = $value;
     $_SERVER[$key] = $value;
 }
-
-register_shutdown_function(static function () use ($database): void {
-    if (file_exists($database)) {
-        @unlink($database);
-    }
-});

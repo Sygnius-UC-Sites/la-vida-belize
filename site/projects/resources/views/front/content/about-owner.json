@@ -1,0 +1,52 @@
+{
+  "page_heading": {
+    "label": "Page heading",
+    "group": "Page header",
+    "type": "html",
+    "default": "About Brad.",
+    "alias": "fw_banner_title"
+  },
+  "content_001": {
+    "label": "Hero image",
+    "group": "Page Hero",
+    "type": "image",
+    "default": "assets/image-13-1a4592828319.webp",
+    "alias": "inner_banner_image"
+  },
+  "content_002": {
+    "label": "Hero section introduction",
+    "group": "Page Hero",
+    "type": "text",
+    "default": "About owner"
+  },
+  "content_003": {
+    "label": "Owner introduction (use :owner_name for the name in General Settings)",
+    "group": "Page Copy",
+    "type": "text",
+    "default": ":owner_name is the owner of La Vida Belize. Reach him by phone or email, or book a stay when you are ready."
+  },
+  "content_004": {
+    "label": "Phone contact heading",
+    "group": "Page Copy",
+    "type": "text",
+    "default": "Phone"
+  },
+  "content_007": {
+    "label": "Email contact heading",
+    "group": "Page Copy",
+    "type": "text",
+    "default": "Email"
+  },
+  "content_009": {
+    "label": "Booking button label",
+    "group": "Page Copy",
+    "type": "text",
+    "default": "Book Now"
+  },
+  "booking_cta_url": {
+    "label": "Booking button destination",
+    "type": "url",
+    "group": "Contact",
+    "default": "/#booking"
+  }
+}

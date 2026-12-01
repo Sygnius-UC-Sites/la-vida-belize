@@ -189,6 +189,7 @@ class PropertyController extends Controller{
         if($result){
             $result->categories()->sync($categoryIds);
             $id=$result->id;
+            \App\Services\MediaGallery::attach($request, (int) $id);
             LiveCart::getFileIcalFileData($id);
             if($request->file("images")){
                 foreach($request->file("images") as $key1=>$image){
@@ -203,8 +204,10 @@ class PropertyController extends Controller{
             if($request->space_name){
                 foreach($request->space_name as $key => $value){
                     $ar=["property_id"=>$id,"space_name"=>$request->space_name[$key],"space_status"=>$request->space_status[$key]];
-                    if($request->file("space_image")[$key]){
+                    if(isset($request->file("space_image")[$key])){
                         $ar['space_image']=Upload::uploadWithLogoImageData($request->file("space_image")[$key]);
+                    } elseif ($selected = $request->attributes->get('media_selections', [])['space_image.' . $key] ?? null) {
+                        $ar['space_image'] = $selected;
                     }
                     PropertySpace::create($ar);
                 }
@@ -301,7 +304,9 @@ class PropertyController extends Controller{
             $pmsUpdateData['instant_booking_enabled'] = $instantBooking;
             $pmsUpdateData['instant_booking_button'] = $instantBooking ? 'true' : 'false';
             $existing->update($pmsUpdateData);
-            $existing->categories()->sync($request->input('property_category_ids', []));
+            if ($request->has('property_category_ids') || $request->boolean('_property_editor')) {
+                $existing->categories()->sync($request->input('property_category_ids', []));
+            }
 
             $linkedRoom = \App\Models\Pms\PmsRoom::find($existing->pms_room_id);
             if ($linkedRoom && $request->has('pets_allowed_override')) {
@@ -326,7 +331,7 @@ class PropertyController extends Controller{
             // listing, so the streamlined editor still allows ADDING gallery
             // images. These live only in property_galleries (site side) — the
             // synced PMS content is never touched and syncs never delete them.
-            $added = 0;
+            $added = \App\Services\MediaGallery::attach($request, (int) $id);
             if ($request->file('images')) {
                 $nextSort = (int) PropertyGallery::where('property_id', $id)->max('sorting');
                 foreach ($request->file('images') as $image) {
@@ -447,8 +452,12 @@ class PropertyController extends Controller{
             }
 
             // Per-property rental agreement template / house rules: NULL out when override checkbox is unchecked
-            $data['rental_agreement_template_html']    = $request->input('override_template') ? $request->input('rental_agreement_template_html') : null;
-            $data['rental_agreement_house_rules_html'] = $request->input('override_rules')    ? $request->input('rental_agreement_house_rules_html') : null;
+            if ($request->has('override_template') || $request->boolean('_property_editor')) {
+                $data['rental_agreement_template_html'] = $request->boolean('override_template') ? $request->input('rental_agreement_template_html') : null;
+            }
+            if ($request->has('override_rules') || $request->boolean('_property_editor')) {
+                $data['rental_agreement_house_rules_html'] = $request->boolean('override_rules') ? $request->input('rental_agreement_house_rules_html') : null;
+            }
             unset($data['override_template'], $data['override_rules']);
 
             // Per-property stay-communications timing: empty form value -> NULL (inherit global)
@@ -468,11 +477,14 @@ class PropertyController extends Controller{
                 $data['welcome_package_attachment'] = Upload::uploadWithLogoImageData($request->file("welcome_package_attachment"),"properties");
             }
             $this->model::find($id)->update($data);
-            $exist->categories()->sync($categoryIds);
+            if ($request->has('property_category_ids') || $request->boolean('_property_editor')) {
+                $exist->categories()->sync($categoryIds);
+            }
             LiveCart::getFileIcalFileData($id);
             if($request->preloaded){
-                PropertyGallery::whereNotIn("id",$request->preloaded)->delete();
+                PropertyGallery::where('property_id', $id)->whereNotIn("id",$request->preloaded)->delete();
             }
+            \App\Services\MediaGallery::attach($request, (int) $id);
             if($request->file("images")){
                 foreach($request->file("images") as $key1=>$image){
                     if($request->file("images")[$key1]){
@@ -489,13 +501,16 @@ class PropertyController extends Controller{
             if($request->space_name){
                 foreach($request->space_name as $key => $value){
                     $ar=["property_id"=>$id,"space_name"=>$request->space_name[$key],"space_status"=>$request->space_status[$key]];
+                    if ($selected = $request->attributes->get('media_selections', [])['space_image.' . $key] ?? null) {
+                        $ar['space_image'] = $selected;
+                    }
                     if($request->file("space_image")){
                         if(isset($request->file("space_image")[$key])){
                             $ar['space_image']=Upload::uploadWithLogoImageData($request->file("space_image")[$key]);
                         }
                     }
                     if(isset($request->space_id[$key])){
-                        $ar12=PropertySpace::find($request->space_id[$key]);
+                        $ar12=PropertySpace::where('property_id', $id)->find($request->space_id[$key]);
                         if($ar12){
                             $ar12->update($ar);
                         }
@@ -686,8 +701,18 @@ class PropertyController extends Controller{
 
     public function galleryUpdateOne(Request $request, $property_id, $image_id)
     {
+        $this->model::findOrFail($property_id);
         $photo = PropertyGallery::where('property_id', $property_id)->findOrFail($image_id);
+        $request->validate(['image' => $request->hasFile('image')
+            ? ['file', 'max:'.config('media-library.max_upload_kb')] : ['nullable', 'string']]);
         $payload = [];
+        if ($request->hasFile('image')) {
+            $payload['image'] = app(\App\Services\Media\MediaLibrary::class)->upload($request->file('image'))->path;
+        } elseif (isset($request->attributes->get('media_selections', [])['image'])) {
+            $payload['image'] = $request->attributes->get('media_selections')['image'];
+        } elseif ($request->filled('image')) {
+            throw \Illuminate\Validation\ValidationException::withMessages(['image' => 'Choose a library image or upload a replacement.']);
+        }
         if ($request->has('caption'))  $payload['caption']  = (string)$request->input('caption');
         if ($request->has('category')) {
             $cat = $request->input('category');
@@ -701,7 +726,7 @@ class PropertyController extends Controller{
         if (!empty($payload)) {
             $photo->update($payload);
         }
-        return response()->json(['ok' => true]);
+        return response()->json(['ok' => true, 'image' => $photo->image, 'url' => asset($photo->image)]);
     }
 
     public function syncAmenityLibrary(Request $request, $property_id)

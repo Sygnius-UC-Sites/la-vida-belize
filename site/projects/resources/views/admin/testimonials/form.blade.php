@@ -16,6 +16,9 @@
 .tm-toggle .tm-toggle-label { font-weight: 500; color: #2c3447; font-size: 14px; }
 </style>
 
+<div class="tm-form-card"><h5>Review captions and home-page excerpt</h5><div class="form-group">{!! Form::label('profile', 'Public review caption (for example November 2025)') !!}{!! Form::text('profile', null, ['class'=>'form-control']) !!}</div><p class="text-muted">The review message below appears on Guest Reviews. These optional fields preserve a shorter excerpt and stay caption on the home-page carousel.</p>
+<div class="form-group">{!! Form::label('home_excerpt', 'Home-page excerpt') !!}{!! Form::textarea('home_excerpt', null, ['class'=>'form-control','rows'=>3]) !!}</div>
+<div class="row"><div class="form-group col-md-8">{!! Form::label('home_meta', 'Home-page stay caption') !!}{!! Form::text('home_meta', null, ['class'=>'form-control']) !!}</div><div class="form-group col-md-4">{!! Form::label('home_order', 'Home-page order') !!}{!! Form::number('home_order', null, ['class'=>'form-control','min'=>0]) !!}</div></div></div>
 <div class="tm-form-card">
     <h5>👤 Reviewer</h5>
     <div class="row">
@@ -30,7 +33,7 @@
         <div class="col-md-6">
             <div class="form-group">
                 {!! Form::label("image", "Reviewer photo (optional)") !!}
-                {!! Form::file("image", ["class" => "form-control", "accept" => "image/*"]) !!}
+                {!! Form::file("image", ['data-media-image'=>true, "class" => "form-control", "accept" => "image/*"]) !!}
                 <small class="form-text">Square portrait photo, ~300×300, JPG/PNG/WebP. Shown next to the review on the home page testimonials carousel.</small>
                 @isset($data)
                     @if($data->image != "")
@@ -52,14 +55,14 @@
     <div class="form-group">
         {!! Form::label("score", "How many stars?") !!}
         <div>
-            @php $existingScore = (int) (old('score', $data->score ?? $data->rating ?? 5)); @endphp
-            {!! Form::hidden("score", $existingScore, ["id" => "tm-score-input"]) !!}
+            @php $existingScore = (float) old('score', isset($data) ? (app(\App\Services\WebsiteData::class)->reviewScore($data) ?? 5) : 5); @endphp
+            {!! Form::number("score", $existingScore, ["id" => "tm-score-input", "class"=>"form-control", "min"=>0, "max"=>5, "step"=>0.5]) !!}
             <div class="tm-stars-picker" id="tm-stars-picker" role="radiogroup" aria-label="Star rating">
                 @for($i=1; $i<=5; $i++)
                     <span class="tm-star {{ $i <= $existingScore ? 'active' : '' }}" data-value="{{ $i }}" role="radio" tabindex="0" aria-checked="{{ $i == $existingScore ? 'true' : 'false' }}">★</span>
                 @endfor
             </div>
-            <small class="form-text">Click a star to set the rating. 1 = poor, 5 = excellent.</small>
+            <small class="form-text">Choose a score from 0 to 5, or click a star. Fractional scores are accepted.</small>
             <span class="text-danger">{{ $errors->first("score")}}</span>
         </div>
     </div>

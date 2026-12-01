@@ -213,17 +213,17 @@
                     <form class="booking-bar" action="{{ url('stays') }}" method="get">
                         <div class="bb-top-row">
                             <div class="bb-field">
-                                <label class="bb-label">CHECK IN</label>
-                                <input type="text" class="bb-input" id="bbCheckIn" name="check_in" placeholder="Add date" value="{{ $context->check_in }}" autocomplete="off" data-vr-datepicker="range" data-end-input="#bbCheckOut" readonly>
+                                <label class="bb-label">{{ Helper::label($cms ?? $data ?? null, 'label_001', 'CHECK IN') }}</label>
+                                <input type="text" class="bb-input" id="bbCheckIn" name="check_in" placeholder="{{ Helper::label($cms ?? $data ?? null, 'label_002', 'Add date') }}" value="{{ $context->check_in }}" autocomplete="off" data-vr-datepicker="range" data-end-input="#bbCheckOut" readonly>
                             </div>
                             <div class="bb-divider"></div>
                             <div class="bb-field">
-                                <label class="bb-label">CHECK OUT</label>
-                                <input type="text" class="bb-input" id="bbCheckOut" name="check_out" placeholder="Add date" value="{{ $context->check_out }}" autocomplete="off" readonly>
+                                <label class="bb-label">{{ Helper::label($cms ?? $data ?? null, 'label_003', 'CHECK OUT') }}</label>
+                                <input type="text" class="bb-input" id="bbCheckOut" name="check_out" placeholder="{{ Helper::label($cms ?? $data ?? null, 'label_004', 'Add date') }}" value="{{ $context->check_out }}" autocomplete="off" readonly>
                             </div>
                             <div class="bb-divider"></div>
                             <div class="bb-field">
-                                <label class="bb-label">GUESTS</label>
+                                <label class="bb-label">{{ Helper::label($cms ?? $data ?? null, 'label_005', 'GUESTS') }}</label>
                                 @include('front.partials.guest-selector', [
                                     'prefix' => 'staysSearchGuests',
                                     'adults' => $context->adults ?? 1,
@@ -233,7 +233,7 @@
                                     'maxPets' => 5,
                                 ])
                             </div>
-                            <button type="submit" class="btn-check-avail">Check Availability</button>
+                            <button type="submit" class="btn-check-avail">{{ Helper::label($cms ?? $data ?? null, 'label_006', 'Check Availability') }}</button>
                         </div>
                     </form>
                 </div>
@@ -243,9 +243,9 @@
 </div>
 <div class="container">
     <ul class=" m-0 pagination">
-        <li><a href="{{ url('/') }}"><i class="fa-solid fa-house"></i> Home</a></li>
+        <li><a href="{{ app(\App\Services\SiteContent::class)->systemLink($cms ?? $data ?? null, 'navigation_home_url', url('/')) }}"><i class="fa-solid fa-house"></i> {{ Helper::label($cms ?? $data ?? null, 'label_007', 'Home') }}</a></li>
         <li><span class="angle"><i class="fa-solid fa-chevron-right"></i></span></li>
-        <li><a href="#"><span>Stays</span></a></li>
+        <li><a href="#"><span>{{ Helper::label($cms ?? $data ?? null, 'label_008', 'Stays') }}</span></a></li>
     </ul>
 </div>
 
@@ -255,7 +255,7 @@
 
         <div class="retreats-heading text-center mb-5">
             <p class="retreats-eyebrow">{{ $data?->retreats_eyebrow ?: 'Our Retreats' }}</p>
-            <h2 class="retreats-title">{{ $properties->count() }} {{ \Illuminate\Support\Str::plural('Retreat', $properties->count()) }} Available{!! $dateRange ? ' <span style="font-weight:400;font-size:.7em;">· ' . e($dateRange) . '</span>' : '' !!}</h2>
+            <h2 class="retreats-title">{{ $properties->count() }} {{ \Illuminate\Support\Str::plural('Retreat', $properties->count()) }} {{ Helper::label($cms ?? $data ?? null, 'label_009', 'Available') }}{!! $dateRange ? ' <span style="font-weight:400;font-size:.7em;">· ' . e($dateRange) . '</span>' : '' !!}</h2>
         </div>
 
         @if(isset($categories) && $categories->count())
@@ -270,7 +270,7 @@
                     ]);
                 @endphp
                 <a class="explore-tab {{ empty($context->category) ? 'active' : '' }}" href="{{ url('stays') . ($categoryBase ? '?' . http_build_query($categoryBase) : '') }}">
-                    <i class="bi bi-house-heart"></i> All Stays
+                    <i class="bi bi-house-heart"></i> {{ Helper::label($cms ?? $data ?? null, 'label_010', 'All Stays') }}
                 </a>
                 @foreach($categories as $category)
                     @php $categoryQuery = http_build_query(array_merge($categoryBase, ['category' => $category->slug])); @endphp
@@ -304,18 +304,18 @@
                                 <div class="rp-bar"></div>
                                 <p class="rp-desc">{{ \Illuminate\Support\Str::limit(strip_tags($rp->description), 220) }}</p>
                                 <div class="rp-specs">
-                                    <span><i class="bi bi-people"></i> {{ $rp->sleeps }} Guests</span>
-                                    <span><i class="bi bi-door-open"></i> {{ $rp->bedroom }} Bedroom</span>
-                                    <span><i class="bi bi-droplet"></i> {{ $rp->bathroom }} Bath</span>
+                                    <span><i class="bi bi-people"></i> {{ $rp->sleeps }} {{ Helper::label($cms ?? $data ?? null, 'label_011', 'Guests') }}</span>
+                                    <span><i class="bi bi-door-open"></i> {{ $rp->bedroom }} {{ Helper::label($cms ?? $data ?? null, 'label_012', 'Bedroom') }}</span>
+                                    <span><i class="bi bi-droplet"></i> {{ $rp->bathroom }} {{ Helper::label($cms ?? $data ?? null, 'label_013', 'Bath') }}</span>
                                 </div>
                                 <div class="rp-cta-row">
-                                    <a href="{{ \App\Support\PropertyUrl::url($rp, $detailQuery) }}" class="btn-rp-inquire">View Details</a>
+                                    <a href="{{ \App\Support\PropertyUrl::url($rp, $detailQuery) }}" class="btn-rp-inquire">{{ Helper::label($cms ?? $data ?? null, 'label_014', 'View Details') }}</a>
                                 </div>
                             </div>
                         </div>
                     </div>
                 @empty
-                    <div class="col-12 text-center py-5"><p>No retreats available for those dates — please try different dates.</p></div>
+                    <div class="col-12 text-center py-5"><p>{{ Helper::label($cms ?? $data ?? null, 'label_015', 'No retreats available for those dates — please try different dates.') }}</p></div>
                 @endforelse
             </div>
         </div>

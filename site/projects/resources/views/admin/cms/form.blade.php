@@ -1,3 +1,8 @@
+@if(isset($data) && app(\App\Services\SiteContent::class)->supports($data))
+    @include('admin.cms.partials.live-content-form')
+@elseif(isset($data) && app(\App\Services\SiteContent::class)->isSystemPage($data))
+    @include('admin.cms.partials.system-content-form')
+@else
 @php
     $cmsSeoUrl = isset($data) ? (string) ($data->seo_url ?? '') : '';
     $cmsTemplate = isset($data) ? (string) ($data->templete ?? '') : '';
@@ -49,7 +54,7 @@
             <div class="col-md-12">
                 <div class="form-group">
                     {!! Form::label('inner_banner_image', 'Upload Page Banner') !!}
-                    {!! Form::file('inner_banner_image', ['class' => 'form-control']) !!}
+                    {!! Form::file('inner_banner_image', ['data-media-image'=>true, 'class' => 'form-control']) !!}
                     @php $currentBanner = $data->inner_banner_image ?? $data->bannerImage ?? null; @endphp
                     @if (!empty($currentBanner))
                         <img src="{{ str_starts_with($currentBanner, 'http') ? $currentBanner : asset($currentBanner) }}" width="320" class="mt-2 d-block" style="border-radius:6px;">
@@ -271,7 +276,7 @@
         <div class="col-md-6">
             <div class="form-group">
                 {!! Form::label('story_image', 'Story Image (main)') !!}
-                {!! Form::file('story_image', ['class' => 'form-control']) !!}
+                {!! Form::file('story_image', ['data-media-image'=>true, 'class' => 'form-control']) !!}
                 <small class="form-text text-muted">Primary photo in the story block. JPG / PNG / WebP, ~1200×900 works well.</small>
                 @isset($data)
                     @if ($data->story_image != '')
@@ -287,7 +292,7 @@
         <div class="col-md-6">
             <div class="form-group">
                 {!! Form::label('story_image_accent', 'Story Image (accent)') !!}
-                {!! Form::file('story_image_accent', ['class' => 'form-control']) !!}
+                {!! Form::file('story_image_accent', ['data-media-image'=>true, 'class' => 'form-control']) !!}
                 <small class="form-text text-muted">Second photo in the story block — typically shown beside or behind the main one. Same dimensions work well.</small>
                 @isset($data)
                     @php $accent = $data->story_image_accent ?: $data->location_image; @endphp
@@ -456,8 +461,8 @@
         <div class="col-md-8"><div class="form-group">{!! Form::label('story_title','Headline (HTML ok)') !!}{!! Form::text('story_title', null, ['class'=>'form-control','placeholder'=>'A Dream Decades<br>in the Making']) !!}</div></div>
         <div class="col-md-12"><div class="form-group">{!! Form::label('story_body','Story paragraph 1') !!}{!! Form::textarea('story_body', null, ['class'=>'form-control','rows'=>3]) !!}</div></div>
         <div class="col-md-12"><div class="form-group">{!! Form::label('story_body_2','Further paragraphs (HTML — wrap each in &lt;p class="story-body"&gt;)') !!}{!! Form::textarea('story_body_2', null, ['class'=>'form-control','rows'=>5]) !!}<small class="form-text text-muted">Leave blank to show the neutral base copy.</small></div></div>
-        <div class="col-md-6"><div class="form-group">{!! Form::label('story_image','Main image (path or URL)') !!}{!! Form::text('story_image', null, ['class'=>'form-control','placeholder'=>'https://…']) !!}</div></div>
-        <div class="col-md-6"><div class="form-group">{!! Form::label('story_image_accent','Accent image (path or URL)') !!}{!! Form::text('story_image_accent', null, ['class'=>'form-control','placeholder'=>'https://…']) !!}</div></div>
+        <div class="col-md-6"><div class="form-group">{!! Form::label('story_image','Main image (path or URL)') !!}{!! Form::text('story_image', null, ['class'=>'form-control','data-media-path'=>true,'placeholder'=>'https://…']) !!}</div></div>
+        <div class="col-md-6"><div class="form-group">{!! Form::label('story_image_accent','Accent image (path or URL)') !!}{!! Form::text('story_image_accent', null, ['class'=>'form-control','data-media-path'=>true,'placeholder'=>'https://…']) !!}</div></div>
 
         @endif
     @endisset
@@ -714,7 +719,7 @@
                     'jeHint'   => 'Image is a path relative to project root (e.g. front/images/property/experience.jpg). URL is the external partner link.',
                     'jeAddLabel' => '+ Add experience card',
                     'jeSchema' => [
-                        ['key'=>'image', 'label'=>'Image path / URL', 'type'=>'text', 'col'=>6, 'placeholder'=>'front/images/property/experience.jpg'],
+                        ['key'=>'image', 'label'=>'Image path / URL', 'type'=>'image', 'col'=>6, 'placeholder'=>'front/images/property/experience.jpg'],
                         ['key'=>'alt',   'label'=>'Alt text',          'type'=>'text', 'col'=>6, 'placeholder'=>'Zipline through canopy'],
                         ['key'=>'title', 'label'=>'Title',             'type'=>'text', 'col'=>6, 'placeholder'=>'Zipline adventure'],
                         ['key'=>'url',   'label'=>'External URL',      'type'=>'text', 'col'=>6, 'placeholder'=>'https://partner-site.com/book'],
@@ -955,3 +960,5 @@
         </div>
     </div>
 </div>
+
+@endif

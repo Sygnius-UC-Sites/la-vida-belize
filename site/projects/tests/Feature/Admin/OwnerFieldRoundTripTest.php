@@ -90,10 +90,11 @@ class OwnerFieldRoundTripTest extends TestCase
         $edit->assertSee('name="hero_eyebrow"', false);
         $edit->assertSee('name="hero_heading"', false);
         $edit->assertSee('name="hero_sub"', false);
-        $edit->assertSee('hero_carousel_images', false);
-        $edit->assertSee('Upload image', false);
-        $edit->assertSee('Badge image', false);
-        $edit->assertSee('ui_labels', false);
+        $edit->assertSee('Hero background photo', false);
+        $edit->assertSee('name="brad_content[content_002]"', false);
+        $edit->assertSee('data-media-path', false);
+        $edit->assertDontSee('name="hero_carousel_images"', false);
+        $edit->assertDontSee('name="ui_labels"', false);
 
         $payload = [
             'name'                 => 'Updated Clone Home CMS',
@@ -381,7 +382,7 @@ class OwnerFieldRoundTripTest extends TestCase
             'email'       => 'updated-guest@example.test',
             'mobile'      => '+1 555 0101',
             'profile'     => 'Airbnb',
-            'score'       => '9.8',
+            'score'       => '4.9',
             'rating'      => 5,
             'status'      => 'true',
             'is_home'     => 'true',
@@ -423,7 +424,7 @@ class OwnerFieldRoundTripTest extends TestCase
             'email'       => 'updated-guest@example.test',
             'mobile'      => '+1 555 0101',
             'profile'     => 'Airbnb',
-            'score'       => '9.8',
+            'score'       => '4.9',
             'rating'      => 5,
             'status'      => 'true',
             'is_home'     => 'true',

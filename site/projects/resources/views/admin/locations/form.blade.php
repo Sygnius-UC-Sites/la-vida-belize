@@ -20,7 +20,7 @@
     <div class="col-md-4 ">
         <div class="form-group">
             {!! Form::label("image") !!}
-            {!! Form::file("image",["class"=>"form-control"]) !!}
+            {!! Form::file("image",['data-media-image'=>true, "class"=>"form-control"]) !!}
             <span class="text-danger">{{ $errors->first("image")}}</span>
             @isset($data)
             @if($data->image!="")
@@ -36,7 +36,7 @@
     <div class="col-md-4 ">
         <div class="form-group">
             {!! Form::label("attraction_image") !!}
-            {!! Form::file("attraction_image",["class"=>"form-control"]) !!}
+            {!! Form::file("attraction_image",['data-media-image'=>true, "class"=>"form-control"]) !!}
             <span class="text-danger">{{ $errors->first("attraction_image")}}</span>
             @isset($data)
             @if($data->attraction_image!="")
@@ -54,7 +54,7 @@
     <div class="col-md-4 ">
         <div class="form-group">
             {!! Form::label("bannerImage") !!}
-            {!! Form::file("bannerImage",["class"=>"form-control"]) !!}
+            {!! Form::file("bannerImage",['data-media-image'=>true, "class"=>"form-control"]) !!}
             <span class="text-danger">{{ $errors->first("bannerImage")}}</span>
             @isset($data)
             @if($data->bannerImage!="")

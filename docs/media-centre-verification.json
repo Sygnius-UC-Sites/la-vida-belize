@@ -1,0 +1,65 @@
+{
+  "verified_on": "2026-12-01",
+  "environment": "local only",
+  "review_links": {
+    "website": "http://127.0.0.1:8000/",
+    "media_centre": "http://127.0.0.1:8000/admin/media-center",
+    "branding": "http://127.0.0.1:8000/admin/setting?tab=branding"
+  },
+  "implemented": [
+    "Automatic website-area categories and image placement labels",
+    "One separate Unused and Legacy section",
+    "Edit this location links reveal the owning field in the existing editor",
+    "Logos and browser icons excluded from Media Centre and normal image pickers",
+    "Branding-only logo controls, native upload validation, optional footer logo and header inheritance",
+    "Replaced branding images retain their branding classification",
+    "Unavailable image previews cannot be selected",
+    "Hidden empty optional image elements no longer appear as broken images"
+  ],
+  "regression_suite": {
+    "tests": 518,
+    "assertions": 4623,
+    "errors": 0,
+    "failures": 0,
+    "result": "passed"
+  },
+  "catalogue_audit": {
+    "public_images": 300,
+    "website_images": 293,
+    "branding_images": 7,
+    "current_website_images": 112,
+    "unused_and_legacy_images": 181,
+    "missing_files": 0,
+    "invalid_image_files": 0,
+    "validation": "Raster decoding; SVG XML parsing; ICO image metadata"
+  },
+  "browser_checks_passed": [
+    "Homepage and 14 linked public pages: no visible broken images",
+    "Desktop and 390px Media Centre layouts",
+    "All 15 Home category previews finish loading",
+    "Home cover editor link opens and highlights the correct CMS field",
+    "Property gallery editor link keeps Photos active and highlighted after initialization",
+    "New picker upload appears for reuse and saves as the selected property cover",
+    "Saved cover survives admin refresh and appears in the public property mosaic",
+    "Uploaded image can be searched and selected from another image field",
+    "Native Branding upload persists after refresh and appears in admin header, website header and inherited footer",
+    "Uploaded logo returns no results when searched in Media Centre"
+  ],
+  "other_checks": [
+    "JavaScript syntax checks passed",
+    "Changed PHP implementation syntax checks passed",
+    "Blade template compilation passed",
+    "git diff --check passed"
+  ],
+  "reviews": {
+    "specification": "approved",
+    "code_quality": "approved"
+  },
+  "cleanup": {
+    "property_images_restored": true,
+    "gallery_unchanged": true,
+    "branding_restored": true,
+    "temporary_uploads_remaining": 0
+  },
+  "release_boundary": "No commit, push or staging deployment. Await the user's local review and explicit instruction to push."
+}

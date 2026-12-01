@@ -1,0 +1,162 @@
+{
+  "navigation_open_label": {
+    "label": "Open-menu accessible label",
+    "default": "Open menu",
+    "type": "text"
+  },
+  "navigation_close_label": {
+    "label": "Close-menu accessible label",
+    "default": "Close menu",
+    "type": "text"
+  },
+  "gallery_close_label": {
+    "label": "Close-gallery accessible label",
+    "default": "Close gallery",
+    "type": "text"
+  },
+  "gallery_previous_label": {
+    "label": "Previous-photo accessible label",
+    "default": "Previous photograph",
+    "type": "text"
+  },
+  "gallery_next_label": {
+    "label": "Next-photo accessible label",
+    "default": "Next photograph",
+    "type": "text"
+  },
+  "gallery_image_alt": {
+    "label": "Gallery photo description ({name}, {number})",
+    "default": "{name} photo {number}",
+    "type": "text"
+  },
+  "booking_date_dialog_label": {
+    "label": "Calendar accessible label",
+    "default": "Choose check-in and check-out dates",
+    "type": "text"
+  },
+  "booking_previous_month_label": {
+    "label": "Previous-month accessible label",
+    "default": "Previous month",
+    "type": "text"
+  },
+  "booking_next_month_label": {
+    "label": "Next-month accessible label",
+    "default": "Next month",
+    "type": "text"
+  },
+  "booking_guest_dialog_label": {
+    "label": "Guest-picker accessible label",
+    "default": "Choose number of guests",
+    "type": "text"
+  },
+  "booking_remove_adult_label": {
+    "label": "Remove-adult accessible label",
+    "default": "Remove adult",
+    "type": "text"
+  },
+  "booking_add_adult_label": {
+    "label": "Add-adult accessible label",
+    "default": "Add adult",
+    "type": "text"
+  },
+  "booking_remove_child_label": {
+    "label": "Remove-child accessible label",
+    "default": "Remove child",
+    "type": "text"
+  },
+  "booking_add_child_label": {
+    "label": "Add-child accessible label",
+    "default": "Add child",
+    "type": "text"
+  },
+  "back_top_label": {
+    "label": "Back-to-top accessible label",
+    "default": "Back to top",
+    "type": "text"
+  },
+  "booking_capacity_message": {
+    "label": "Capacity message ({capacity})",
+    "default": "This accommodation is listed for up to {capacity} guests. Please adjust guest numbers or choose another stay.",
+    "type": "text"
+  },
+  "group_email_greeting": {
+    "label": "Group inquiry greeting ({brand})",
+    "default": "Hello {brand},",
+    "type": "text"
+  },
+  "group_email_intro": {
+    "label": "Group inquiry opening",
+    "default": "I would like to enquire about booking the full property.",
+    "type": "text"
+  },
+  "group_email_subject": {
+    "label": "Group inquiry subject ({brand})",
+    "default": "{brand} group stay inquiry",
+    "type": "text"
+  },
+  "email_checkin_label": {
+    "label": "Inquiry check-in label",
+    "default": "Check-in",
+    "type": "text"
+  },
+  "email_checkout_label": {
+    "label": "Inquiry check-out label",
+    "default": "Check-out",
+    "type": "text"
+  },
+  "email_guests_label": {
+    "label": "Inquiry guest label",
+    "default": "Guests",
+    "type": "text"
+  },
+  "email_adults_unit": {
+    "label": "Inquiry adult unit",
+    "default": "adult(s)",
+    "type": "text"
+  },
+  "email_children_unit": {
+    "label": "Inquiry child unit",
+    "default": "child(ren)",
+    "type": "text"
+  },
+  "review_score_label": {
+    "label": "Review score description ({score})",
+    "default": "{score} out of 5",
+    "type": "text"
+  },
+  "property_card_photo_label": {
+    "label": "Property card photo description ({name})",
+    "default": "View {name} photos",
+    "type": "text"
+  },
+  "booking_pets_label": {
+    "label": "Pet picker label",
+    "default": "Pets",
+    "type": "text"
+  },
+  "booking_pets_note": {
+    "label": "Pet picker note",
+    "default": "Dogs or cats",
+    "type": "text"
+  },
+  "booking_pet_singular": {
+    "label": "One pet summary unit",
+    "default": "pet",
+    "type": "text"
+  },
+  "booking_pet_plural": {
+    "label": "Multiple pets summary unit",
+    "default": "pets",
+    "type": "text"
+  },
+  "booking_remove_pet_label": {
+    "label": "Remove-pet accessible label",
+    "default": "Decrease pets",
+    "type": "text"
+  },
+  "booking_add_pet_label": {
+    "label": "Add-pet accessible label",
+    "default": "Increase pets",
+    "type": "text"
+  }
+}

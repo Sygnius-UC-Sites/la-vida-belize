@@ -211,6 +211,7 @@
         'method' => 'put',
         'id'     => 'property-edit-form',
     ]) !!}
+        <input type="hidden" name="_property_editor" value="1">
 
         @include("admin.".$route.".form")
 

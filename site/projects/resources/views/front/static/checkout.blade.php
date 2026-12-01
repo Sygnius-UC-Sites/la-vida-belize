@@ -28,12 +28,12 @@
 
     // Source dropdown options — guests pick one; saved on booking_requests.source.
     $sourceOptions = [
-        ''                => '— Select —',
-        'google'          => 'Google',
-        'social'          => 'Social Media',
-        'friend'          => 'Friend referral',
-        'returning_guest' => 'Returning guest',
-        'other'           => 'Other',
+        ''                => Helper::label($cms ?? $data ?? null, 'source_select', '— Select —'),
+        'google'          => Helper::label($cms ?? $data ?? null, 'source_google', 'Google'),
+        'social'          => Helper::label($cms ?? $data ?? null, 'source_social', 'Social Media'),
+        'friend'          => Helper::label($cms ?? $data ?? null, 'source_friend', 'Friend referral'),
+        'returning_guest' => Helper::label($cms ?? $data ?? null, 'source_returning_guest', 'Returning guest'),
+        'other'           => Helper::label($cms ?? $data ?? null, 'source_other', 'Other'),
     ];
 
     // Property hero image for the right-column preview.
@@ -63,16 +63,16 @@
 <section class="checkout-topbar">
     <div class="container">
         <a href="{{ $propertyUrl }}"
-           class="checkout-topbar__back" aria-label="Back to property">
+           class="checkout-topbar__back" aria-label="{{ Helper::label($cms ?? $data ?? null, 'label_001', 'Back to property') }}">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <line x1="19" y1="12" x2="5" y2="12"/>
                 <polyline points="12 19 5 12 12 5"/>
             </svg>
-            <span>Back to {{ $propertyName }}</span>
+            <span>{{ Helper::label($cms ?? $data ?? null, 'label_002', 'Back to') }} {{ $propertyName }}</span>
         </a>
         <div class="checkout-topbar__title">
             <h1>{{ $cms->name ?? 'Confirm and pay' }}</h1>
-            <p class="checkout-topbar__sub">Review your trip and complete your booking.</p>
+            <p class="checkout-topbar__sub">{{ Helper::label($cms ?? $data ?? null, 'label_003', 'Review your trip and complete your booking.') }}</p>
         </div>
     </div>
 </section>
@@ -80,7 +80,7 @@
 @if(!$quote->valid)
     <div class="container" style="margin: 24px auto; max-width: 720px;">
         <div class="checkout-error-card">
-            <strong>We can't price this stay:</strong>
+            <strong>{{ Helper::label($cms ?? $data ?? null, 'label_004', 'We can\'t price this stay:') }}</strong>
             <ul>
                 @foreach($quote->errors as $err)
                     <li>{{ $err }}</li>
@@ -88,7 +88,7 @@
             </ul>
             <p>
                 <a href="{{ $propertyUrl }}">
-                    &larr; Back to {{ $propertyName }}
+                    &larr; {{ Helper::label($cms ?? $data ?? null, 'label_005', 'Back to') }} {{ $propertyName }}
                 </a>
             </p>
         </div>
@@ -135,19 +135,19 @@
             {{-- ============== LEFT COLUMN ============== --}}
             <div class="checkout-sections">
 
-                <h2 class="section-title">Trip information</h2>
+                <h2 class="section-title">{{ Helper::label($cms ?? $data ?? null, 'label_006', 'Trip information') }}</h2>
                 <div class="checkout-card">
                     <div class="form-row">
                         <div class="form-group">
-                            <label>Dates</label>
+                            <label>{{ Helper::label($cms ?? $data ?? null, 'label_007', 'Dates') }}</label>
                             <input type="text" id="trip-info-dates" readonly>
                         </div>
                         <div class="form-group">
-                            <label>Guests</label>
+                            <label>{{ Helper::label($cms ?? $data ?? null, 'label_008', 'Guests') }}</label>
                             <input type="text" id="trip-info-guests" readonly>
                         </div>
                     </div>
-                    <p class="form-note">Edit dates or guests in the summary on the right.</p>
+                    <p class="form-note">{{ Helper::label($cms ?? $data ?? null, 'label_009', 'Edit dates or guests in the summary on the right.') }}</p>
                 </div>
 
                 @if($instant && ($cardGateway || $paypalEnabled))
@@ -159,7 +159,7 @@
                         //   - When only one is enabled, that single option is preselected.
                         $defaultMethod = $cardGateway ?: 'paypal';
                     @endphp
-                    <h2 class="section-title">{{ ($cardGateway && $paypalEnabled) ? 'Choose how to pay' : 'Payment' }}</h2>
+                    <h2 class="section-title">{{ ($cardGateway && $paypalEnabled) ? Helper::label($cms ?? $data ?? null, 'payment_choice_heading', 'Choose how to pay') : Helper::label($cms ?? $data ?? null, 'payment_heading', 'Payment') }}</h2>
                     <div class="payment-methods" id="payment-methods">
 
                         @if($cardGateway)
@@ -168,7 +168,7 @@
                                        {{ $defaultMethod === $cardGateway ? 'checked' : '' }}>
                                 <div class="payment-method__head">
                                     <span class="payment-method__radio" aria-hidden="true"></span>
-                                    <span class="payment-method__title">Credit or debit card</span>
+                                    <span class="payment-method__title">{{ Helper::label($cms ?? $data ?? null, 'label_010', 'Credit or debit card') }}</span>
                                     <div class="payment-method__icons">
                                         <img src="https://img.icons8.com/color/48/000000/visa.webp"       alt="Visa"       loading="lazy">
                                         <img src="https://img.icons8.com/color/48/000000/mastercard.webp" alt="Mastercard" loading="lazy">
@@ -179,12 +179,12 @@
                                 <div class="payment-method__body">
                                     @if($cardGateway === 'stripe')
                                         <div id="stripe-card-area">
-                                            <label>Card details *</label>
+                                            <label>{{ Helper::label($cms ?? $data ?? null, 'label_011', 'Card details *') }}</label>
                                             <div id="stripe-card-element"></div>
                                             <div id="stripe-card-errors" role="alert"></div>
                                         </div>
                                     @else
-                                        <p class="form-note">You'll be taken to our secure card form when you confirm.</p>
+                                        <p class="form-note">{{ Helper::label($cms ?? $data ?? null, 'label_012', 'You\'ll be taken to our secure card form when you confirm.') }}</p>
                                     @endif
                                 </div>
                             </label>
@@ -196,22 +196,22 @@
                                        {{ $defaultMethod === 'paypal' ? 'checked' : '' }}>
                                 <div class="payment-method__head">
                                     <span class="payment-method__radio" aria-hidden="true"></span>
-                                    <span class="payment-method__title">PayPal</span>
+                                    <span class="payment-method__title">{{ Helper::label($cms ?? $data ?? null, 'label_013', 'PayPal') }}</span>
                                     <div class="payment-method__icons">
                                         <img src="https://img.icons8.com/color/48/000000/paypal.webp" alt="PayPal" loading="lazy">
                                     </div>
                                 </div>
                                 <div class="payment-method__body">
-                                    <p class="form-note">You'll be redirected to PayPal to complete your payment securely. After approval you'll come back here.</p>
+                                    <p class="form-note">{{ Helper::label($cms ?? $data ?? null, 'label_014', 'You\'ll be redirected to PayPal to complete your payment securely. After approval you\'ll come back here.') }}</p>
                                 </div>
                             </label>
                         @endif
 
                     </div>
                 @elseif($instant && $gatewayCount === 0)
-                    <h2 class="section-title">Payment</h2>
+                    <h2 class="section-title">{{ Helper::label($cms ?? $data ?? null, 'label_015', 'Payment') }}</h2>
                     <div class="checkout-card payment-card-empty">
-                        No payment gateway is currently enabled for this property. Please contact the host directly.
+                        {{ Helper::label($cms ?? $data ?? null, 'label_016', 'No payment gateway is currently enabled for this property. Please contact the host directly.') }}
                     </div>
                 @elseif(!$instant)
                     {{-- Property is request-only (instant_booking_enabled = 0).
@@ -219,46 +219,46 @@
                          BookingRequest the host approves manually. The Confirm
                          button below already changes its label to
                          "Send Booking Request" via the @if at the button. --}}
-                    <h2 class="section-title">How booking works here</h2>
+                    <h2 class="section-title">{{ Helper::label($cms ?? $data ?? null, 'label_017', 'How booking works here') }}</h2>
                     <div class="checkout-card request-only-card">
-                        <p><strong>This property doesn't accept instant payments.</strong></p>
-                        <p>When you submit, the host receives your request and will reply within 24 hours. If they approve, they'll send you a secure payment link to complete the booking — no charge happens now.</p>
+                        <p><strong>{{ Helper::label($cms ?? $data ?? null, 'label_018', 'This property doesn\'t accept instant payments.') }}</strong></p>
+                        <p>{{ Helper::label($cms ?? $data ?? null, 'label_019', 'When you submit, the host receives your request and will reply within 24 hours. If they approve, they\'ll send you a secure payment link to complete the booking — no charge happens now.') }}</p>
                     </div>
                 @endif
 
-                <h2 class="section-title">Contact information</h2>
+                <h2 class="section-title">{{ Helper::label($cms ?? $data ?? null, 'label_020', 'Contact information') }}</h2>
                 <div class="checkout-card">
                     <div class="form-row">
                         <div class="form-group">
-                            <label for="firstName">First name *</label>
-                            <input type="text" id="firstName" name="first_name" placeholder="First name" required>
+                            <label for="firstName">{{ Helper::label($cms ?? $data ?? null, 'label_021', 'First name *') }}</label>
+                            <input type="text" id="firstName" name="first_name" placeholder="{{ Helper::label($cms ?? $data ?? null, 'label_022', 'First name') }}" required>
                         </div>
                         <div class="form-group">
-                            <label for="lastName">Last name *</label>
-                            <input type="text" id="lastName" name="last_name" placeholder="Last name" required>
+                            <label for="lastName">{{ Helper::label($cms ?? $data ?? null, 'label_023', 'Last name *') }}</label>
+                            <input type="text" id="lastName" name="last_name" placeholder="{{ Helper::label($cms ?? $data ?? null, 'label_024', 'Last name') }}" required>
                         </div>
                     </div>
                     <div class="form-group">
-                        <label for="phone">Phone number *</label>
+                        <label for="phone">{{ Helper::label($cms ?? $data ?? null, 'label_025', 'Phone number *') }}</label>
                         <div class="phone-input">
                             <select id="countryCode">
-                                <option value="+1">US (+1)</option>
-                                <option value="+506">CR (+506)</option>
-                                <option value="+44">UK (+44)</option>
-                                <option value="+91">IN (+91)</option>
-                                <option value="+61">AU (+61)</option>
-                                <option value="+33">FR (+33)</option>
-                                <option value="+49">DE (+49)</option>
+                                <option value="+1">{{ Helper::label($cms ?? $data ?? null, 'label_026', 'US (+1)') }}</option>
+                                <option value="+506">{{ Helper::label($cms ?? $data ?? null, 'label_027', 'CR (+506)') }}</option>
+                                <option value="+44">{{ Helper::label($cms ?? $data ?? null, 'label_028', 'UK (+44)') }}</option>
+                                <option value="+91">{{ Helper::label($cms ?? $data ?? null, 'label_029', 'IN (+91)') }}</option>
+                                <option value="+61">{{ Helper::label($cms ?? $data ?? null, 'label_030', 'AU (+61)') }}</option>
+                                <option value="+33">{{ Helper::label($cms ?? $data ?? null, 'label_031', 'FR (+33)') }}</option>
+                                <option value="+49">{{ Helper::label($cms ?? $data ?? null, 'label_032', 'DE (+49)') }}</option>
                             </select>
                             <input type="tel" id="phone" placeholder="123 456 7890" required>
                         </div>
                     </div>
                     <div class="form-group">
-                        <label for="email">Email address *</label>
-                        <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                        <label for="email">{{ Helper::label($cms ?? $data ?? null, 'label_033', 'Email address *') }}</label>
+                        <input type="email" id="email" name="email" placeholder="{{ Helper::label($cms ?? $data ?? null, 'label_034', 'you@example.com') }}" required>
                     </div>
                     <div class="form-group">
-                        <label for="source">How did you hear about us?</label>
+                        <label for="source">{{ Helper::label($cms ?? $data ?? null, 'label_035', 'How did you hear about us?') }}</label>
                         <select id="source" name="source">
                             @foreach($sourceOptions as $val => $label)
                                 <option value="{{ $val }}">{{ $label }}</option>
@@ -266,10 +266,10 @@
                         </select>
                     </div>
                     <div class="form-group">
-                        <label for="message">Message (optional)</label>
-                        <textarea id="message" name="message" rows="3" placeholder="Anything we should know about your stay?"></textarea>
+                        <label for="message">{{ Helper::label($cms ?? $data ?? null, 'label_036', 'Message (optional)') }}</label>
+                        <textarea id="message" name="message" rows="3" placeholder="{{ Helper::label($cms ?? $data ?? null, 'label_037', 'Anything we should know about your stay?') }}"></textarea>
                     </div>
-                    <p class="form-note">The booking confirmation will be sent to this email.</p>
+                    <p class="form-note">{{ Helper::label($cms ?? $data ?? null, 'label_038', 'The booking confirmation will be sent to this email.') }}</p>
                 </div>
 
                 <div class="complete-booking">
@@ -295,21 +295,21 @@
                         <div class="terms-checkbox">
                             <input type="checkbox" id="terms" name="rental_agreement_accepted" required>
                             <label for="terms">
-                                By completing this booking you agree to sign the
-                                <strong>Rental Agreement</strong>, the Privacy Policy and the House Rules.
+                                {{ Helper::label($cms ?? $data ?? null, 'label_039', 'By completing this booking you agree to sign the') }}
+                                <strong>{{ Helper::label($cms ?? $data ?? null, 'label_040', 'Rental Agreement') }}</strong>{{ Helper::label($cms ?? $data ?? null, 'label_041', ', the Privacy Policy and the House Rules.') }}
                                 @if($signMode === 'post_confirmation')
-                                    <small class="text-muted d-block mt-1">After payment we'll email you a secure link to sign the agreement before your check-in.</small>
+                                    <small class="text-muted d-block mt-1">{{ Helper::label($cms ?? $data ?? null, 'label_042', 'After payment we\'ll email you a secure link to sign the agreement before your check-in.') }}</small>
                                 @else
-                                    <small class="text-muted d-block mt-1">You'll be asked to sign the rental agreement before your check-in.</small>
+                                    <small class="text-muted d-block mt-1">{{ Helper::label($cms ?? $data ?? null, 'label_043', 'You\'ll be asked to sign the rental agreement before your check-in.') }}</small>
                                 @endif
                             </label>
                         </div>
                     @else
                         <div class="terms-checkbox">
                             <input type="checkbox" id="terms" required>
-                            <label for="terms">By completing this booking you agree to the
-                                <a href="{{ $termsUrl }}" target="_blank" rel="noopener">Terms and Conditions</a>,
-                                <a href="{{ $privacyUrl }}" target="_blank" rel="noopener">Privacy Policy</a> and <a href="{{ $policiesUrl }}" target="_blank" rel="noopener">House Rules</a>.</label>
+                            <label for="terms">{{ Helper::label($cms ?? $data ?? null, 'label_044', 'By completing this booking you agree to the') }}
+                                <a href="{{ app(\App\Services\SiteContent::class)->systemLink($cms, 'terms_url', $termsUrl) }}" target="_blank" rel="noopener">{{ Helper::label($cms ?? $data ?? null, 'label_045', 'Terms and Conditions') }}</a>,
+                                <a href="{{ app(\App\Services\SiteContent::class)->systemLink($cms, 'privacy_url', $privacyUrl) }}" target="_blank" rel="noopener">{{ Helper::label($cms ?? $data ?? null, 'label_046', 'Privacy Policy') }}</a> {{ Helper::label($cms ?? $data ?? null, 'label_047', 'and') }} <a href="{{ app(\App\Services\SiteContent::class)->systemLink($cms, 'policies_url', $policiesUrl) }}" target="_blank" rel="noopener">{{ Helper::label($cms ?? $data ?? null, 'label_048', 'House Rules') }}</a>.</label>
                         </div>
                     @endif
 
@@ -324,10 +324,10 @@
                             data-request-url="{{ url('booking/request') }}"
                             data-total="{{ number_format((float)$quote->total, 2, '.', '') }}">
                         @if($instant && $gatewayCount > 0)
-                            <span class="btn-confirm__label">Confirm and Pay</span>
+                            <span class="btn-confirm__label">{{ Helper::label($cms ?? $data ?? null, 'label_049', 'Confirm and Pay') }}</span>
                             <span class="btn-confirm__amount" id="confirm-amount">${{ number_format((float)$quote->total, 2) }}</span>
                         @else
-                            <span class="btn-confirm__label">Send Booking Request</span>
+                            <span class="btn-confirm__label">{{ Helper::label($cms ?? $data ?? null, 'label_050', 'Send Booking Request') }}</span>
                         @endif
                     </button>
                 </div>
@@ -352,15 +352,15 @@
                     </div>
 
                     <div class="policy-note">
-                        <p>{{ $cancelText ?: 'Standard cancellation policy applies.' }}</p>
+                        <p>{{ $cancelText ?: Helper::label($cms ?? $data ?? null, 'cancellation_default', 'Standard cancellation policy applies.') }}</p>
                     </div>
 
                     {{-- Editable dates ----------------------------------------- --}}
                     <div class="summary-section">
                         <div class="date-inputs summary-dates">
-                            <div class="date-box">CHECK-IN<br>
+                            <div class="date-box">{{ Helper::label($cms ?? $data ?? null, 'label_051', 'CHECK-IN') }}<br>
                                 <input type="text" id="summary-check-in" readonly
-                                       placeholder="Add date"
+                                       placeholder="{{ Helper::label($cms ?? $data ?? null, 'label_052', 'Add date') }}"
                                        data-vr-datepicker="range-blocked"
                                        data-end-input="#summary-check-out"
                                        data-blocked='@json($widgetBlocked["blocked"] ?? [])'
@@ -370,9 +370,9 @@
                                        data-max-nights="{{ $maxStayValue ?? '' }}"
                                        value="{{ $context->check_in }}">
                             </div>
-                            <div class="date-box">CHECKOUT<br>
+                            <div class="date-box">{{ Helper::label($cms ?? $data ?? null, 'label_053', 'CHECKOUT') }}<br>
                                 <input type="text" id="summary-check-out" readonly
-                                       placeholder="Add date"
+                                       placeholder="{{ Helper::label($cms ?? $data ?? null, 'label_054', 'Add date') }}"
                                        value="{{ $context->check_out }}">
                             </div>
                         </div>
@@ -394,43 +394,43 @@
                             <button type="button" class="guests-trigger" id="summary-guests-trigger"
                                     aria-haspopup="true" aria-expanded="false"
                                     aria-controls="summary-guests-popover">
-                                <span class="guests-trigger-label">GUESTS</span>
-                                <span class="guests-trigger-value" id="summary-guests-trigger-value">{{ max(1,(int)$context->adults) }} guest{{ max(1,(int)$context->adults) === 1 ? '' : 's' }}</span>
+                                <span class="guests-trigger-label">{{ Helper::label($cms ?? $data ?? null, 'label_055', 'GUESTS') }}</span>
+                                <span class="guests-trigger-value" id="summary-guests-trigger-value">{{ max(1,(int)$context->adults) }} {{ max(1,(int)$context->adults) === 1 ? Helper::label($cms, 'label_056', 'guest') : Helper::label($cms, 'summary_guest_plural', 'guests') }}</span>
                             </button>
                             <div class="guests-popover" id="summary-guests-popover" role="dialog" hidden>
                                 <div class="guests-row" data-target="adults">
                                     <div class="guests-row__label">
-                                        <strong>Adults</strong><small>Ages 13+</small>
+                                        <strong>{{ Helper::label($cms ?? $data ?? null, 'label_057', 'Adults') }}</strong><small>{{ Helper::label($cms ?? $data ?? null, 'label_058', 'Ages 13+') }}</small>
                                     </div>
                                     <div class="stepper">
-                                        <button type="button" class="stepper-btn" data-action="dec" aria-label="Decrease adults">–</button>
+                                        <button type="button" class="stepper-btn" data-action="dec" aria-label="{{ Helper::label($cms ?? $data ?? null, 'label_059', 'Decrease adults') }}">–</button>
                                         <span class="stepper-value" id="summary-adults-value">{{ max(1,(int)$context->adults) }}</span>
-                                        <button type="button" class="stepper-btn" data-action="inc" aria-label="Increase adults">+</button>
+                                        <button type="button" class="stepper-btn" data-action="inc" aria-label="{{ Helper::label($cms ?? $data ?? null, 'label_060', 'Increase adults') }}">+</button>
                                     </div>
                                 </div>
                                 <div class="guests-row" data-target="children">
                                     <div class="guests-row__label">
-                                        <strong>Children</strong><small>Ages 2–12</small>
+                                        <strong>{{ Helper::label($cms ?? $data ?? null, 'label_061', 'Children') }}</strong><small>{{ Helper::label($cms ?? $data ?? null, 'label_062', 'Ages 2–12') }}</small>
                                     </div>
                                     <div class="stepper">
-                                        <button type="button" class="stepper-btn" data-action="dec" aria-label="Decrease children">–</button>
+                                        <button type="button" class="stepper-btn" data-action="dec" aria-label="{{ Helper::label($cms ?? $data ?? null, 'label_063', 'Decrease children') }}">–</button>
                                         <span class="stepper-value" id="summary-children-value">{{ (int)($context->children ?? 0) }}</span>
-                                        <button type="button" class="stepper-btn" data-action="inc" aria-label="Increase children">+</button>
+                                        <button type="button" class="stepper-btn" data-action="inc" aria-label="{{ Helper::label($cms ?? $data ?? null, 'label_064', 'Increase children') }}">+</button>
                                     </div>
                                 </div>
                                 @if($petsAllowed)
                                 <div class="guests-row" data-target="pets">
                                     <div class="guests-row__label">
-                                        <strong>Pets</strong><small>Up to {{ $maxPets }}</small>
+                                        <strong>{{ Helper::label($cms ?? $data ?? null, 'label_065', 'Pets') }}</strong><small>{{ Helper::label($cms ?? $data ?? null, 'label_066', 'Up to') }} {{ $maxPets }}</small>
                                     </div>
                                     <div class="stepper">
-                                        <button type="button" class="stepper-btn" data-action="dec" aria-label="Decrease pets">–</button>
+                                        <button type="button" class="stepper-btn" data-action="dec" aria-label="{{ Helper::label($cms ?? $data ?? null, 'label_067', 'Decrease pets') }}">–</button>
                                         <span class="stepper-value" id="summary-pets-value">{{ (int)$context->pets }}</span>
-                                        <button type="button" class="stepper-btn" data-action="inc" aria-label="Increase pets">+</button>
+                                        <button type="button" class="stepper-btn" data-action="inc" aria-label="{{ Helper::label($cms ?? $data ?? null, 'label_068', 'Increase pets') }}">+</button>
                                     </div>
                                 </div>
                                 @endif
-                                <button type="button" class="guests-popover-close" id="summary-guests-popover-close">Close</button>
+                                <button type="button" class="guests-popover-close" id="summary-guests-popover-close">{{ Helper::label($cms ?? $data ?? null, 'label_069', 'Close') }}</button>
                             </div>
                             {{-- Editor-side hidden inputs (driven by steppers, mirrored into form-* hiddens by JS). --}}
                             <input type="hidden" id="summary-adults"   value="{{ max(1,(int)$context->adults) }}">
@@ -444,13 +444,13 @@
                     {{-- Optional addons ---------------------------------------- --}}
                     @if($optionalFees->count() > 0)
                         <div class="summary-section">
-                            <h4 class="summary-section__title">Add-ons</h4>
+                            <h4 class="summary-section__title">{{ Helper::label($cms ?? $data ?? null, 'label_070', 'Add-ons') }}</h4>
                             @foreach($optionalFees as $fee)
                                 <label class="summary-addon">
                                     <input type="checkbox" class="summary-addon-checkbox" data-fee-id="{{ $fee->id }}"
                                            {{ in_array($fee->id, $addons['fees'] ?? []) ? 'checked' : '' }}>
                                     <span class="summary-addon__label">{{ $fee->name }}</span>
-                                    <span class="summary-addon__rate">${{ number_format($fee->rate, 2) }}{{ $fee->billing_type === 'per_day' ? ' / night' : '' }}</span>
+                                    <span class="summary-addon__rate">${{ number_format($fee->rate, 2) }}{{ $fee->billing_type === 'per_day' ? Helper::label($cms ?? $data ?? null, 'rate_night_suffix', ' / night') : '' }}</span>
                                 </label>
                             @endforeach
                         </div>
@@ -460,15 +460,15 @@
                     @if(\App\Helper\FeatureFlags::enabled('coupons'))
                     <div class="summary-section">
                         <details class="summary-coupon" id="summary-coupon-block">
-                            <summary>Have a coupon code?</summary>
+                            <summary>{{ Helper::label($cms ?? $data ?? null, 'label_071', 'Have a coupon code?') }}</summary>
                             <div class="summary-coupon__row" id="summary-coupon-input-row">
-                                <input type="text" id="summary-coupon-code" placeholder="ENTER CODE" autocomplete="off" maxlength="40">
-                                <button type="button" id="summary-coupon-apply">Apply</button>
+                                <input type="text" id="summary-coupon-code" placeholder="{{ Helper::label($cms ?? $data ?? null, 'label_072', 'ENTER CODE') }}" autocomplete="off" maxlength="40">
+                                <button type="button" id="summary-coupon-apply">{{ Helper::label($cms ?? $data ?? null, 'label_073', 'Apply') }}</button>
                             </div>
                             <div id="summary-coupon-msg" class="summary-coupon__msg" hidden></div>
                             <div id="summary-coupon-applied" class="summary-coupon__applied" hidden>
-                                <span><strong id="summary-coupon-applied-code">—</strong> applied</span>
-                                <button type="button" id="summary-coupon-remove">Remove</button>
+                                <span><strong id="summary-coupon-applied-code">—</strong> {{ Helper::label($cms ?? $data ?? null, 'label_074', 'applied') }}</span>
+                                <button type="button" id="summary-coupon-remove">{{ Helper::label($cms ?? $data ?? null, 'label_075', 'Remove') }}</button>
                             </div>
                         </details>
                     </div>
@@ -490,32 +490,32 @@
                         @endif
                         @if($quote->coupon_discount && ($quote->coupon_discount['amount'] ?? 0) > 0)
                             <div class="price-row price-row--discount">
-                                <span>Coupon ({{ $quote->coupon_discount['code'] }})</span>
+                                <span>{{ Helper::label($cms ?? $data ?? null, 'label_076', 'Coupon (') }}{{ $quote->coupon_discount['code'] }})</span>
                                 <span>−${{ number_format((float)$quote->coupon_discount['amount'], 2) }}</span>
                             </div>
                         @endif
                         @if($quote->tax > 0)
                             <div class="price-row">
-                                <span>Tax</span>
+                                <span>{{ Helper::label($cms ?? $data ?? null, 'label_077', 'Tax') }}</span>
                                 <span>${{ number_format((float)$quote->tax, 2) }}</span>
                             </div>
                         @endif
                         @if($quote->damage_deposit > 0)
                             <div class="price-row">
-                                <span>Refundable deposit</span>
+                                <span>{{ Helper::label($cms ?? $data ?? null, 'label_078', 'Refundable deposit') }}</span>
                                 <span>${{ number_format((float)$quote->damage_deposit, 2) }}</span>
                             </div>
                         @endif
                     </div>
 
                     <div class="total-row">
-                        <span class="total-label">Total ({{ strtoupper($quoteCurrency) }})</span>
+                        <span class="total-label">{{ Helper::label($cms ?? $data ?? null, 'label_079', 'Total (') }}{{ strtoupper($quoteCurrency) }})</span>
                         <span class="total-amount" id="summary-total">${{ number_format((float)$quote->total, 2) }}</span>
                     </div>
 
                     @php($initialInstallments = $quote->installments ?? [])
                     <div class="installments-card" id="summary-installments" @if(empty($initialInstallments)) hidden @endif>
-                        <strong>Payment schedule</strong>
+                        <strong>{{ Helper::label($cms ?? $data ?? null, 'label_080', 'Payment schedule') }}</strong>
                         <ul>
                             @foreach($initialInstallments as $inst)
                                 <li>{{ \Carbon\Carbon::parse($inst['due_date'])->format('M j, Y') }} — ${{ number_format((float)$inst['amount'], 2) }}</li>
@@ -541,6 +541,10 @@
 <script>
 (function () {
     'use strict';
+    var systemCopyData = {!! json_encode(app(\App\Services\SiteContent::class)->systemCopy($cms ?? $data ?? null), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) !!};
+    function systemCopy(key) { return systemCopyData[key] == null ? '' : String(systemCopyData[key]); }
+    function systemEscape(value) { return String(value).replace(/[&<>"']/g, function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+
 
     // ============================================================
     // Back-navigation guard. If the guest just confirmed a booking
@@ -681,7 +685,7 @@
         // payment. Request-only properties keep "Send Booking Request" — set
         // by the Blade and not touched here.
         if (btnIsInstant && confirmLabelEl) {
-            confirmLabelEl.textContent = (method === 'paypal') ? 'Continue to PayPal' : 'Confirm and Pay';
+            confirmLabelEl.textContent = (method === 'paypal') ? systemCopy("script_msg_002") : systemCopy("label_049");
         }
         if (btnIsInstant && confirmAmountElInBtn) {
             // PayPal redirect doesn't need the inline amount badge — the PayPal
@@ -823,7 +827,7 @@
             tripDates.value = fmtDate(ci) + ' — ' + fmtDate(co);
         } else {
             tripDates.value = '';
-            tripDates.placeholder = 'Add dates';
+            tripDates.placeholder = systemCopy("script_msg_003");
         }
 
         var a = n(summary.adults.value, 1);
@@ -831,9 +835,9 @@
         var p = summary.pets ? n(summary.pets.value, 0) : 0;
         var parts = [];
         var totalGuests = a + c;
-        parts.push(totalGuests + ' guest' + (totalGuests === 1 ? '' : 's'));
-        if (c > 0) parts.push(c + ' child' + (c === 1 ? '' : 'ren'));
-        if (p > 0) parts.push(p + ' pet' + (p === 1 ? '' : 's'));
+        parts.push(totalGuests + ' ' + systemCopy(totalGuests === 1 ? 'label_056' : 'summary_guest_plural'));
+        if (c > 0) parts.push(c + ' ' + systemCopy(c === 1 ? 'summary_child_singular' : 'summary_child_plural'));
+        if (p > 0) parts.push(p + ' ' + systemCopy(p === 1 ? 'summary_pet_singular' : 'summary_pet_plural'));
         tripGuests.value = parts.join(', ');
     }
 
@@ -888,13 +892,13 @@
             html += '<div class="price-row price-row--discount"><span>' + escapeHtml(q.los_discount.label) + ' (' + q.los_discount.percent + '%)</span><span>−' + fmtMoney(q.los_discount.amount) + '</span></div>';
         }
         if (q.coupon_discount && q.coupon_discount.amount > 0) {
-            html += '<div class="price-row price-row--discount"><span>Coupon (' + escapeHtml(q.coupon_discount.code) + ')</span><span>−' + fmtMoney(q.coupon_discount.amount) + '</span></div>';
+            html += ("<div class=\"price-row price-row--discount\"><span>" + systemEscape(systemCopy("label_076"))) + escapeHtml(q.coupon_discount.code) + ')</span><span>−' + fmtMoney(q.coupon_discount.amount) + '</span></div>';
         }
         if (q.tax > 0) {
-            html += '<div class="price-row"><span>Tax</span><span>' + fmtMoney(q.tax) + '</span></div>';
+            html += ("<div class=\"price-row\"><span>" + systemEscape(systemCopy("label_077")) + "</span><span>") + fmtMoney(q.tax) + '</span></div>';
         }
         if (q.damage_deposit > 0) {
-            html += '<div class="price-row"><span>Refundable deposit</span><span>' + fmtMoney(q.damage_deposit) + '</span></div>';
+            html += ("<div class=\"price-row\"><span>" + systemEscape(systemCopy("label_078")) + "</span><span>") + fmtMoney(q.damage_deposit) + '</span></div>';
         }
         breakdownEl.innerHTML = html;
         totalEl.textContent = fmtMoney(q.total);
@@ -908,7 +912,7 @@
             if (installments.length && list) {
                 list.innerHTML = installments.map(function (inst) {
                     var due = fmtDate(inst.due_date);
-                    var label = due || inst.label || ('Installment ' + inst.sequence);
+                    var label = due || inst.label || (systemCopy("script_msg_004") + inst.sequence);
                     return '<li>' + escapeHtml(label) + ' — ' + fmtMoney(inst.amount) + '</li>';
                 }).join('');
                 installmentsCard.removeAttribute('hidden');
@@ -930,7 +934,7 @@
             }
             if (type === 'deposit') return;
             breakdown.push({
-                label: line.label || 'Charge',
+                label: line.label || systemCopy("script_msg_005"),
                 amount: amount,
                 category: type
             });
@@ -941,7 +945,7 @@
                 due_date: payment.date_due || payment.due_date || payment.date || '',
                 amount: parseFloat(payment.amount || 0),
                 sequence: idx + 1,
-                label: payment.label || 'Payment'
+                label: payment.label || systemCopy("label_015")
             };
         });
 
@@ -1004,7 +1008,7 @@
 
         fetch(quoteUrl, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': '{{ csrf_token() }}' },
+            headers: { 'Content-Type': 'application/json', "Accept": 'application/json', 'X-CSRF-TOKEN': '{{ csrf_token() }}' },
             credentials: 'same-origin',
             body: JSON.stringify(payload),
         })
@@ -1012,11 +1016,11 @@
         .then(function (data) {
             if (isPmsCheckout) {
                 if (!data.ok) {
-                    showError(data.error || 'Unable to compute quote');
+                    showError(data.error || systemCopy("script_msg_007"));
                     if (pendingCoupon) {
                         couponApplyBtn.disabled = false;
-                        couponApplyBtn.textContent = 'Apply';
-                        showCouponMsg(data.error || 'Coupon could not be applied.', 'error');
+                        couponApplyBtn.textContent = systemCopy("label_073");
+                        showCouponMsg(data.error || systemCopy("script_msg_008"), 'error');
                     }
                     return;
                 }
@@ -1024,26 +1028,26 @@
                 if (pendingCoupon) {
                     activeCoupon = pendingCoupon;
                     setCouponApplied(activeCoupon);
-                    showCouponMsg('Coupon applied.', 'success');
+                    showCouponMsg(systemCopy("script_msg_009"), 'success');
                     couponApplyBtn.disabled = false;
-                    couponApplyBtn.textContent = 'Apply';
+                    couponApplyBtn.textContent = systemCopy("label_073");
                 }
                 renderQuote(normalizePmsQuote(data));
                 return;
             }
 
             if (!data.valid) {
-                var errs = data.errors || ['Unable to compute quote'];
+                var errs = data.errors || [systemCopy("script_msg_007")];
                 var couponErrs = errs.filter(function (m) { return /coupon/i.test(String(m)); });
                 var otherErrs  = errs.filter(function (m) { return !/coupon/i.test(String(m)); });
 
                 if (pendingCoupon) {
                     // The user just hit Apply — bind any coupon-flavoured errors to that input.
-                    showCouponMsg(couponErrs.join('. ') || 'Coupon could not be applied.', 'error');
+                    showCouponMsg(couponErrs.join('. ') || systemCopy("script_msg_008"), 'error');
                     activeCoupon = ''; // failed apply → no active coupon
                     setCouponApplied('');
                     couponApplyBtn.disabled = false;
-                    couponApplyBtn.textContent = 'Apply';
+                    couponApplyBtn.textContent = systemCopy("label_073");
                 } else if (couponErrs.length && activeCoupon) {
                     // The previously-applied coupon stopped being valid (dates moved out of window etc.).
                     showCouponMsg(couponErrs.join('. '), 'error');
@@ -1069,26 +1073,26 @@
                 if (data.quote.coupon_discount && data.quote.coupon_discount.amount > 0) {
                     activeCoupon = pendingCoupon;
                     setCouponApplied(activeCoupon);
-                    showCouponMsg('Coupon applied — −$' + parseFloat(data.quote.coupon_discount.amount).toFixed(2) + ' off.', 'success');
+                    showCouponMsg(systemCopy("script_msg_010") + parseFloat(data.quote.coupon_discount.amount).toFixed(2) + systemCopy('coupon_discount_suffix'), 'success');
                 } else {
                     // Server accepted the request but no discount was granted (e.g.
                     // `min_order_amount` not met but valid otherwise).
                     activeCoupon = '';
                     setCouponApplied('');
-                    showCouponMsg('Coupon could not be applied to this stay.', 'error');
+                    showCouponMsg(systemCopy("script_msg_011"), 'error');
                 }
                 couponApplyBtn.disabled = false;
-                couponApplyBtn.textContent = 'Apply';
+                couponApplyBtn.textContent = systemCopy("label_073");
             }
 
             renderQuote(data.quote);
         })
         .catch(function () {
-            showError('Could not refresh quote. Please try again.');
+            showError(systemCopy("script_msg_012"));
             if (pendingCoupon) {
                 couponApplyBtn.disabled = false;
-                couponApplyBtn.textContent = 'Apply';
-                showCouponMsg('Network error — please try again.', 'error');
+                couponApplyBtn.textContent = systemCopy("label_073");
+                showCouponMsg(systemCopy("script_msg_013"), 'error');
             }
         })
         .finally(function () { window.__pendingCoupon = null; });
@@ -1128,8 +1132,8 @@
             var c = summary.children ? n(summary.children.value, 0) : 0;
             var p = summary.pets ? n(summary.pets.value, 0) : 0;
             var totalGuests = a + c;
-            var parts = [totalGuests + ' guest' + (totalGuests === 1 ? '' : 's')];
-            if (p > 0) parts.push(p + ' pet' + (p === 1 ? '' : 's'));
+            var parts = [totalGuests + ' ' + systemCopy(totalGuests === 1 ? 'label_056' : 'summary_guest_plural')];
+            if (p > 0) parts.push(p + ' ' + systemCopy(p === 1 ? 'summary_pet_singular' : 'summary_pet_plural'));
             triggerVal.textContent = parts.join(', ');
         }
 
@@ -1211,21 +1215,21 @@
         function applyCoupon() {
             var code = (couponInput.value || '').trim().toUpperCase();
             if (!code) {
-                showCouponMsg('Enter a code first.', 'error');
+                showCouponMsg(systemCopy("script_msg_014"), 'error');
                 return;
             }
             if (!summary.check_in.value || !summary.check_out.value) {
-                showCouponMsg('Pick your dates first — coupons depend on the stay.', 'error');
+                showCouponMsg(systemCopy("script_msg_015"), 'error');
                 return;
             }
             window.__pendingCoupon = code;
             couponApplyBtn.disabled = true;
-            couponApplyBtn.textContent = 'Applying…';
+            couponApplyBtn.textContent = systemCopy('coupon_applying_label');
             refreshQuote();
         }
         couponApplyBtn.addEventListener('click', applyCoupon);
         couponInput.addEventListener('keydown', function (e) {
-            if (e.key === 'Enter') { e.preventDefault(); applyCoupon(); }
+            if (e.key === "Enter") { e.preventDefault(); applyCoupon(); }
         });
     }
     if (couponRemoveBtn) {
@@ -1266,7 +1270,7 @@
 
         if (instant && method === 'stripe' && isPmsCheckout) {
             if (!stripe || !card) {
-                showError('Stripe is not configured. Please refresh or contact support.');
+                showError(systemCopy("script_msg_017"));
                 return;
             }
 
@@ -1281,30 +1285,30 @@
 
             var origPmsLabel = btn.innerHTML;
             btn.disabled = true;
-            btn.innerHTML = 'Confirming...';
+            btn.innerHTML = systemEscape(systemCopy("script_msg_018"));
 
             fetch(btn.getAttribute('data-instant-url') || form.action, {
                 method: 'POST',
                 body: new FormData(form),
-                headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json' },
+                headers: { 'X-Requested-With': 'XMLHttpRequest', "Accept": 'application/json' },
                 credentials: 'same-origin'
             })
             .then(function (resp) { return resp.json().then(function (data) { return { ok: resp.ok, data: data }; }); })
             .then(function (res) {
                 if (!res.data || parseInt(res.data.status || 0, 10) !== 200 || !res.data.payment_json_url) {
-                    throw new Error((res.data && (res.data.message || res.data.error_message)) || 'Could not prepare payment.');
+                    throw new Error((res.data && (res.data.message || res.data.error_message)) || systemCopy("script_msg_019"));
                 }
-                btn.innerHTML = 'Securing payment...';
+                btn.innerHTML = systemEscape(systemCopy("script_msg_020"));
                 return fetch(res.data.payment_json_url, {
-                    headers: { 'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+                    headers: { "Accept": 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
                     credentials: 'same-origin'
                 }).then(function (resp) {
                     return resp.json().then(function (data) {
                         if (!data.ok || !data.client_secret) {
                             var fallbackUrl = res.data.payment_page_url || '';
                             var msg = data.client_secret === null
-                                ? 'The price changed while preparing payment. Please review the updated price.'
-                                : (data.error || 'Could not initialize payment.');
+                                ? systemCopy("script_msg_021")
+                                : (data.error || systemCopy("script_msg_022"));
                             var err = new Error(msg);
                             err.redirectUrl = fallbackUrl;
                             throw err;
@@ -1315,7 +1319,7 @@
                 });
             })
             .then(function (payment) {
-                btn.innerHTML = 'Processing...';
+                btn.innerHTML = systemEscape(systemCopy("script_msg_023"));
                 return stripe.confirmCardPayment(payment.client_secret, {
                     payment_method: {
                         card: card,
@@ -1328,14 +1332,14 @@
                     return_url: payment.return_url
                 }).then(function (result) {
                     if (result.error) {
-                        throw new Error(result.error.message || 'Payment failed. Please check your card details and try again.');
+                        throw new Error(result.error.message || systemCopy("script_msg_024"));
                     }
                     if (result.paymentIntent && result.paymentIntent.status === 'succeeded') {
                         clearDirty();
                         window.location.href = payment.return_url + '&payment_intent=' + result.paymentIntent.id;
                         return;
                     }
-                    throw new Error('Payment could not be confirmed. Please try again or contact support.');
+                    throw new Error(systemCopy("script_msg_025"));
                 });
             })
             .catch(function (err) {
@@ -1344,7 +1348,7 @@
                     window.location.href = err.redirectUrl;
                     return;
                 }
-                showError(err.message || 'Sorry, we could not complete your payment. Please try again.');
+                showError(err.message || systemCopy("script_msg_026"));
                 btn.disabled = false;
                 btn.innerHTML = origPmsLabel;
             });
@@ -1353,16 +1357,16 @@
 
         if (instant && method === 'stripe') {
             if (!stripe || !card) {
-                showError('Stripe is not configured. Please refresh or contact support.');
+                showError(systemCopy("script_msg_017"));
                 return;
             }
             var origLabel = btn.innerHTML;
             btn.disabled = true;
-            btn.innerHTML = 'Processing...';
+            btn.innerHTML = systemEscape(systemCopy("script_msg_023"));
 
             stripe.createToken(card).then(function (result) {
                 if (result.error) {
-                    if (cardErr) cardErr.textContent = result.error.message || 'Card validation failed.';
+                    if (cardErr) cardErr.textContent = result.error.message || systemCopy("script_msg_027");
                     btn.disabled = false;
                     btn.innerHTML = origLabel;
                     return;
@@ -1380,7 +1384,7 @@
 
                 fetch(postUrl, {
                     method: 'POST', body: fd,
-                    headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json' },
+                    headers: { 'X-Requested-With': 'XMLHttpRequest', "Accept": 'application/json' },
                     credentials: 'same-origin'
                 })
                 .then(function (resp) { return resp.json().then(function (data) { return { ok: resp.ok, data: data }; }); })
@@ -1390,18 +1394,18 @@
                         window.location.href = res.data.redirect_url;
                         return;
                     }
-                    var msg = (res.data && (res.data.error_message || res.data.message)) || 'Sorry, we could not complete your payment. Please try again.';
+                    var msg = (res.data && (res.data.error_message || res.data.message)) || systemCopy("script_msg_026");
                     showError(msg);
                     btn.disabled = false;
                     btn.innerHTML = origLabel;
                 })
                 .catch(function () {
-                    showError('Network error. Please try again.');
+                    showError(systemCopy("script_msg_028"));
                     btn.disabled = false;
                     btn.innerHTML = origLabel;
                 });
             }).catch(function () {
-                showError('Could not contact Stripe. Please try again.');
+                showError(systemCopy("script_msg_029"));
                 btn.disabled = false;
                 btn.innerHTML = origLabel;
             });
@@ -1422,7 +1426,7 @@
 
             var origLabel = btn.innerHTML;
             btn.disabled = true;
-            btn.innerHTML = (method === 'paypal') ? 'Redirecting to PayPal…' : 'Processing…';
+            btn.innerHTML = systemEscape((method === 'paypal') ? systemCopy("script_msg_030") : systemCopy("script_msg_023"));
             clearDirty();   // Don't prompt on the gateway redirect.
             // Native submit lets the browser follow whatever redirect the controller
             // emits (302 → paypal.com or → /booking/payment/authorize/post/{id} etc).
@@ -1434,13 +1438,13 @@
         var url = btn.getAttribute('data-request-url');
         var origLabel = btn.innerHTML;
         btn.disabled = true;
-        btn.innerHTML = 'Submitting...';
+        btn.innerHTML = systemEscape(systemCopy("script_msg_031"));
 
         var fd = new FormData(form);
 
         fetch(url, {
             method: 'POST', body: fd,
-            headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json' },
+            headers: { 'X-Requested-With': 'XMLHttpRequest', "Accept": 'application/json' },
             credentials: 'same-origin'
         })
         .then(function (resp) { return resp.json().then(function (data) { return { ok: resp.ok, data: data }; }); })
@@ -1450,13 +1454,13 @@
                 window.location.href = res.data.redirect_url;
                 return;
             }
-            var msg = (res.data && (res.data.error_message || res.data.message)) || 'Sorry, we could not complete your request. Please try again.';
+            var msg = (res.data && (res.data.error_message || res.data.message)) || systemCopy("script_msg_032");
             showError(msg);
             btn.disabled = false;
             btn.innerHTML = origLabel;
         })
         .catch(function () {
-            showError('Network error. Please try again.');
+            showError(systemCopy("script_msg_028"));
             btn.disabled = false;
             btn.innerHTML = origLabel;
         });

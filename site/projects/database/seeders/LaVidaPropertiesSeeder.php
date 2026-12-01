@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 
 /**
- * Upserts Casa, Casita, and Studio from content/listings/listings.json.
+ * Installs Casa, Casita, and Studio once from content/listings/listings.json.
  *
  * Run after the SQL dump is imported:
  *   php artisan db:seed --class=LaVidaPropertiesSeeder
@@ -19,9 +19,14 @@ use Illuminate\Support\Str;
 class LaVidaPropertiesSeeder extends Seeder
 {
     private const SOURCE = 'hostaway';
+    private const INITIALIZED_KEY = 'lavida_properties_initialized';
 
     public function run(): void
     {
+        if (DB::table('basic_settings')->where('name', self::INITIALIZED_KEY)->value('value') === '1') {
+            $this->info('Preserved previously initialized property content.');
+            return;
+        }
         $jsonPath = $this->listingsJsonPath();
         if (!is_file($jsonPath)) {
             throw new \RuntimeException("Listings JSON not found: {$jsonPath}");
@@ -44,6 +49,7 @@ class LaVidaPropertiesSeeder extends Seeder
             foreach ($payload['properties'] as $index => $listing) {
                 $this->upsertListing((array) $listing, $contentRoot, $index + 1);
             }
+            DB::table('basic_settings')->updateOrInsert(['name' => self::INITIALIZED_KEY], ['value' => '1']);
         });
     }
 
@@ -52,6 +58,18 @@ class LaVidaPropertiesSeeder extends Seeder
         $seo = (string) ($listing['seo_url'] ?? '');
         if ($seo === '') {
             throw new \RuntimeException('Listing is missing seo_url');
+        }
+
+        // Starter data is installed once. Deployments must never replace an
+        // owner's descriptions, photos, amenities, or reviews.
+        $sourceId = (string) ($listing['hostaway_listing_id'] ?? '');
+        $existing = DB::table('properties')->where(function ($query) use ($seo, $sourceId) {
+            $query->where('seo_url', $seo);
+            if ($sourceId !== '') $query->orWhere(fn ($source) => $source->where('api_pms', self::SOURCE)->where('api_id', $sourceId));
+        })->exists();
+        if ($existing) {
+            $this->info("Preserved existing property: {$seo}");
+            return;
         }
 
         $copied = $this->copyImages($listing, $contentRoot);

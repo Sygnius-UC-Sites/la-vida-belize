@@ -48,31 +48,31 @@
                     </div>
                     @if($booking->checkin && $booking->checkout)
                         <div class="status-summary__row">
-                            <span>Check-in</span>
+                            <span>{{ Helper::label($cms ?? $data ?? null, 'label_001', 'Check-in') }}</span>
                             <strong>{{ \Carbon\Carbon::parse($booking->checkin)->format('M j, Y') }}</strong>
                         </div>
                         <div class="status-summary__row">
-                            <span>Check-out</span>
+                            <span>{{ Helper::label($cms ?? $data ?? null, 'label_002', 'Check-out') }}</span>
                             <strong>{{ \Carbon\Carbon::parse($booking->checkout)->format('M j, Y') }}</strong>
                         </div>
                     @endif
                     <div class="status-summary__row status-summary__row--total">
-                        <span>{{ $hasPartialPayment ? 'Paid today' : 'Total paid' }}</span>
+                        <span>{{ $hasPartialPayment ? Helper::label($cms ?? $data ?? null, 'paid_today_label', 'Paid today') : Helper::label($cms ?? $data ?? null, 'total_paid_label', 'Total paid') }}</span>
                         <strong>${{ number_format($hasPartialPayment ? $paidAmount : $bookingTotal, 2) }}</strong>
                     </div>
                     @if($hasPartialPayment)
                         <div class="status-summary__row">
-                            <span>Balance due</span>
+                            <span>{{ Helper::label($cms ?? $data ?? null, 'label_003', 'Balance due') }}</span>
                             <strong>${{ number_format(max(0, $bookingTotal - $paidAmount), 2) }}</strong>
                         </div>
                     @endif
-                    <p class="status-summary__id">Booking #{{ $booking->id }}</p>
+                    <p class="status-summary__id">{{ Helper::label($cms ?? $data ?? null, 'label_004', 'Booking #') }}{{ $booking->id }}</p>
                 </div>
-                <p class="status-page__hint">A welcome email with property details, directions and check-in instructions will arrive a few days before your stay.</p>
+                <p class="status-page__hint">{{ Helper::label($cms ?? $data ?? null, 'label_005', 'A welcome email with property details, directions and check-in instructions will arrive a few days before your stay.') }}</p>
             @endif
 
-            <a href="{{ url('/') }}" class="btn-confirm">
-                <span class="btn-confirm__label">Back to home</span>
+            <a href="{{ app(\App\Services\SiteContent::class)->systemLink($cms ?? $data ?? null, 'navigation_home_url', url('/')) }}" class="btn-confirm">
+                <span class="btn-confirm__label">{{ Helper::label($cms ?? $data ?? null, 'label_006', 'Back to home') }}</span>
             </a>
         </div>
     </div>

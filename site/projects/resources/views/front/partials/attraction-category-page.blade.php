@@ -1,4 +1,7 @@
 @php
+    $siteContent = app(\App\Services\SiteContent::class);
+    $contentPage = ($data ?? null) instanceof \App\Models\Cms ? $data : null;
+    if (!$contentPage && !empty($forcedSlug)) $contentPage = \App\Models\Cms::where('templete', 'attractions-'.$forcedSlug)->first();
     $forcedSlug = $forcedSlug ?? null;
     $category = $category ?? ($forcedSlug
         ? \App\Models\AttractionCategory::where('seo_url', $forcedSlug)->where('publish', 'published')->first()
@@ -16,9 +19,9 @@
     $heading = $category ? rtrim((string) $category->name, '.') . '.' : 'Attractions.';
 @endphp
 <main>
-<section class="page-hero"><img alt="" src="{{ $heroSrc }}" width="1600" height="900"><div class="wrap"><div class="eyebrow">Attractions</div><h1>{{ $heading }}</h1></div></section>
+<section class="page-hero"><img alt="" src="{{ $heroSrc }}" width="1600" height="900"><div class="wrap"><div class="eyebrow">{{ $siteContent->text($contentPage, 'category_eyebrow', 'Attractions') }}</div><h1>{{ $heading }}</h1></div></section>
 <section class="page-copy"><div class="wrap">
-<p class="crumb"><a href="{{ url('/attractions') }}">Attractions</a> / {{ $category->name ?? 'Guide' }}</p>
+<p class="crumb"><a href="{{ url('/attractions') }}">{{ $siteContent->text($contentPage, 'breadcrumb_label', 'Attractions') }}</a> / {{ $category->name ?? 'Guide' }}</p>
 <div class="spot-list">
 @foreach($attractions as $spot)
 <article class="spot-card">
@@ -27,6 +30,6 @@
 </article>
 @endforeach
 </div>
-<p class="prose" style="margin-top:36px"><a class="text-link" href="{{ url('/attractions') }}">Back to attractions <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 3.5 12.5 8 8 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+<p class="prose" style="margin-top:36px"><a class="text-link" href="{{ $siteContent->link($contentPage, 'back_url', '/attractions') }}">{{ $siteContent->text($contentPage, 'back_label', 'Back to attractions') }} <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 3.5 12.5 8 8 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
 </div></section>
 </main>

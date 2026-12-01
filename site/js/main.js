@@ -1,81 +1,12 @@
-const listings = {
-  casa: "/stay/la-vida-belize-casa",
-  casita: "/stay/la-vida-belize-casita",
-  studio: "/stay/la-vida-belize-studio",
-  all: "/properties",
-};
-
-const capacity = { casa: 6, casita: 3, studio: 2 };
-
-const gallery = {
-  casa: {
-    name: "The Casa",
-    pill: "The spacious beachfront home",
-    desc: "A larger retreat for up to six guests, with generous living spaces, the Casa pool, and easy access to the beach and pier.",
-    photos: [
-      "assets/image-06-d8a97bf200a4.webp",
-      "assets/image-16-88a24d20c11f.webp",
-      "assets/image-17-e83799aff507.webp",
-      "assets/image-18-b6857a39f071.webp",
-      "assets/image-19-5553374d80b4.webp",
-      "assets/image-20-d499b5bb71fe.webp",
-      "assets/image-09-6a1b93b083df.webp",
-      "assets/image-21-7668f1c00c86.webp",
-    ],
-  },
-  casita: {
-    name: "The Casita",
-    pill: "A romantic beachside hideaway",
-    desc: "A cozy casita near the sea with its own plunge pool and wooden deck.",
-    photos: [
-      "assets/image-07-b7515f3cf8d1.webp",
-      "assets/image-15-d4171de3d77a.webp",
-      "assets/image-22-3518a6b58905.webp",
-      "assets/image-23-2de373791055.webp",
-      "assets/image-24-178291535577.webp",
-      "assets/image-25-5336b3786888.webp",
-      "assets/image-26-681f9132fa7a.webp",
-      "assets/image-14-2c6c09ac4a38.webp",
-    ],
-  },
-  studio: {
-    name: "The Studio",
-    pill: "An easygoing coastal home base",
-    desc: "A compact, inviting studio for two with an open-plan living area and shaded patio.",
-    photos: [
-      "assets/image-08-4dfe2a0731af.webp",
-      "assets/image-27-9a0127eca9aa.webp",
-      "assets/image-28-2d5f2505db75.webp",
-      "assets/image-29-8ad2ad659601.webp",
-      "assets/image-30-77e797c1ae17.webp",
-      "assets/image-31-294ac078a142.webp",
-      "assets/image-32-8702574cbce1.webp",
-    ],
-  },
-};
-
-const reviews = [
-  {
-    quote: "From the moment we saw the casita, we knew we chose the right spot. Perfectly tended and welcoming… we felt as if it was our own oasis.",
-    name: "Michael B.",
-    meta: "La Vida Casita · November 2025",
-  },
-  {
-    quote: "La Vida Belize is truly a home away from home. The house is beautiful and well-maintained. The views are amazing and we caught fish just off the beach via the kayak.",
-    name: "Jason G.",
-    meta: "La Vida Belize · November 2025",
-  },
-  {
-    quote: "Came here for our honeymoon and it was everything we could’ve imagined. Close enough to the village, far enough away for complete privacy.",
-    name: "Alyssa T.",
-    meta: "La Vida Belize · October 2025",
-  },
-  {
-    quote: "Wonderful! We loved our stay at La Vida. We wanted a week away from our cold winter and this was perfect!",
-    name: "Karen N.",
-    meta: "La Vida Belize · March 2024",
-  },
-];
+const websiteDataNode = document.getElementById("websiteData");
+let websiteData = { listings: { all: "/properties" }, capacity: {}, gallery: {}, reviews: [] };
+try { if (websiteDataNode) websiteData = JSON.parse(websiteDataNode.textContent); } catch (_) {}
+const listings = websiteData.listings || { all: "/properties" };
+const capacity = websiteData.capacity || {};
+const gallery = websiteData.gallery || {};
+const reviews = websiteData.reviews || [];
+const bookingUi = websiteData.ui || {};
+function uiCopy(key, fallback, values = {}) { let text = websiteData.copy?.[key] ?? fallback; for (const [token, value] of Object.entries({ brand: websiteData.brand || "", ...values })) text = text.split(`{${token}}`).join(String(value)); return text; }
 
 const $ = (s, root = document) => root.querySelector(s);
 const $$ = (s, root = document) => [...root.querySelectorAll(s)];
@@ -96,6 +27,7 @@ if (menuBtn && menu) {
   menuBtn.addEventListener("click", () => {
     const open = menu.classList.toggle("show");
     menuBtn.setAttribute("aria-expanded", String(open));
+    menuBtn.setAttribute("aria-label", open ? uiCopy("navigation_close_label", "Close menu") : uiCopy("navigation_open_label", "Open menu"));
     menuBtn.textContent = open ? "✕" : "☰";
     document.body.classList.toggle("menu-open", open);
   });
@@ -104,6 +36,7 @@ if (menuBtn && menu) {
       menu.classList.remove("show");
       document.body.classList.remove("menu-open");
       menuBtn.setAttribute("aria-expanded", "false");
+      menuBtn.setAttribute("aria-label", uiCopy("navigation_open_label", "Open menu"));
       menuBtn.textContent = "☰";
     }),
   );
@@ -129,7 +62,7 @@ if ("IntersectionObserver" in window) {
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
 const smallScreen = window.matchMedia("(max-width: 767px)");
 const video = $(".hero-video");
-const videoToggle = $(".video-toggle");
+
 
 function saveDataOn() {
   return Boolean(navigator.connection && navigator.connection.saveData);
@@ -146,7 +79,7 @@ function stopVideo() {
   const source = video.querySelector("source");
   if (source) source.removeAttribute("src");
   video.load();
-  if (videoToggle) videoToggle.hidden = true;
+
 }
 
 function startVideo() {
@@ -169,22 +102,12 @@ function startVideo() {
   pending
     .then(() => {
       video.classList.add("is-playing");
-      if (videoToggle) {
-        videoToggle.hidden = false;
-        videoToggle.textContent = "Pause pier video";
-      }
+
     })
     .catch(stopVideo);
 }
 
 if (video) startVideo();
-if (videoToggle) {
-  videoToggle.addEventListener("click", () => {
-    if (video.paused) startVideo();
-    else video.pause();
-    videoToggle.textContent = video.paused ? "Play pier video" : "Pause pier video";
-  });
-}
 reduced.addEventListener("change", startVideo);
 if (navigator.connection) navigator.connection.addEventListener("change", startVideo);
 
@@ -196,7 +119,7 @@ try {
   liveGallery = null;
 }
 
-let galleryName = "casa";
+let galleryName = null;
 let galleryIndex = 0;
 let previousFocus;
 function currentGallery() {
@@ -206,14 +129,17 @@ function currentGallery() {
 function paintGallery() {
   const g = currentGallery();
   if (!g || !$("#galleryModal")) return;
-  $("#modalPill").textContent = g.pill || "La Vida Belize";
+  $("#modalPill").textContent = g.pill || websiteData.brand || "";
   $("#galleryTitle").textContent = g.name;
   $("#modalDesc").textContent = g.desc || "";
   $("#modalImage").src = g.photos[galleryIndex];
-  $("#modalImage").alt = `${g.name} photo ${galleryIndex + 1}`;
+  $("#modalImage").alt = uiCopy("gallery_image_alt", "{name} photo {number}", { name:g.name, number:galleryIndex+1 });
   $("#galleryCount").textContent = `${galleryIndex + 1} / ${g.photos.length}`;
 }
 function openGallery(name, index = 0) {
+  if (!$("#galleryModal")) return;
+  const targetGallery = name === "property" ? liveGallery : gallery[name];
+  if (!targetGallery || !targetGallery.photos?.length) return;
   previousFocus = document.activeElement;
   galleryName = name;
   galleryIndex = index;
@@ -252,16 +178,22 @@ $("#galleryNext")?.addEventListener("click", () => {
 
 let ri = 0;
 function paintReview() {
-  if (!$("#reviewText")) return;
+  if (!$("#reviewText") || !reviews.length) return;
   $("#reviewText").textContent = reviews[ri].quote;
   $("#reviewName").textContent = reviews[ri].name;
   $("#reviewMeta").textContent = reviews[ri].meta;
+  const portrait = $("#reviewImage");
+  if (portrait) { portrait.hidden = !reviews[ri].image; if (reviews[ri].image) portrait.src = reviews[ri].image; else portrait.removeAttribute("src"); portrait.alt = reviews[ri].name; }
+  const stars = $("#reviewStars");
+  if (stars) { const score = reviews[ri].score; const count = Math.floor(Number(score)); stars.textContent = score == null ? "" : "★".repeat(count) + "☆".repeat(5-count) + (Number(score) % 1 ? ` (${score}/5)` : ""); if (score == null) stars.removeAttribute("aria-label"); else stars.setAttribute("aria-label", uiCopy("review_score_label", "{score} out of 5", { score })); }
 }
 $("#reviewPrev")?.addEventListener("click", () => {
+  if (!reviews.length) return;
   ri = (ri - 1 + reviews.length) % reviews.length;
   paintReview();
 });
 $("#reviewNext")?.addEventListener("click", () => {
+  if (!reviews.length) return;
   ri = (ri + 1) % reviews.length;
   paintReview();
 });
@@ -303,8 +235,12 @@ if (cal && ci && co && cl && out) {
   const todayIso = `${dateToday.getFullYear()}-${String(dateToday.getMonth() + 1).padStart(2, "0")}-${String(dateToday.getDate()).padStart(2, "0")}`;
   const pad = (n) => String(n).padStart(2, "0");
   const iso = (y, m, d) => `${y}-${pad(m + 1)}-${pad(d)}`;
+  const emptyCheckinText = cl.textContent;
+  const emptyCheckoutText = out.textContent;
+  const initialGuestMarkup = gt ? gt.innerHTML : "";
+  const maxGuestCount = Math.max(1, Object.values(capacity).reduce((sum, value) => sum + (Number(value) || 0), 0));
   const pretty = (s) => {
-    if (!s) return "Add date";
+    if (!s) return "";
     const [y, m, d] = s.split("-").map(Number);
     return new Date(y, m - 1, d, 12).toLocaleDateString("en-US", {
       month: "short",
@@ -357,8 +293,8 @@ if (cal && ci && co && cl && out) {
     requestAnimationFrame(() => place(panel, trigger));
   }
   function syncDateText() {
-    if (cl.tagName === "BUTTON") cl.textContent = pretty(ci.value);
-    if (out.tagName === "BUTTON") out.textContent = pretty(co.value);
+    if (cl.tagName === "BUTTON") cl.textContent = ci.value ? pretty(ci.value) : emptyCheckinText;
+    if (out.tagName === "BUTTON") out.textContent = co.value ? pretty(co.value) : emptyCheckoutText;
   }
   function emitDateChange() {
     syncDateText();
@@ -426,7 +362,7 @@ if (cal && ci && co && cl && out) {
       container.appendChild(block);
     }
     $("#calendarPrev").disabled = month.getFullYear() === dateToday.getFullYear() && month.getMonth() === dateToday.getMonth();
-    $("#calendarPrompt").textContent = mode === "checkin" ? "Choose your check-in date" : "Choose your check-out date";
+    $("#calendarPrompt").textContent = mode === "checkin" ? (bookingUi.checkinPrompt ?? "Choose your check-in date") : (bookingUi.checkoutPrompt ?? "Choose your check-out date");
   }
   function updateRangeHighlight() {
     $$(".calendar-day[data-date]").forEach((b) => {
@@ -488,18 +424,18 @@ if (cal && ci && co && cl && out) {
   const total = () => people.adults + people.children;
   function guestsSummary() {
     const n = total();
-    return `${n} guest${n === 1 ? "" : "s"}`;
+    return `${n} ${n === 1 ? (bookingUi.guestSingular ?? "guest") : (bookingUi.guestPlural ?? "guests")}`;
   }
   function updateGuests() {
     if (!hasGuestBar) return;
-    gt.innerHTML = `${guestsSummary()} <span class="booking-chevron" aria-hidden="true">⌄</span>`;
+    gt.innerHTML = total() === 1 ? initialGuestMarkup : `${guestsSummary()} <span class="booking-chevron" aria-hidden="true">⌄</span>`;
     $("#guests").value = String(total());
     $("#adultCount").textContent = people.adults;
     $("#childCount").textContent = people.children;
     $$("[data-counter]").forEach((b) => {
       const type = b.dataset.counter;
       const step = Number(b.dataset.step);
-      b.disabled = step < 0 ? people[type] <= (type === "adults" ? 1 : 0) : total() >= 11;
+      b.disabled = step < 0 ? people[type] <= (type === "adults" ? 1 : 0) : total() >= maxGuestCount;
     });
   }
   if (hasGuestBar) {
@@ -517,7 +453,7 @@ if (cal && ci && co && cl && out) {
         const step = Number(b.dataset.step);
         const low = type === "adults" ? 1 : 0;
         if (people[type] + step < low) return;
-        if (step > 0 && total() >= 11) return;
+        if (step > 0 && total() >= maxGuestCount) return;
         people[type] += step;
         updateGuests();
       }),
@@ -550,12 +486,18 @@ if (cal && ci && co && cl && out) {
       }
       const rental = $("#rental").value;
       if (capacity[rental] && total() > capacity[rental]) {
-        alert(`This accommodation is listed for up to ${capacity[rental]} guests. Please adjust guest numbers or choose another stay.`);
+        alert(uiCopy("booking_capacity_message", "This accommodation is listed for up to {capacity} guests. Please adjust guest numbers or choose another stay.", { capacity:capacity[rental] }));
         return;
       }
       if (rental === "group") {
-        const body = `Hello La Vida Belize,\n\nI would like to enquire about booking the full property.\nCheck-in: ${ci.value}\nCheck-out: ${co.value}\nGuests: ${people.adults} adult(s), ${people.children} child(ren)\n`;
-        window.location.assign(`mailto:info@lavidabelize.com?subject=${encodeURIComponent("La Vida Belize group stay inquiry")}&body=${encodeURIComponent(body)}`);
+        const body = `${uiCopy("group_email_greeting", "Hello {brand},")}
+
+${uiCopy("group_email_intro", "I would like to enquire about booking the full property.")}
+${uiCopy("email_checkin_label", "Check-in")}: ${ci.value}
+${uiCopy("email_checkout_label", "Check-out")}: ${co.value}
+${uiCopy("email_guests_label", "Guests")}: ${people.adults} ${uiCopy("email_adults_unit", "adult(s)")}, ${people.children} ${uiCopy("email_children_unit", "child(ren)")}
+`;
+        window.location.assign(`mailto:${websiteData.email || ""}?subject=${encodeURIComponent(uiCopy("group_email_subject", "{brand} group stay inquiry"))}&body=${encodeURIComponent(body)}`);
         return;
       }
       const url = new URL(listings[rental] || listings.all, window.location.origin);
@@ -574,26 +516,6 @@ if (cal && ci && co && cl && out) {
   renderCalendar();
   syncDateText();
   if (hasGuestBar) updateGuests();
-}
-
-const contactForm = $("#contactForm");
-if (contactForm && !contactForm.getAttribute("action")) {
-  contactForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const data = Object.fromEntries(new FormData(contactForm).entries());
-    const body = [
-      "Hello La Vida Belize,",
-      "",
-      data.message || "",
-      "",
-      `Name: ${data.name || ""}`,
-      `Email: ${data.email || ""}`,
-      `Phone: ${data.phone || ""}`,
-    ].join("\n");
-    window.location.assign(
-      `mailto:info@lavidabelize.com?subject=${encodeURIComponent("La Vida Belize stay inquiry")}&body=${encodeURIComponent(body)}`,
-    );
-  });
 }
 
 document.documentElement.classList.add("motion-enhanced");

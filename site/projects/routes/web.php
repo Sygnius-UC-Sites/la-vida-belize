@@ -20,7 +20,11 @@ Route::get("robots.txt", function () {
 });
 Route::post("getEMailBody", "PageController@getEMailBody")->name("getEMailBody");
 
-Route::group(["prefix" => "admin", "namespace" => "Admin", "middleware" => ["auth", "feature.gate"]], function () {
+Route::group(["prefix" => "admin", "namespace" => "Admin", "middleware" => ["auth", "feature.gate", "media.bindings"]], function () {
+    Route::get('media-library', 'MediaLibraryController@index')->name('admin.media-library.index');
+    Route::post('media-library', 'MediaLibraryController@store')->name('admin.media-library.store');
+    Route::get('media-library/{id}', 'MediaLibraryController@show')->name('admin.media-library.show');
+    Route::delete('media-library/{id}', 'MediaLibraryController@destroy')->name('admin.media-library.destroy');
     // ── Hidden developer panel — feature flags (no menu link; non-devs 404) ──
     Route::get("dev/features",  "DevFeatureController@index")->name("admin.dev-features");
     Route::post("dev/features", "DevFeatureController@update")->name("admin.dev-features.update");

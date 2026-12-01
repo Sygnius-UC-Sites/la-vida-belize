@@ -28,7 +28,7 @@ return [
     */
 
     'logo' => '<span class="ca-brand-chip" aria-hidden="true"></span><span class="ca-brand-text">Administrator</span>',
-    'logo_img' => 'front/themes/base/img/logo.svg',
+    'logo_img' => 'assets/logo.png',
     'logo_img_class' => 'brand-image img-circle elevation-3',
     'logo_img_xl' => null,
     'logo_img_xl_class' => 'brand-image-xs',

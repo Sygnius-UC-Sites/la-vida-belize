@@ -141,6 +141,6 @@ class PmsUnifiedCheckoutTest extends TestCase
 
         $response->assertOk();
         $response->assertSee('name="rental_agreement_accepted"', false);
-        $response->assertSee("After payment we'll email you a secure link to sign the agreement before your check-in.", false);
+        $response->assertSee("After payment we'll email you a secure link to sign the agreement before your check-in.");
     }
 }

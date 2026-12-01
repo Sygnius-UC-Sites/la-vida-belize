@@ -1,0 +1,28 @@
+{
+  "page_heading": {
+    "label": "Page heading",
+    "group": "Page header",
+    "type": "html",
+    "default": "Placencia and<br>everything beyond.",
+    "alias": "fw_banner_title"
+  },
+  "content_001": {
+    "label": "Hero image",
+    "group": "Page Hero",
+    "type": "image",
+    "default": "assets/peninsula/sunset-palms.webp",
+    "alias": "inner_banner_image"
+  },
+  "content_002": {
+    "label": "Hero section introduction",
+    "group": "Page Hero",
+    "type": "text",
+    "default": "Attractions"
+  },
+  "content_003": {
+    "label": "Attractions introduction paragraph",
+    "group": "Page Copy",
+    "type": "textarea",
+    "default": "La Vida is close enough to Placencia for restaurants, shops and tours, and quiet enough to come home to the beach. Choose a category to see local favorites from our guide."
+  }
+}

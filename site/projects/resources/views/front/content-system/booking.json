@@ -1,0 +1,82 @@
+{
+  "label_001": {
+    "label": "Search check-in field label",
+    "type": "text",
+    "default": "CHECK IN"
+  },
+  "label_002": {
+    "label": "Search check-in placeholder",
+    "type": "text",
+    "default": "Add date"
+  },
+  "label_003": {
+    "label": "Search check-out field label",
+    "type": "text",
+    "default": "CHECK OUT"
+  },
+  "label_004": {
+    "label": "Search check-out placeholder",
+    "type": "text",
+    "default": "Add date"
+  },
+  "label_005": {
+    "label": "Search guest field label",
+    "type": "text",
+    "default": "GUESTS"
+  },
+  "label_006": {
+    "label": "Availability search button label",
+    "type": "text",
+    "default": "Check Availability"
+  },
+  "label_007": {
+    "label": "Home breadcrumb label",
+    "type": "text",
+    "default": "Home"
+  },
+  "label_008": {
+    "label": "Stays breadcrumb label",
+    "type": "text",
+    "default": "Stays"
+  },
+  "label_009": {
+    "label": "Availability results heading",
+    "type": "text",
+    "default": "Available"
+  },
+  "label_010": {
+    "label": "All-stays filter label",
+    "type": "text",
+    "default": "All Stays"
+  },
+  "label_011": {
+    "label": "Property guest-count label",
+    "type": "text",
+    "default": "Guests"
+  },
+  "label_012": {
+    "label": "Property bedroom-count label",
+    "type": "text",
+    "default": "Bedroom"
+  },
+  "label_013": {
+    "label": "Property bathroom-count label",
+    "type": "text",
+    "default": "Bath"
+  },
+  "label_014": {
+    "label": "Property details button label",
+    "type": "text",
+    "default": "View Details"
+  },
+  "label_015": {
+    "label": "No matching stays message",
+    "type": "text",
+    "default": "No retreats available for those dates — please try different dates."
+  },
+  "navigation_home_url": {
+    "label": "Home button destination",
+    "type": "url",
+    "default": "/"
+  }
+}
