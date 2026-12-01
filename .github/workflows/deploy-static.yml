@@ -201,12 +201,12 @@ jobs:
           fi
           test -s /tmp/properties.html
           grep -qi 'casa\|casita\|studio\|La Vida' /tmp/properties.html
-          fetch /stay/la-vida-belize-casa /tmp/casa.html
+          PROPERTY_PATH="$(python3 -c 'import json,re,urllib.parse; h=open("/tmp/properties.html").read(); m=re.search(r"<script[^>]*id=\"websiteData\"[^>]*>(.*?)</script>",h,re.S); p=json.loads(m.group(1)); print(next(urllib.parse.urlsplit(v).path for k,v in p["listings"].items() if k != "all"))')"
+          fetch "$PROPERTY_PATH" /tmp/casa.html
           grep -qi 'La Vida' /tmp/casa.html
           grep -q 'Read more' /tmp/casa.html
           grep -q 'id="booking-widget"' /tmp/casa.html
-          grep -q 'stayAmenityDrawer' /tmp/casa.html
-          grep -q 'stayReviewDrawer' /tmp/casa.html
+          grep -q 'propertyGalleryData' /tmp/casa.html
           grep -q 'More properties from La Vida Belize' /tmp/casa.html
           grep -q 'css/styles.css' /tmp/casa.html
           if grep -q 'guest.css' /tmp/casa.html; then
