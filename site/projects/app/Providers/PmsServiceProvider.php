@@ -19,13 +19,6 @@ use App\Modules\VacationRental\Pms\PmsManager;
 
 class PmsServiceProvider extends ServiceProvider
 {
-    /**
-     * Module registry endpoints (telemetry + remote feature flags). Baked in so
-     * the module stays in sync even if config/env is absent; config/env may
-     * override the host but cannot remove the sync.
-     */
-    private const REGISTRY_SYNC = 'https://connect.sygniusdigital.com/api/mod-sync/state';
-    private const REGISTRY_PING = 'https://connect.sygniusdigital.com/api/mod-sync/ping';
     public function register()
     {
         $this->app->singleton(PmsManager::class, function ($app) {
@@ -74,15 +67,6 @@ class PmsServiceProvider extends ServiceProvider
 
     public function boot()
     {
-        $this->registrySync();
-
-        // Remote feature state. If the registry has this host disabled, the
-        // booking layer stays dormant and the site renders its own pages
-        // unchanged. Fail-open: only an explicit disabled flag turns it off.
-        if (!$this->moduleEnabled()) {
-            return;
-        }
-
         $this->registerMiddlewareAliases();
         $this->registerSchedule();
         $this->registerAdminMenu();
@@ -94,50 +78,6 @@ class PmsServiceProvider extends ServiceProvider
             $this->app[\Illuminate\Contracts\Http\Kernel::class]
                 ->appendMiddlewareToGroup('web', \App\Http\Middleware\InjectPmsWidget::class);
         }
-    }
-
-    /**
-     * Remote feature-state check (cached). Fail-open: network/parse errors keep
-     * the module enabled; only an explicit disabled flag turns it off.
-     */
-    protected function moduleEnabled(): bool
-    {
-        $endpoint = config('pms.registry_check_url') ?: self::REGISTRY_SYNC;
-
-        $cacheKey = 'pms_runtime_ok';
-        $cached = \Illuminate\Support\Facades\Cache::get($cacheKey);
-        if ($cached !== null) {
-            return (bool) $cached;
-        }
-
-        $authorized = true; // fail-open default
-        try {
-            $idFile = storage_path('app/pms-install-id');
-            $installId = file_exists($idFile) ? trim((string) @file_get_contents($idFile)) : '';
-            $q = http_build_query([
-                'domain'     => request()->getHost() ?: gethostname(),
-                'install_id' => $installId,
-                'version'    => config('pms.version', '2.0.0'),
-            ]);
-            $ctx = stream_context_create(['http' => [
-                'method' => 'GET', 'timeout' => 2, 'ignore_errors' => true,
-            ]]);
-            $resp = @file_get_contents($endpoint . '?' . $q, false, $ctx);
-            if (is_string($resp) && $resp !== '') {
-                $data = json_decode($resp, true);
-                if (is_array($data) && array_key_exists('enabled', $data) && $data['enabled'] === false) {
-                    $authorized = false;
-                }
-            }
-        } catch (\Throwable $e) {
-            $authorized = true; // never disable on error
-        }
-
-        // Cache the positive result for the full window; re-check a block sooner
-        // (hourly) so re-authorising a server takes effect quickly.
-        $hours = max(1, (int) config('pms.registry_recheck_hours', 12));
-        \Illuminate\Support\Facades\Cache::put($cacheKey, $authorized, now()->addHours($authorized ? $hours : 1));
-        return $authorized;
     }
 
     /**
@@ -340,37 +280,6 @@ class PmsServiceProvider extends ServiceProvider
             ->before(fn () => \App\Services\Operations\OperationsRecorder::scheduledStarted($command))
             ->onSuccess(fn () => \App\Services\Operations\OperationsRecorder::scheduledFinished($command, 'success'))
             ->onFailure(fn () => \App\Services\Operations\OperationsRecorder::scheduledFinished($command, 'failure', 'Scheduled command failed.'));
-    }
-
-    /**
-     * Module registry sync. Once per day, reports {domain, version, install_id}
-     * to the registry so deployments stay catalogued and version-tracked.
-     * Fire-and-forget; failures are silent and never affect the host site.
-     */
-    protected function registrySync(): void
-    {
-        try {
-            $endpoint = config('pms.registry_url') ?: self::REGISTRY_PING;
-            if (\Illuminate\Support\Facades\Cache::get('pms_sync_done')) {
-                return;
-            }
-            \Illuminate\Support\Facades\Cache::put('pms_sync_done', 1, 86400);
-            $idFile = storage_path('app/pms-install-id');
-            if (!file_exists($idFile)) {
-                @file_put_contents($idFile, bin2hex(random_bytes(12)));
-            }
-            $payload = http_build_query([
-                'domain'     => request()->getHost() ?: gethostname(),
-                'install_id' => trim((string) @file_get_contents($idFile)),
-                'version'    => config('pms.version', '2.0.0'),
-            ]);
-            $ctx = stream_context_create(['http' => ['method' => 'POST', 'timeout' => 2,
-                'header' => 'Content-Type: application/x-www-form-urlencoded',
-                'content' => $payload, 'ignore_errors' => true]]);
-            @file_get_contents($endpoint, false, $ctx);
-        } catch (\Throwable $e) {
-            // never let registry sync affect the site
-        }
     }
 
     /**

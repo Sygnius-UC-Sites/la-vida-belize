@@ -32,12 +32,6 @@ return [
     // bump to force browsers to re-fetch the module's JS assets
     'widget_version' => env('PMS_WIDGET_VERSION', '8'),
 
-    // Module registry (telemetry + version tracking + remote feature state).
-    // Defaults are also hardcoded in PmsServiceProvider so the module stays in
-    // sync even if these are absent. Override only for staging.
-    'registry_url'          => env('PMS_REGISTRY_URL', 'https://connect.sygniusdigital.com/api/mod-sync/ping'),
-    'registry_check_url'    => env('PMS_REGISTRY_STATE', 'https://connect.sygniusdigital.com/api/mod-sync/state'),
-    'registry_recheck_hours'=> (int) env('PMS_REGISTRY_RECHECK_HOURS', 12),
     'version'               => '2.0.0',
 
 
