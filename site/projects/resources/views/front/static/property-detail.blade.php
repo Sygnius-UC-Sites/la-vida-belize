@@ -488,6 +488,7 @@
     const widget = document.getElementById('booking-widget');
     if (!widget) return;
     const pmsConfig = window.PMS_WIDGET || null;
+    const pmsLinked = @json($calendarIsLinked);
     const propertyId = pmsConfig
         ? parseInt(pmsConfig.roomId)
         : parseInt(widget.dataset.propertyId);
@@ -658,6 +659,15 @@
     }
 
     function refresh() {
+        if (pmsLinked && !pmsConfig) {
+            breakdownEl.innerHTML = '';
+            errorEl.textContent = 'Live pricing is currently unavailable. Please contact us to book.';
+            errorEl.hidden = false;
+            errorEl.style.display = 'block';
+            nextBtn.disabled = true;
+            lastQuote = null;
+            return;
+        }
         const payload = gatherPayload();
         const checkIn = pmsConfig ? payload.checkin : payload.check_in;
         const checkOut = pmsConfig ? payload.checkout : payload.check_out;
