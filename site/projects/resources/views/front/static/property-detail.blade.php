@@ -684,6 +684,7 @@
                 lastQuote = null;
                 return;
             }
+            if (window.vidaTracking) window.vidaTracking.track({event:'search', property_id:{{ Illuminate\Support\Js::from((string) $data->id) }}, nights:Math.round((Date.parse(checkOut) - Date.parse(checkIn)) / 86400000)});
             errorEl.hidden = true;
             errorEl.style.display = 'none';
             const q = pmsConfig ? data : data.quote;

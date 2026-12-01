@@ -984,53 +984,21 @@ class HostawayAdapter implements PmsAdapter
     // Raw Storage & Frontend Mapping
     public function fetchAndSaveRawData(string $propertyId): void
     {
-        // Attempt 1: list endpoint with includeRelations — this is the only way to get
-        // listingImages, listingAmenities, and listingBedrooms in a single call.
-        // IMPORTANT: Hostaway requires bracket-notation array params (listingId[]=X,
-        // includeRelations[]=Y). Guzzle's query array encodes these as listingId[0]=X
-        // which Hostaway ignores — so we build the query string manually.
-        $qs = 'includeRelations[]=listingImages'
-            . '&includeRelations[]=listingAmenities'
-            . '&includeRelations[]=listingBedrooms'
-            . '&listingId[]=' . urlencode($propertyId);
-
-        $res = $this->request('GET', "v1/listings?{$qs}");
-
-        $propertyRaw = null;
-        if (($res['status'] ?? 0) === 200) {
-            $items = $res['data']['result'] ?? [];
-            foreach ($items as $item) {
-                if ((string)($item['id'] ?? '') === (string)$propertyId) {
-                    $propertyRaw = $item;
-                    break;
-                }
-            }
-            if (!$propertyRaw && count($items) === 1) {
-                $propertyRaw = $items[0];
-            }
+        // Hostaway's documented complete photo source is the individual listing
+        // with includeResources=1. Nested listingImages is not a paginated list.
+        // https://api.hostaway.com/documentation#get-a-listing
+        $res = $this->request('GET', "v1/listings/{$propertyId}", [
+            'query' => ['includeResources' => 1],
+        ]);
+        $propertyRaw = $res['data']['result'] ?? null;
+        if (($res['status'] ?? 0) !== 200 || ($res['data']['status'] ?? 'success') !== 'success'
+            || !is_array($propertyRaw) || (string) ($propertyRaw['id'] ?? '') !== $propertyId
+            || !array_key_exists('listingImages', $propertyRaw) || !is_array($propertyRaw['listingImages'])) {
+            throw new \RuntimeException("Hostaway returned no complete listing resources for {$propertyId}");
         }
-
-        // Attempt 2: if relations came back empty, try fetching amenities via a
-        // dedicated amenities endpoint (Hostaway plan-dependent).
-        if ($propertyRaw && empty($propertyRaw['listingAmenities'])) {
-            $amenRes = $this->request('GET', "v1/listings/{$propertyId}/amenities");
-            if (($amenRes['status'] ?? 0) === 200) {
-                $amenItems = $amenRes['data']['result'] ?? [];
-                if (!empty($amenItems)) {
-                    $propertyRaw['listingAmenities'] = $amenItems;
-                    Log::channel('lodgify')->info("Hostaway: fetched amenities via dedicated endpoint for {$propertyId}", ['count' => count($amenItems)]);
-                }
-            }
-        }
-
-        // Attempt 3: if listingImages also came back empty, fetch them separately.
-        if ($propertyRaw && empty($propertyRaw['listingImages'])) {
-            $imgRes = $this->request('GET', "v1/listings/{$propertyId}/photos");
-            if (($imgRes['status'] ?? 0) === 200) {
-                $imgItems = $imgRes['data']['result'] ?? [];
-                if (!empty($imgItems)) {
-                    $propertyRaw['listingImages'] = $imgItems;
-                }
+        foreach ($propertyRaw['listingImages'] as $image) {
+            if (!is_array($image) || !is_string($image['url'] ?? null) || trim($image['url']) === '') {
+                throw new \RuntimeException("Hostaway returned an invalid listing image for {$propertyId}");
             }
         }
 
@@ -1131,6 +1099,11 @@ class HostawayAdapter implements PmsAdapter
             'title'         => $listing['name'] ?? $listing['internalListingName'] ?? 'Main Unit',
             'description'   => $listing['description'] ?? $listing['airbnbSummary'] ?? '',
             'images'        => $images,
+            'gallery_images' => array_values(array_map(fn ($image) => [
+                'id' => $image['id'] ?? null,
+                'url' => $image['url'],
+                'caption' => $image['caption'] ?? $image['bookingEngineCaption'] ?? '',
+            ], $imgs ?? [])),
             'bedrooms'      => $listing['bedroomsNumber'] ?? $listing['bedrooms'] ?? 1,
             'bathrooms'     => $listing['bathroomsNumber'] ?? $listing['bathrooms'] ?? 1,
             'guests'        => $listing['personCapacity'] ?? 2,

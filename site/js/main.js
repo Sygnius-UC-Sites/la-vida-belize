@@ -145,6 +145,7 @@ function openGallery(name, index = 0) {
   galleryIndex = index;
   paintGallery();
   $("#galleryModal").classList.add("active");
+  document.dispatchEvent(new CustomEvent("vida:gallery", { detail: { action: "open", index: galleryIndex + 1, total: targetGallery.photos.length } }));
   document.body.style.overflow = "hidden";
   $("#modalClose").focus();
 }
@@ -168,12 +169,14 @@ $("#galleryPrev")?.addEventListener("click", () => {
   if (!g) return;
   galleryIndex = (galleryIndex - 1 + g.photos.length) % g.photos.length;
   paintGallery();
+  document.dispatchEvent(new CustomEvent("vida:gallery", { detail: { action: "navigate", index: galleryIndex + 1, total: g.photos.length } }));
 });
 $("#galleryNext")?.addEventListener("click", () => {
   const g = currentGallery();
   if (!g) return;
   galleryIndex = (galleryIndex + 1) % g.photos.length;
   paintGallery();
+  document.dispatchEvent(new CustomEvent("vida:gallery", { detail: { action: "navigate", index: galleryIndex + 1, total: g.photos.length } }));
 });
 
 let ri = 0;

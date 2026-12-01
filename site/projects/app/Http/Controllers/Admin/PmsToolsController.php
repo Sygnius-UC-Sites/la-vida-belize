@@ -61,11 +61,15 @@ class PmsToolsController extends Controller
     {
         set_time_limit(0); // PMS sync hits multiple APIs — no 30s web limit
         try {
-            Artisan::call('pms:sync-all', ['--provider' => $provider]);
+            $exitCode = Artisan::call('pms:sync-all', ['--provider' => $provider]);
             $output = Artisan::output();
 
+            if ($exitCode !== 0) {
+                return redirect()->back()->with('danger', 'Failed to sync ' . ucfirst($provider) . '. Output: ' . substr($output, 0, 1000));
+            }
+
             return redirect()->back()->with('success', ucfirst($provider) . ' sync completed successfully! Output: ' . substr($output, 0, 200) . '...');
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             return redirect()->back()->with('danger', 'Failed to sync ' . ucfirst($provider) . ': ' . $e->getMessage());
         }
     }

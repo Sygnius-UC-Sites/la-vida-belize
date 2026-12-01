@@ -14,6 +14,8 @@ class PmsImage extends Model
 
         "pms_property_id",
         "pms_room_id",
+        "pms_source",
+        "source_image_id",
         "text",
         "url",
     ];

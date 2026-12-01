@@ -40,6 +40,7 @@
                     <a class="nav-link" id="custom-tabs-three-nav-tab" data-toggle="pill" href="#custom-tabs-three-nav" role="tab" aria-controls="custom-tabs-three-nav" aria-selected="false">Navigation</a>
                   </li>
                   @endif
+                  <li class="nav-item"><a class="nav-link" id="custom-tabs-three-analytics-tab" data-toggle="pill" href="#custom-tabs-three-analytics" role="tab" aria-controls="custom-tabs-three-analytics" aria-selected="false">Analytics &amp; Tracking</a></li>
                   @if($tabShow('pms'))
                   <li class="nav-item">
                     <a class="nav-link" id="custom-tabs-three-pms-tab" data-toggle="pill" href="#custom-tabs-three-pms" role="tab" aria-controls="custom-tabs-three-pms" aria-selected="false">PMS</a>
@@ -83,6 +84,7 @@
                      @include("admin.dashboard.sub.nav")
                   </div>
                   @endif
+                  <div class="tab-pane fade" id="custom-tabs-three-analytics" role="tabpanel" aria-labelledby="custom-tabs-three-analytics-tab">@include('admin.dashboard.sub.analytics')</div>
                   @if($tabShow('pms'))
                   <div class="tab-pane fade" id="custom-tabs-three-pms" role="tabpanel" aria-labelledby="custom-tabs-three-pms-tab">
                      @include("admin.dashboard.sub.pms")
@@ -159,11 +161,13 @@
   });
 
 
-  @if(isset($_COOKIE['target_jhon_data1']))
-    $(function(){
-      $("#{{$_COOKIE['target_jhon_data1']}}").click();
-    })
-  @endif
+  $(function () {
+    var requested = new URLSearchParams(window.location.search).get('tab');
+    var cookie = document.cookie.split('; ').find(function (value) { return value.indexOf('target_jhon_data1=') === 0; });
+    var id = requested === 'analytics' ? 'custom-tabs-three-analytics-tab' : (cookie ? decodeURIComponent(cookie.split('=')[1]) : '');
+    var tab = document.getElementById(id);
+    if (tab && tab.matches('#custom-tabs-three-tab .nav-link')) $(tab).tab('show');
+  });
 
   // Hide the main settings "Save" button while the password tab is active
   // (that tab posts to its own form via the form="adminPasswordForm" attribute).

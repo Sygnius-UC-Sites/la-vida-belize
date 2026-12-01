@@ -24,7 +24,10 @@ class CommonController extends Controller{
         $booking = BookingRequest::find($payment->booking_id);
         if (!$booking) return abort(404);
 
-        return redirect(url('booking-confirmed') . '?booking_id=' . $booking->id)
+        app(\App\Services\AnalyticsTracking::class)->queuePurchase($request, $booking, $payment);
+        $request->session()->put('booking_confirmation_id', $booking->id);
+
+        return redirect(url('booking-confirmed'))
             ->header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0')
             ->header('Pragma', 'no-cache')
             ->header('Expires', '0');

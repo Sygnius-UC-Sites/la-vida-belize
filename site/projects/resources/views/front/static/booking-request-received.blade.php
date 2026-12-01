@@ -11,7 +11,7 @@
 
 @section('content')
 @php
-    $bookingId = request('booking_id');
+    $bookingId = request('booking_id') ?: session('booking_request_id');
     $booking   = $bookingId ? \App\Models\BookingRequest::find($bookingId) : null;
     $property  = $booking ? \App\Models\Property::find($booking->property_id) : null;
 

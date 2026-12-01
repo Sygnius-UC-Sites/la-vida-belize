@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 @include("front.layouts.head")
-@yield("header-section")
+{!! app(\App\Services\AnalyticsTracking::class)->customCode($__env->yieldContent("header-section")) !!}
 </head>
 @php
     $themeBodyClass = trim((string) ($setting_data['frontend_theme_class'] ?? 'client-theme-base'));
@@ -13,6 +13,6 @@
 @yield("container")
 @include("front.partials.sticky-book-now")
 @include("front.layouts.footer")
-@yield("footer-section")
+{!! app(\App\Services\AnalyticsTracking::class)->customCode($__env->yieldContent("footer-section")) !!}
 </body>
 </html>

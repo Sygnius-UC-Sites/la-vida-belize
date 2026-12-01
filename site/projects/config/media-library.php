@@ -39,6 +39,6 @@ return [
         'media_assets', 'migrations', 'users', 'password_resets', 'password_reset_tokens',
         'personal_access_tokens', 'failed_jobs', 'jobs', 'job_batches', 'sessions',
         'cache', 'cache_locks', 'activity_log', 'email_send_log', 'mail_send_log',
-        'mail_suppressions', 'mail_health_events', 'ops_runs',
+        'mail_suppressions', 'mail_health_events', 'ops_runs', 'analytics_purchase_events',
     ],
 ];

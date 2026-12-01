@@ -46,7 +46,9 @@ class PmsPropertySyncService
 
             $room = DB::transaction(function () use ($provider, $propertyId, $frontendData) {
                 $this->persistProperty($provider, $propertyId, $frontendData);
-                return $this->persistRoom($provider, $propertyId, $frontendData);
+                $room = $this->persistRoom($provider, $propertyId, $frontendData);
+                app(PmsGallerySyncService::class)->syncLinkedProperties($room);
+                return $room;
             });
 
             return [
@@ -204,13 +206,24 @@ class PmsPropertySyncService
 
         PmsImage::where('pms_room_id', $roomId)
             ->where('pms_property_id', $propertyId)
+            ->where('pms_source', $provider)
             ->delete();
 
-        foreach ($images as $index => $url) {
+        $galleryImages = is_array($data['gallery_images'] ?? null) ? $data['gallery_images'] : [];
+        $metadata = [];
+        foreach ($galleryImages as $photo) {
+            if (is_array($photo) && is_string($photo['url'] ?? null)) {
+                $metadata[$photo['url']] = $photo;
+            }
+        }
+        foreach (array_values(array_unique($images)) as $index => $url) {
+            $photo = $metadata[$url] ?? [];
             PmsImage::create([
                 'pms_property_id' => $propertyId,
                 'pms_room_id' => $roomId,
-                'text' => $roomName . ' - Photo ' . ($index + 1),
+                'pms_source' => $provider,
+                'source_image_id' => $photo['id'] ?? null,
+                'text' => $photo['caption'] ?? $roomName . ' - Photo ' . ($index + 1),
                 'url' => $url,
             ]);
         }

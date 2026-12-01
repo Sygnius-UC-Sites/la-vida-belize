@@ -80,8 +80,8 @@
 	</div>
 </div>
 
-<details class="card mt-4"><summary class="card-header">Analytics and developer code</summary><div class="card-body"><p class="text-muted">Paste developer-supplied snippets here. Head snippets render inside the document head; footer and chat snippets render before the closing body tag.</p>
-@foreach(['google-analytics'=>'Google Analytics','google-tag-master'=>'Google Tag Manager','facebook-pixel-code'=>'Facebook pixel','common-header-data'=>'Shared head code','common-footer-data'=>'Shared footer code','chat-bot'=>'Chat widget code'] as $codeKey=>$codeLabel)
+<details class="card mt-4"><summary class="card-header">Custom developer code</summary><div class="card-body"><p class="text-muted">Paste developer-supplied snippets here. Head snippets render inside the document head; footer and chat snippets render before the closing body tag.</p>
+@foreach(['common-header-data'=>'Shared head code','common-footer-data'=>'Shared footer code','chat-bot'=>'Chat widget code'] as $codeKey=>$codeLabel)
 <div class="form-group"><label for="setting-{{ $codeKey }}">{{ $codeLabel }}</label><textarea id="setting-{{ $codeKey }}" name="{{ $codeKey }}" class="form-control" rows="4">{{ old($codeKey,ModelHelper::getDataFromSetting($codeKey)) }}</textarea></div>
 @endforeach
 </div></details>

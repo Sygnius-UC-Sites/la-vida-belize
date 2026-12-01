@@ -68,21 +68,11 @@ class PmsReceiptController extends Controller{
             }
         }
 
-        // Site-design confirmation: the same booking-confirmed page the native
-        // flow uses (CommonController does the identical redirect), so PMS and
-        // direct bookings share one design. Falls back to the module's own
-        // minimal page only when the site has no booking-confirmed CMS page.
-        if (\App\Models\Cms::where('templete', 'booking-confirmed')->where('seo_url', 'booking-confirmed')->exists()) {
-            return redirect(url('booking-confirmed') . '?booking_id=' . $booking->id);
-        }
+        app(\App\Services\AnalyticsTracking::class)->queuePurchase($request, $booking);
+        $request->session()->put('booking_confirmation_id', $booking->id);
 
-        $data = new \stdClass();
-        $data->name = "Booking Confirmation";
-        $data->meta_title = "Booking Confirmation";
-        $data->meta_keywords = "Booking Confirmation";
-        $data->meta_description = "Booking Confirmation";
-        $booking = $booking->toArray();
-
-        return view("front.booking.payment.pms-first-preview", compact("booking", "data", "property"));
+        // The clean confirmation route creates its CMS row if needed. Always
+        // land there so the session-bound pending purchase can be consumed.
+        return redirect(url('booking-confirmed'));
     }
 }

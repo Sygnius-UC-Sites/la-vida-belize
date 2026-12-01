@@ -85,6 +85,8 @@ class DashboardController extends Controller
 
         // Analytics / tracking widgets (rendered in front layouts head)
         'google-analytics', 'google-tag-master', 'facebook-pixel-code',
+        'analytics_enabled', 'analytics_datalayer_enabled', 'analytics_ga4_enabled', 'analytics_ga4_id', 'analytics_ga4_owner',
+        'analytics_meta_enabled', 'analytics_meta_id', 'analytics_meta_owner', 'analytics_gtm_enabled', 'analytics_gtm_id',
         'elfsight-reviews-widget', 'chat-bot',
 
         // Nav (front layouts header reads basic_settings.nav_menu JSON)
@@ -267,7 +269,7 @@ class DashboardController extends Controller
             if (!array_key_exists($name, $payload)) $payload[$name] = $payload[$rawName];
             unset($payload[$rawName]);
         }
-        \Illuminate\Support\Facades\Validator::make($payload, [
+        \Illuminate\Support\Facades\Validator::make($payload, \App\Services\AnalyticsTracking::validationRules() + [
             'header_cta_url' => ['nullable', 'string', 'max:2048', $this->websiteLinkRule()],
             'mobile_booking_url' => ['nullable', 'string', 'max:2048', $this->websiteLinkRule()],
         ])->validate();
@@ -387,6 +389,7 @@ class DashboardController extends Controller
             }
         }
 
+        if ($request->wantsJson()) return response()->json(['success' => true, 'message' => $message]);
         return redirect()->back()->with('success', $message);
     }
 

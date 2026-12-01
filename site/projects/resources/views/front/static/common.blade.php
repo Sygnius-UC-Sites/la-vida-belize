@@ -40,5 +40,5 @@
          </div>
       </section>
 
-{!! $data->seo_section !!}
+{!! app(\App\Services\AnalyticsTracking::class)->customCode($data->seo_section) !!}
 @stop

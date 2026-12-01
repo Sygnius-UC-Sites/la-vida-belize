@@ -20,6 +20,7 @@ class SyncAllPmsData extends Command
     {
         $requestedProvider = $this->option('provider');
         $providers = $requestedProvider ? [$requestedProvider] : ['lodgify', 'hostfully', 'guesty', 'hostaway'];
+        $failures = 0;
 
         foreach ($providers as $provider) {
             $this->info("Starting sync for provider: {$provider}");
@@ -27,6 +28,7 @@ class SyncAllPmsData extends Command
             try {
                 $adapter = $pmsManager->driver($provider);
             } catch (\Exception $e) {
+                $failures++;
                 $this->error("Failed to load adapter for {$provider}: " . $e->getMessage());
                 continue;
             }
@@ -51,6 +53,7 @@ class SyncAllPmsData extends Command
             $propertiesRes = $adapter->listProperties($updatedSince ? ['updated_since' => $updatedSince] : []);
 
             if (($propertiesRes['status'] ?? 0) !== 200) {
+                $failures++;
                 $errorMsg = is_array($propertiesRes['error'] ?? null) ? json_encode($propertiesRes['error']) : ($propertiesRes['error'] ?? 'Unknown Error');
                 $this->error("Failed to fetch properties from {$provider}: " . $errorMsg);
                 continue;
@@ -99,6 +102,7 @@ class SyncAllPmsData extends Command
                 $overrides = $provider === 'hostaway' ? $hostaway_payment_policy : [];
                 $result = $propertySync->sync($provider, (string) $propertyId, $overrides);
                 if (!$result['success']) {
+                    $failures++;
                     $this->error("  - Property {$propertyId} failed: {$result['message']}");
                 } else {
                     $this->info("  - Synced property {$propertyId}");
@@ -151,6 +155,7 @@ class SyncAllPmsData extends Command
                     $this->syncBooking($provider, $bookingData);
                 }
             } else {
+                $failures++;
                 $errorMsg = is_array($bookingsRes['error'] ?? null) ? json_encode($bookingsRes['error']) : ($bookingsRes['error'] ?? 'Unknown Error');
                 $this->error("Failed to fetch bookings from {$provider}: " . $errorMsg);
             }
@@ -161,6 +166,10 @@ class SyncAllPmsData extends Command
         try { $this->call('pms:sync-calendars'); } catch (\Throwable $e) { $this->warn('Calendar sync skipped: '.$e->getMessage()); }
         try { $this->call('pms:backfill-legacy'); } catch (\Throwable $e) { $this->warn('Legacy backfill skipped: '.$e->getMessage()); }
 
+        if ($failures > 0) {
+            $this->error("PMS sync completed with {$failures} failure(s). Review the errors above before retrying.");
+            return self::FAILURE;
+        }
         $this->info("PMS Sync Complete!");
         return self::SUCCESS;
     }

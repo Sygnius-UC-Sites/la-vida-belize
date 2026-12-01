@@ -494,9 +494,20 @@ class PageController extends Controller{
             logger()->error('Booking request email failed', ['booking_id' => $booking->id, 'exception' => $e]);
         }
 
+        $trackingEvent = \App\Services\AnalyticsTracking::acceptedLead('booking_request', (int) $property->id);
+        $requestRedirect = url('booking-request-received');
+        if ($request->hasSession()) {
+            $request->session()->put('booking_request_id', $booking->id);
+            $request->session()->flash('analytics_events', [$trackingEvent]);
+        } else {
+            // Stateless callers retain the original receipt URL; web visitors
+            // use the clean session-bound landing for provider delivery.
+            $requestRedirect .= '?booking_id='.$booking->id;
+        }
         return response()->json([
             'success' => true,
-            'redirect_url' => url('booking-request-received') . '?booking_id=' . $booking->id,
+            'tracking_event' => $trackingEvent,
+            'redirect_url' => $requestRedirect,
         ]);
     }
 
@@ -700,9 +711,20 @@ class PageController extends Controller{
             logger()->error('Contact-form email failed', ['exception' => $e]);
         }
 
-        $thankUrl = url('conatct-us/'.$dt->id);
-        if ($wantsJson) return response()->json(['success' => true, 'redirect_url' => $thankUrl, 'message' => 'Thank you for submitting your query, we will get in touch shortly']);
-        return redirect()->to($thankUrl)->with("success","Thank you for submitting your query, we will get in touch shortly");
+        $request->session()->put('contact_thankyou_id', $dt->id);
+        $trackingEvent = app(\App\Services\AnalyticsTracking::class)->acceptedContactEvent($request);
+        $thankUrl = url('contact-request-received');
+        if ($wantsJson) return response()->json(array_filter(['success' => true, 'tracking_event' => $trackingEvent, 'redirect_url' => $thankUrl, 'message' => 'Thank you for submitting your query, we will get in touch shortly'], fn ($value) => $value !== null));
+        $response = redirect()->to($thankUrl)->with("success","Thank you for submitting your query, we will get in touch shortly");
+        if ($trackingEvent) $response->with('analytics_events', [$trackingEvent]);
+        return $response;
+    }
+
+    public function contactRequestReceived(Request $request)
+    {
+        $id = $request->session()->get('contact_thankyou_id');
+        if (!$id) return redirect('/contact');
+        return $this->contactUsThankyouPage($id);
     }
 
     public function contactUsThankyouPage($id){

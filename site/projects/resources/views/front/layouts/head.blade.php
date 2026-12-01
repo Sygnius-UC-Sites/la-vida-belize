@@ -36,3 +36,5 @@
 <link rel="stylesheet" href="{{ asset('toastr/toastr.css') }}?ver={{ $assetVer('toastr/toastr.css') }}" />
 @include('front.layouts.theme')
 @yield('css')
+
+@include('front.partials.analytics')

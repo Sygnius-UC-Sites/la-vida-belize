@@ -346,6 +346,7 @@ Route::group(["middleware" => ["OptimizeMiddleware"]], function () {
     Route::get("booking/payment/authorize/{id}", "Payment\AuthorizeNetController@index")->name("authorize_payment");
     Route::get("booking/preview/{id}", "PageController@previewBooking");
     Route::get("booking/rental-aggrement/{id}", "PageController@rentalAggrementBooking");
+    Route::get("contact-request-received", "PageController@contactRequestReceived")->name("contact.request-received");
     Route::get("conatct-us/{id}", "PageController@contactUsThankyouPage")->name('contactus.thankyou');
     Route::get("properties/location/{seo_url}", "PageController@propertyLocation");
     Route::get("attractions/detail/{seo_url}", "PageController@attractionSingle");

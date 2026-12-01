@@ -70,7 +70,6 @@ class PmsRoomController extends Controller{
 
         // Guarded insert — fill every NOT-NULL-without-default column so the
         // legacy schema can't 500 us (same approach as the seeders).
-        $wasCreated = !$property;
         if ($property) {
             $property->forceFill([
                 'pms_source' => $room->pms_source,
@@ -176,26 +175,8 @@ class PmsRoomController extends Controller{
             );
         }
 
-        // Copy the first synced photos into a newly created site gallery.
-        if ($wasCreated && \Illuminate\Support\Facades\Schema::hasTable('pms_images')) {
-            // NB: pms_images.pms_room_id stores the PROVIDER's room id, not our PK.
-            $images = \Illuminate\Support\Facades\DB::table('pms_images')
-                ->where('pms_room_id', $room->pms_room_id)->orderBy('id')->limit(12)->get();
-            foreach ($images as $i => $img) {
-                $url = $img->url ?? $img->image ?? null;
-                if (!$url) continue;
-                if (str_starts_with($url, '//')) $url = 'https:' . $url;
-                \Illuminate\Support\Facades\DB::table('property_galleries')->insert([
-                    'property_id' => $propertyId,
-                    'image'       => $url,
-                    'caption'     => $img->text ?? '',
-                    'sorting'     => $i + 1,
-                    'status'      => 'true',
-                    'created_at'  => now(),
-                    'updated_at'  => now(),
-                ]);
-            }
-        }
+        // Publish and re-publish both append the complete cached source gallery.
+        app(\App\Services\PmsGallerySyncService::class)->appendToProperty($room, (int) $propertyId);
 
         $property = \App\Models\Property::find($propertyId);
         $publicUrl = $property ? \App\Support\PropertyUrl::url($property) : url('admin/properties');
